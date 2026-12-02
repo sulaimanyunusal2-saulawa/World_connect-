@@ -1,0 +1,2077 @@
+<!doctype html>
+<html lang="ha">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#063bba">
+<!-- Content Security Policy - reduces XSS and injection risk -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:  data:; connect-src 'self' https://*.firebaseio.com https://*.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+<title>WORLD CONNECT — Sulaiman Yunusa Saulawa (Multi-Language)</title>
+<style>
+:root{
+  --bg:#f3f6fc;
+  --card:#ffffff;
+  --text:#17233d;
+  --sub:#6c7890;
+  --border:#e5eaf3;
+  --input-bg:#ffffff;
+  --soft:#f4f7fc;
+  --primary:#0755d9;
+}
+body.dark{
+  --bg:#0d1321;
+  --card:#161f33;
+  --text:#f0f4fc;
+  --sub:#9aa7c0;
+  --border:#26324d;
+  --input-bg:#1e2942;
+  --soft:#1e2942;
+  --primary:#3b82f6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:background 0.2s,color 0.2s}
+header{background:linear-gradient(130deg,#03164c,#0867ee);color:white;padding:14px 16px;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:20px;font-weight:900}
+.tag{font-size:11px;color:#d6e7ff;margin-top:2px}
+.header-icons{display:flex;gap:8px;align-items:center}
+.icon-btn{background:rgba(255,255,255,0.16);border:0;color:white;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;position:relative;display:grid;place-items:center}
+.badge{position:absolute;top:-2px;right:-2px;background:#e63d9a;color:white;font-size:10px;font-weight:bold;padding:2px 5px;border-radius:10px}
+
+main{max-width:540px;margin:auto;padding:12px 12px 95px}
+.search-bar{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:20px;background:var(--card);color:var(--text);font-size:13px;margin-bottom:10px;outline:none}
+
+.stories{display:flex;gap:14px;overflow:auto;padding:8px 0}
+.story{text-align:center;font-size:11px;min-width:60px;color:var(--sub);cursor:pointer}
+.avatar{width:54px;height:54px;border-radius:50%;background:#dce9ff;border:3px solid var(--card);outline:3px solid #e63d9a;display:grid;place-items:center;margin:0 auto 6px;font-size:24px;overflow:hidden}
+
+.quick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.tile,.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:13px;box-shadow:0 3px 15px rgba(0,0,0,0.06);border:1px solid var(--border)}
+.tile{cursor:pointer;transition:transform 0.1s;padding:12px 8px;text-align:center;margin-bottom:0}
+.tile:active{transform:scale(0.98)}
+.tile b{display:block;margin:5px 0 2px;font-size:12px}
+.tile small,.sub{color:var(--sub);font-size:10px}
+.tile span{font-size:22px}
+
+.ad-banner{background:linear-gradient(125deg,#1e1b4b,#312e81,#4338ca);color:white;border-radius:16px;padding:14px;margin-bottom:14px;position:relative;border:1px solid #6366f1}
+.ad-tag{background:rgba(255,255,255,0.2);font-size:10px;font-weight:bold;padding:3px 8px;border-radius:10px;display:inline-block;margin-bottom:6px;letter-spacing:0.5px}
+.ad-title{font-size:16px;font-weight:bold;margin:0 0 4px}
+.ad-desc{font-size:12px;color:#e0e7ff;margin:0 0 10px;line-height:1.4}
+.ad-cta{background:#facc15;color:#1e1b4b;border:0;padding:8px 14px;border-radius:10px;font-weight:bold;font-size:12px;cursor:pointer;text-decoration:none;display:inline-block}
+
+.verified{color:#1d9bf0;font-size:14px;margin-left:3px;vertical-align:middle}
+
+h2{font-size:17px;margin:14px 3px 10px}
+.user-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.user{display:flex;align-items:center;gap:9px}
+.pfp{width:40px;height:40px;border-radius:50%;background:#dce9ff;color:#17233d;display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.username{font-weight:bold;font-size:13px}
+.sub{font-size:11px;margin-top:2px}
+.follow-btn{background:var(--soft);color:var(--primary);border:0;padding:6px 12px;border-radius:16px;font-size:12px;font-weight:bold;cursor:pointer}
+.follow-btn.following{background:var(--primary);color:white}
+.del-btn{background:none;border:0;color:#e63d9a;font-size:16px;cursor:pointer;padding:4px}
+
+.post{min-height:240px;border-radius:12px;background:linear-gradient(145deg,#06327e,#0878e9,#61c6ff);display:grid;place-content:center;text-align:center;color:white;font-weight:900;font-size:22px;overflow:hidden;padding:16px}
+.post.pink{background:linear-gradient(145deg,#21125d,#df5b89,#ffbd73)}
+.post img,.post video{width:100%;max-height:340px;object-fit:cover;display:block;border-radius:8px}
+
+.actions{display:flex;justify-content:space-between;padding:12px 2px 6px;border-bottom:1px solid var(--border)}
+.actions button,.nav button{border:0;background:none;color:var(--text);font-size:12px;cursor:pointer;font-weight:600}
+.caption{font-size:13px;line-height:1.5;margin-top:8px}
+
+.comments-box{margin-top:10px;padding-top:8px;display:none}
+.comments-box.open{display:block}
+.comment-item{font-size:12px;background:var(--soft);padding:7px 10px;border-radius:8px;margin-bottom:5px}
+.comment-form{display:flex;gap:6px;margin-top:6px}
+.comment-form input{margin:0;padding:8px;font-size:12px}
+.comment-form button{background:var(--primary);color:white;border:0;border-radius:8px;padding:0 12px;font-size:12px;cursor:pointer}
+
+.page{display:none}
+.page.active{display:block}
+
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:9px 0;z-index:20}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--sub)}
+.nav strong{font-size:19px}
+.nav .active{color:var(--primary);font-weight:bold}
+
+.primary{background:var(--primary);color:white;border:0;border-radius:10px;padding:12px;width:100%;font-weight:bold;margin-top:8px;cursor:pointer}
+.gold{background:linear-gradient(135deg,#d97706,#f59e0b);color:white}
+.danger{background:#d92638;color:white}
+.secondary{background:var(--soft);color:var(--text)}
+input,textarea,select{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;margin:7px 0;font:inherit;background:var(--input-bg);color:var(--text)}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab-btn{flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:bold;font-size:12px;cursor:pointer}
+.tab-btn.active{background:var(--primary);color:white;border-color:var(--primary)}
+
+.chat-list-item{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.chat-window{display:none}
+.chat-messages{height:260px;overflow-y:auto;background:var(--soft);border-radius:12px;padding:10px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:78%;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.4}
+.msg.them{background:var(--card);align-self:flex-start;border:1px solid var(--border)}
+.msg.me{background:var(--primary);color:white;align-self:flex-end}
+.msg.voice{display:flex;align-items:center;gap:10px;min-width:180px}
+.msg.voice audio{width:140px;height:32px}
+.voice-btn{background:var(--soft);border:0;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:0.15s;user-select:none;-webkit-user-select:none;touch-action:none}
+.voice-btn.recording{background:#ef4444;color:white;animation:pulse-rec 1s infinite}
+@keyframes pulse-rec{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+.voice-status{font-size:11px;color:var(--sub);margin-top:4px;text-align:center;display:none}
+.voice-status.show{display:block}
+
+/* Online status */
+.online-dot{width:10px;height:10px;background:#22c55e;border-radius:50%;border:2px solid var(--card);position:absolute;bottom:0;right:0}
+.pfp-wrap{position:relative;display:inline-block}
+.online-text{color:#22c55e;font-size:11px;font-weight:600}
+.offline-text{color:var(--sub);font-size:11px}
+
+/* Reactions */
+.reactions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.react-btn{background:var(--soft);border:1px solid var(--border);border-radius:20px;padding:4px 10px;font-size:14px;cursor:pointer;transition:0.15s;display:inline-flex;align-items:center;gap:4px}
+.react-btn:hover,.react-btn.active{background:var(--primary);color:white;border-color:var(--primary);transform:scale(1.05)}
+.react-count{font-size:11px;font-weight:bold}
+
+/* Typing indicator */
+.typing{font-size:12px;color:var(--sub);font-style:italic;padding:4px 0}
+
+video#liveCam{width:100%;height:260px;object-fit:cover;border-radius:12px;background:#000;display:none}
+
+.call-screen{position:fixed;inset:0;background:linear-gradient(160deg,#03164c,#0a2e73,#0d1321);color:white;z-index:100;display:none;flex-direction:column;justify-content:space-between;align-items:center;padding:40px 20px;text-align:center}
+.call-screen.open{display:flex}
+.call-avatar{width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,0.15);display:grid;place-items:center;font-size:48px;margin:20px auto;border:3px solid rgba(255,255,255,0.4);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,0.4)}70%{box-shadow:0 0 0 20px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.call-controls{display:flex;gap:18px;align-items:center;margin-bottom:20px}
+.call-btn{width:56px;height:56px;border-radius:50%;border:0;font-size:22px;cursor:pointer;display:grid;place-items:center;background:rgba(255,255,255,0.2);color:white}
+.call-btn.active{background:white;color:#03164c}
+.call-btn.end{background:#ef4444;width:64px;height:64px;font-size:26px}
+video#callVideo{width:100%;max-width:340px;height:210px;border-radius:16px;background:#000;object-fit:cover;display:none;margin:10px auto}
+
+.modal{position:fixed;inset:0;background:rgba(10,20,40,0.7);display:none;place-items:center;padding:16px;z-index:50}
+.modal.open{display:grid}
+.modal-card{background:var(--card);color:var(--text);border-radius:18px;padding:20px;width:100%;max-width:420px;max-height:85vh;overflow-y:auto;border:1px solid var(--border)}
+.notif-item{padding:10px;border-bottom:1px solid var(--border);font-size:13px}
+.status-pill{display:inline-block;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:bold;background:#dcfce7;color:#166534;margin-bottom:8px}
+.owner-footer{text-align:center;font-size:11px;color:var(--sub);margin-top:18px;padding:10px;border-top:1px solid var(--border)}
+.admin-section{border-top:1px solid var(--border);padding-top:12px;margin-top:12px}
+
+.lock-warning{background:#fef2f2;color:#991b1b;border:1px solid #fecaca;padding:10px;border-radius:10px;font-size:13px;margin-bottom:12px;display:none}
+.lock-warning.show{display:block}
+.security-badge{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;padding:6px 10px;border-radius:8px;font-size:11px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.force-change-box{background:#fffbeb;border:1px solid #fcd34d;padding:12px;border-radius:10px;margin-bottom:12px}
+.rate-limit-msg{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:8px 10px;border-radius:8px;font-size:12px;margin-top:8px;display:none}
+.rate-limit-msg.show{display:block}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand">🌍 WORLD CONNECT</div>
+    <div class="tag">Watch • Chat • Share • Live</div>
+  </div>
+  <div class="header-icons">
+    <button id="themeBtn" class="icon-btn" onclick="toggleDarkMode()" title="Yanayin Dare">🌙</button>
+    <button class="icon-btn" onclick="openNotifs()" title="Sanarwa">🔔<span id="notifBadge" class="badge">2</span></button>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="page active">
+    <input type="text" id="searchInput" class="search-bar" placeholder="🔍 Nemo mutane ko rubutu..." oninput="filterPosts()">
+
+    <div class="stories">
+      <div class="story" onclick="openStoryModal()"><div class="avatar">➕</div>Your story</div>
+      <div class="story" onclick="viewStory('Amina Bello ✅', 'Barka da zuwa WORLD CONNECT! Muna farin cikin ganin ku.')"><div class="avatar">👩🏽</div>Amina ✅</div>
+      <div class="story" onclick="viewStory('John Musa', 'Yau rana ce mai kyau don sabon aiki!')"><div class="avatar">🧑🏾</div>John</div>
+      <div class="story" onclick="viewStory('David ✅', 'Ku shirya don sabon shirin Live da yamma.')"><div class="avatar">👨🏻</div>David ✅</div>
+      <div class="story" onclick="viewStory('Fatima', 'Sannunku da zuwa abokai!')"><div class="avatar">👩🏾</div>Fatima</div>
+    </div>
+
+    <div class="quick">
+      <div class="tile" onclick="goTab('live')"><span>🔴</span><b>WORLD LIVE</b><small>Watsa shiri</small></div>
+      <div class="tile" onclick="startCall('Amina Bello', '👩🏽', 'voice')"><span>📞</span><b>Voice Call</b><small>Kiran murya</small></div>
+      <div class="tile" onclick="startCall('Amina Bello', '👩🏽', 'video')"><span>📹</span><b>Video Call</b><small>Kiran bidiyo</small></div>
+    </div>
+
+    <div id="adBannerContainer" class="ad-banner">
+      <span class="ad-tag">📢 SPONSORED AD</span>
+      <h4 id="adTitleDisplay" class="ad-title">Tallata Kasuwancinka a WORLD CONNECT!</h4>
+      <p id="adDescDisplay" class="ad-desc">Isar da saƙon hajarka zuwa dubban mutane a kullum. Tuntuɓi Admin don sanya tallanka a nan.</p>
+      <a id="adLinkDisplay" href="javascript:void(0)" onclick="adClicked()" class="ad-cta">Nemi Talla Yanzu →</a>
+    </div>
+
+    <h2>Sabbin bidiyoyi da hotuna</h2>
+    <div id="feed"></div>
+  </section>
+
+  <section id="live" class="page">
+    <h2>🔴 WORLD LIVE</h2>
+    <div class="card">
+      <div id="liveBanner" class="post pink">🔴 LIVE<br><small style="font-size:13px;font-weight:normal">A shirye don watsa shiri kai tsaye</small></div>
+      <video id="liveCam" autoplay playsinline muted></video>
+      <p id="liveStatus" class="sub" style="font-size:13px;margin-top:10px">Danna maɓallin ƙasa don fara watsa shiri ta kamarar wayarka.</p>
+      <button id="liveBtn" class="primary" onclick="toggleLive()">Fara Live Yanzu</button>
+    </div>
+  </section>
+
+  <section id="chat" class="page">
+    <h2>💬 Saƙonni da Kira</h2>
+    <div id="chatList">
+      <div class="card chat-list-item">
+        <div style="display:flex;align-items:center;gap:12px;flex:1" onclick="openChat('Amina Bello', '👩🏽', 'Sannu! Barka da zuwa WORLD CONNECT.', true)">
+          <div class="pfp-wrap"><div class="pfp">👩🏽</div><div class="online-dot"></div></div>
+          <div>
+            <b>Amina Bello <span class="verified">✅</span></b>
+            <div class="online-text">● Online</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button onclick="startCall('Amina Bello', '👩🏽', 'voice')" style="border:0;background:var(--soft);padding:8px 10px;border-radius:10px;cursor:pointer;font-size:15px">📞</button>
+          <button onclick="startCall('Amina Bello', '👩🏽', 'video')" style="border:0;background:var(--soft);padding:8px 10px;border-radius:10px;cursor:pointer;font-size:15px">📹</button>
+        </div>
+      </div>
+      <div class="card chat-list-item">
+        <div style="display:flex;align-items:center;gap:12px;flex:1" onclick="openChat('John Musa', '🧑🏾', 'Yaya aiki? Kana lafiya?', false)">
+          <div class="pfp-wrap"><div class="pfp">🧑🏾</div></div>
+          <div>
+            <b>John Musa</b>
+            <div class="offline-text">Last seen 25m ago</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button onclick="startCall('John Musa', '🧑🏾', 'voice')" style="border:0;background:var(--soft);padding:8px 10px;border-radius:10px;cursor:pointer;font-size:15px">📞</button>
+          <button onclick="startCall('John Musa', '🧑🏾', 'video')" style="border:0;background:var(--soft);padding:8px 10px;border-radius:10px;cursor:pointer;font-size:15px">📹</button>
+        </div>
+      </div>
+      <div class="card chat-list-item">
+        <div style="display:flex;align-items:center;gap:12px;flex:1" onclick="openChat('Fatima Ali', '👩🏾', 'Mun gode da haɗuwa a nan!', true)">
+          <div class="pfp-wrap"><div class="pfp">👩🏾</div><div class="online-dot"></div></div>
+          <div>
+            <b>Fatima Ali</b>
+            <div class="online-text">● Online</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button onclick="startCall('Fatima Ali', '👩🏾', 'voice')" style="border:0;background:var(--soft);padding:8px 10px;border-radius:10px;cursor:pointer;font-size:15px">📞</button>
+          <button onclick="startCall('Fatima Ali', '👩🏾', 'video')" style="border:0;background:var(--soft);padding:8px 10px;border-radius:10px;cursor:pointer;font-size:15px">📹</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="chatWindow" class="card chat-window">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:1px solid var(--border);padding-bottom:8px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <button onclick="closeChat()" style="border:0;background:var(--soft);color:var(--text);padding:6px 10px;border-radius:8px;cursor:pointer">← Baya</button>
+          <strong id="chatPartnerName">Amina Bello</strong>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button onclick="startCall(currentChatName, currentChatIcon, 'voice')" style="border:0;background:var(--soft);padding:6px 10px;border-radius:8px;cursor:pointer">📞</button>
+          <button onclick="startCall(currentChatName, currentChatIcon, 'video')" style="border:0;background:var(--primary);color:white;padding:6px 10px;border-radius:8px;cursor:pointer">📹</button>
+        </div>
+      </div>
+      <div id="chatMessages" class="chat-messages"></div>
+      <div id="chatActivityStatus" class="typing" style="display:none;padding:6px 4px;"></div>
+      <div id="voiceStatus" class="voice-status">🔴 Ana ɗaukar murya... Danna ⏹️ don tura</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="voiceBtn" class="voice-btn" title="Danna don ɗaukar Voice Note" onclick="toggleVoiceRecord()">🎤</button>
+        <input id="chatInput" type="text" placeholder="Rubuta saƙo ko danna 🎤..." style="margin:0;flex:1" 
+          oninput="onChatTyping()" 
+          onkeypress="if(event.key==='Enter')sendMessage()" 
+          maxlength="500">
+        <button onclick="sendMessage()" style="background:var(--primary);color:white;border:0;border-radius:10px;padding:0 16px;height:42px;font-weight:bold;cursor:pointer">Tura</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="upload" class="page">
+    <h2>➕ Ɗora hoto ko bidiyo</h2>
+    <div class="card">
+      <textarea id="postText" rows="3" placeholder="Me kake son wallafawa a yau?" maxlength="1000"></textarea>
+      <label style="font-size:13px;font-weight:bold">Zaɓi hoto ko bidiyo (na zaɓi ne)</label>
+      <input id="postFile" type="file" accept="image/*,video/*">
+      <div id="postRateLimit" class="rate-limit-msg"></div>
+      <button class="primary" onclick="publishPost()">Wallafa Yanzu</button>
+    </div>
+  </section>
+
+  <section id="profile" class="page">
+    <h2>👤 Profile na</h2>
+    <div class="card" style="text-align:center">
+      <div id="cloudStatus" class="status-pill">📱 Local Mode (Offline)</div>
+      <div class="pfp" style="margin:auto;width:72px;height:72px;font-size:34px">🙂</div>
+      <h3 style="margin-bottom:4px"><span id="profName">Mai amfani</span><span id="profVerifiedBadge" class="verified" style="display:none" title="Verified">✅</span></h3>
+      <p id="profBio" class="sub" style="margin-top:0">Ina amfani da WORLD CONNECT 🌍</p>
+      <p style="font-size:13px"><b id="followingCount">0</b> Following · <b>45</b> Followers · <b id="savedCount">0</b> Saved</p>
+      <button class="primary" onclick="toggleEditProfile()" data-i18n="edit_profile">Gyara Profile</button>
+      <button class="primary secondary" onclick="openAuthModal()" data-i18n="change_account">Canza Asusu / Rajista</button>
+      <button class="primary secondary" onclick="openFirebaseModal()" data-i18n="connect_firebase">☁️ Haɗa Firebase (Online)</button>
+      <button class="primary gold" onclick="openAdminModal()" data-i18n="admin_panel">👑 Admin Panel (Sulaiman)</button>
+
+      <!-- LANGUAGE SELECTOR -->
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+        <label style="font-size:13px;font-weight:bold;display:block;margin-bottom:6px" data-i18n="language">🌍 Yare / Language</label>
+        <select id="langSelect" onchange="changeLanguage(this.value)" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font-size:14px">
+          <option value="ha">Hausa</option>
+          <option value="en">English</option>
+          <option value="ig">Igbo</option>
+          <option value="yo">Yorùbá</option>
+        </select>
+      </div>
+
+      <div class="owner-footer">
+        <strong>WORLD CONNECT™</strong><br>
+        © 2026 Owned & Created by <b>Sulaiman Yunusa Saulawa</b>.<br>
+        All Rights Reserved. • Multi-Language Edition
+      </div>
+    </div>
+
+    <div id="editProfileBox" class="card" style="display:none">
+      <h3>Sabunta bayanai</h3>
+      <input id="editNameInput" type="text" placeholder="Sabon suna" maxlength="40">
+      <input id="editBioInput" type="text" placeholder="Ƙarin bayani (Bio)" maxlength="120">
+      <button class="primary" onclick="saveProfile()">Ajiye Canji</button>
+    </div>
+
+    <div class="tabs">
+      <button id="tabMyPosts" class="tab-btn active" onclick="switchProfileTab('mine')">Wallafina</button>
+      <button id="tabSavedPosts" class="tab-btn" onclick="switchProfileTab('saved')">🔖 Saved Posts</button>
+    </div>
+    <div id="profilePostsList"></div>
+  </section>
+</main>
+
+<!-- CALL SCREEN -->
+<div id="callScreen" class="call-screen">
+  <div>
+    <div id="callTypeLabel" style="font-size:13px;letter-spacing:1px;opacity:0.85">📞 VOICE CALL</div>
+    <div id="callAvatar" class="call-avatar">👩🏽</div>
+    <h2 id="callPartner" style="margin:6px 0;font-size:24px">Amina Bello</h2>
+    <div id="callTimer" style="font-size:14px;color:#93c5fd">Ana kira...</div>
+    <video id="callVideo" autoplay playsinline muted></video>
+  </div>
+  <div class="call-controls">
+    <button id="muteBtn" class="call-btn" onclick="toggleMute()" title="Kashe/Kunna Murya">🎤</button>
+    <button id="speakerBtn" class="call-btn active" onclick="toggleSpeaker()" title="Speaker">🔊</button>
+    <button id="switchVidBtn" class="call-btn" onclick="upgradeToVideo()" title="Video Call">📹</button>
+    <button class="call-btn end" onclick="endCall()" title="Katse Kira">📵</button>
+  </div>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div id="notifModal" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3 style="margin:0">🔔 Sanarwa</h3>
+      <button onclick="document.getElementById('notifModal').classList.remove('open')" style="border:0;background:none;color:var(--text);font-size:18px;cursor:pointer">✕</button>
+    </div>
+    <div id="notifList"></div>
+  </div>
+</div>
+
+<!-- STORY -->
+<div id="storyModal" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-card">
+    <h3 id="storyModalTitle">Ƙara Sabon Story</h3>
+    <div id="storyCreateArea">
+      <textarea id="storyTextInput" rows="3" placeholder="Rubuta gajeren labari na awa 24..." maxlength="300"></textarea>
+      <button class="primary" onclick="saveStory()">Wallafa Story</button>
+    </div>
+    <div id="storyViewArea" style="display:none;text-align:center;padding:20px 0">
+      <p id="storyViewContent" style="font-size:16px;font-weight:bold"></p>
+      <button class="primary secondary" onclick="document.getElementById('storyModal').classList.remove('open')">Rufe</button>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH -->
+<div id="authModal" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-card">
+    <h3 style="margin-top:0">🌍 Shiga WORLD CONNECT</h3>
+    <p class="sub">Shigar da sunanka da lambar waya ko imel don ci gaba.</p>
+    <input type="text" id="authName" placeholder="Cikakken Suna" maxlength="40">
+    <input type="text" id="authContact" placeholder="Lambar waya ko Imel" maxlength="60">
+    <input type="password" id="authPass" placeholder="Kalmar sirri" maxlength="64">
+    <button class="primary" onclick="registerUser()">Shiga / Yi Rajista</button>
+  </div>
+</div>
+
+<!-- FIREBASE -->
+<div id="firebaseModal" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-card">
+    <h3 style="margin-top:0">☁️ Haɗa Firebase Database</h3>
+    <p class="sub" style="line-height:1.4">Liƙa adireshin Firebase Realtime Database URL ɗinka:</p>
+    <input type="text" id="fbUrlInput" placeholder="https://your-project.firebaseio.com" maxlength="200">
+    <button class="primary" onclick="saveFirebaseUrl()">Haɗa Yanzu</button>
+    <button class="primary secondary" onclick="document.getElementById('firebaseModal').classList.remove('open')">Rufe</button>
+  </div>
+</div>
+
+<!-- SECURE ADMIN PANEL -->
+<div id="adminModal" class="modal" onclick="if(event.target===this)closeAdminModal()">
+  <div class="modal-card">
+    <h3 style="margin-top:0">👑 Admin Panel — Sulaiman Yunusa Saulawa</h3>
+
+    <div id="adminLoginArea">
+      <div class="security-badge">🔒 Max Security Mode yana aiki</div>
+      <div id="lockWarning" class="lock-warning"></div>
+      <p class="sub" style="margin-bottom:8px">Shigar da kalmar sirrin Admin:</p>
+      <input type="password" id="adminPassInput" placeholder="Kalmar sirrin Admin" autocomplete="off" maxlength="64" onkeypress="if(event.key==='Enter')verifyAdmin()">
+      <button class="primary gold" id="adminLoginBtn" onclick="verifyAdmin()">Buɗe Admin Panel</button>
+      <p style="font-size:11px;color:var(--sub);margin-top:10px;text-align:center">
+        ⚠️ Ba a nuna default password a nan ba don tsaro.
+      </p>
+    </div>
+
+    <div id="forceChangeArea" style="display:none">
+      <div class="force-change-box">
+        <strong>🔐 Tilasta Canza Kalmar Sirri</strong>
+        <p style="font-size:12px;margin:6px 0 0">Kana amfani da default password. Dole ne ka canza shi yanzu.</p>
+      </div>
+      <input type="password" id="forceNewPass" placeholder="Sabuwar kalmar sirri (min 8)" maxlength="64">
+      <input type="password" id="forceConfirmPass" placeholder="Sake shigar da sabuwar" maxlength="64">
+      <button class="primary gold" onclick="forceChangePassword()">Canza kuma Shiga</button>
+    </div>
+
+    <div id="adminControlsArea" style="display:none">
+      <div class="status-pill">✅ An tabbatar da Mamallaki: Sulaiman Y. Saulawa</div>
+      <p style="font-size:11px;color:var(--sub);margin:4px 0 10px">Session yana aiki. Za a rufe shi bayan 15 minti na rashin aiki.</p>
+
+      <div class="admin-section">
+        <h4 style="margin:0 0 6px">📢 Sarrafa Talla</h4>
+        <input type="text" id="adminAdTitle" placeholder="Taken Talla" maxlength="80">
+        <input type="text" id="adminAdDesc" placeholder="Bayanin talla..." maxlength="200">
+        <input type="text" id="adminAdBtnText" placeholder="Rubutun maɓalli" maxlength="40">
+        <div style="display:flex;gap:8px;align-items:center;margin:6px 0">
+          <input type="checkbox" id="adminAdVisible" style="width:auto;margin:0" checked>
+          <label for="adminAdVisible" style="font-size:12px">Nuna talla a shafin Home</label>
+        </div>
+        <button class="primary" onclick="adminSaveAd()">Sabunta Talla</button>
+      </div>
+
+      <div class="admin-section">
+        <h4 style="margin:0 0 6px">✅ Ba da Alamar Tabbaci</h4>
+        <input type="text" id="adminVerifyName" placeholder="Sunan mai amfani" maxlength="40">
+        <div style="display:flex;gap:8px">
+          <button class="primary" onclick="adminToggleVerify(true)">Ba da ✅</button>
+          <button class="primary secondary" onclick="adminToggleVerify(false)">Cire ✅</button>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <h4 style="margin:0 0 6px">📣 Aika Saƙo ga Dukkan Mutane</h4>
+        <input type="text" id="adminBroadcastInput" placeholder="Rubuta sanarwa..." maxlength="200">
+        <div id="broadcastRateLimit" class="rate-limit-msg"></div>
+        <button class="primary" onclick="adminSendBroadcast()">Tura Sanarwa</button>
+      </div>
+
+      <div class="admin-section">
+        <h4 style="margin:0 0 6px">🔐 Canza Kalmar Sirrin Admin</h4>
+        <input type="password" id="adminNewPass" placeholder="Sabuwar (min 8)" maxlength="64">
+        <input type="password" id="adminConfirmPass" placeholder="Sake shigar da sabuwar" maxlength="64">
+        <button class="primary secondary" onclick="adminChangePass()">Ajiye Sabuwar Kalmar Sirri</button>
+      </div>
+
+      <div class="admin-section">
+        <h4 style="margin:0 0 6px">🗑️ Sarrafa Dukkan Posts (<span id="adminPostCount">0</span>)</h4>
+        <div id="adminPostsList"></div>
+      </div>
+
+      <button class="primary secondary" style="margin-top:14px" onclick="closeAdminModal()">Rufe Admin Panel</button>
+      <button class="primary danger" style="margin-top:8px" onclick="adminLogout()">🚪 Fita daga Admin (Logout)</button>
+    </div>
+  </div>
+</div>
+
+<nav class="nav">
+  <button id="nav-home" class="active" onclick="go('home',this)"><strong>⌂</strong>Home</button>
+  <button id="nav-live" onclick="go('live',this)"><strong>🔴</strong>Live</button>
+  <button id="nav-chat" onclick="go('chat',this)"><strong>💬</strong>Chat</button>
+  <button id="nav-upload" onclick="go('upload',this)"><strong>＋</strong>Upload</button>
+  <button id="nav-profile" onclick="go('profile',this)"><strong>👤</strong>Profile</button>
+</nav>
+
+<script>
+/* ============================================================
+   WORLD CONNECT — Max Security Edition
+   Owned & Created by: Sulaiman Yunusa Saulawa
+   ============================================================ */
+
+const DEFAULT_ADMIN_HASH = "dd5c97d1a1738cb08c5f5849c6fd717346d98300e8efc6c1d7c0717e5adec1e3";
+const MAX_ATTEMPTS = 5;
+const LOCK_DURATION_MS = 90 * 1000;
+const ADMIN_SESSION_TIMEOUT = 15 * 60 * 1000;
+const POST_COOLDOWN_MS = 25 * 1000;
+const BROADCAST_COOLDOWN_MS = 60 * 1000;
+const STORAGE_KEY = "wc_saulawa_v7_multilang";
+const SESSION_KEY = "wc_admin_session_v2";
+
+/* ===================== TRANSLATIONS ===================== */
+const translations = {
+  ha: {
+    home: "Home", live: "Live", chat: "Chat", upload: "Upload", profile: "Profile",
+    search_placeholder: "🔍 Nemo mutane ko rubutu...",
+    new_posts: "Sabbin bidiyoyi da hotuna",
+    world_live: "WORLD LIVE", start_live: "Fara Live Yanzu", stop_live: "Tsayar da Live",
+    messages: "Saƙonni da Kira", type_message: "Rubuta saƙo ko danna 🎤...",
+    send: "Tura", upload_title: "Ɗora hoto ko bidiyo", whats_on_mind: "Me kake son wallafawa a yau?",
+    publish: "Wallafa Yanzu", my_profile: "Profile na", edit_profile: "Gyara Profile",
+    change_account: "Canza Asusu / Rajista", connect_firebase: "☁️ Haɗa Firebase (Online)",
+    admin_panel: "👑 Admin Panel (Sulaiman)", language: "🌍 Yare / Language",
+    my_posts: "Wallafina", saved_posts: "🔖 Saved Posts", following: "Following",
+    followers: "Followers", saved: "Saved", online: "● Online", last_seen: "Last seen recently",
+    you_typing: "✍️ Kana typing...", recording: "🎤 Kana ɗaukar Voice Note...",
+    is_typing: "is typing...", is_listening: "is listening...",
+    voice_call: "Voice Call", video_call: "Video Call",
+    local_mode: "📱 Local Mode (Offline)", online_mode: "☁️ Online (Firebase Connected)",
+    sponsored: "📢 SPONSORED AD", notifications: "🔔 Sanarwa"
+  },
+  en: {
+    home: "Home", live: "Live", chat: "Chat", upload: "Upload", profile: "Profile",
+    search_placeholder: "🔍 Search people or posts...",
+    new_posts: "Latest videos and photos",
+    world_live: "WORLD LIVE", start_live: "Start Live Now", stop_live: "Stop Live",
+    messages: "Messages & Calls", type_message: "Type a message or tap 🎤...",
+    send: "Send", upload_title: "Upload photo or video", whats_on_mind: "What's on your mind today?",
+    publish: "Publish Now", my_profile: "My Profile", edit_profile: "Edit Profile",
+    change_account: "Change Account / Register", connect_firebase: "☁️ Connect Firebase (Online)",
+    admin_panel: "👑 Admin Panel (Sulaiman)", language: "🌍 Language",
+    my_posts: "My Posts", saved_posts: "🔖 Saved Posts", following: "Following",
+    followers: "Followers", saved: "Saved", online: "● Online", last_seen: "Last seen recently",
+    you_typing: "✍️ You are typing...", recording: "🎤 Recording voice note...",
+    is_typing: "is typing...", is_listening: "is listening...",
+    voice_call: "Voice Call", video_call: "Video Call",
+    local_mode: "📱 Local Mode (Offline)", online_mode: "☁️ Online (Firebase Connected)",
+    sponsored: "📢 SPONSORED AD", notifications: "🔔 Notifications"
+  },
+  ig: {
+    home: "Ụlọ", live: "Live", chat: "Nkata", upload: "Bulite", profile: "Profaịlụ",
+    search_placeholder: "🔍 Chọọ ndị mmadụ ma ọ bụ ozi...",
+    new_posts: "Vidiyo na foto ọhụrụ",
+    world_live: "WORLD LIVE", start_live: "Malite Live Ugbu a", stop_live: "Kwụsị Live",
+    messages: "Ozi na Oku", type_message: "Dee ozi ma ọ bụ pịa 🎤...",
+    send: "Zipu", upload_title: "Bulite foto ma ọ bụ vidiyo", whats_on_mind: "Gịnị ka ị na-eche taa?",
+    publish: "Bipụta Ugbu a", my_profile: "Profaịlụ m", edit_profile: "Dezie Profaịlụ",
+    change_account: "Gbanwee Akaụntụ / Debanye aha", connect_firebase: "☁️ Jikọọ Firebase",
+    admin_panel: "👑 Admin Panel (Sulaiman)", language: "🌍 Asụsụ",
+    my_posts: "Ozi m", saved_posts: "🔖 Ozi echekwara", following: "Na-eso",
+    followers: "Ndị na-eso", saved: "Echekwara", online: "● Nọ n'ịntanetị", last_seen: "Ahụrụ ya n'oge na-adịbeghị anya",
+    you_typing: "✍️ Ị na-ede...", recording: "🎤 Na-edekọ olu...",
+    is_typing: "na-ede...", is_listening: "na-ege ntị...",
+    voice_call: "Oku olu", video_call: "Oku vidiyo",
+    local_mode: "📱 Ọnọdụ mpaghara", online_mode: "☁️ Nọ n'ịntanetị",
+    sponsored: "📢 MGBAZI", notifications: "🔔 Ọkwa"
+  },
+  yo: {
+    home: "Ile", live: "Live", chat: "Ìfọ̀rọ̀wérọ̀", upload: "Gbé sókè", profile: "Profile",
+    search_placeholder: "🔍 Wá ènìyàn tàbí àwọn ìfiránṣẹ́...",
+    new_posts: "Àwọn fídíò àti àwòrán tuntun",
+    world_live: "WORLD LIVE", start_live: "Bẹ̀rẹ̀ Live Báyìí", stop_live: "Dá Live dúró",
+    messages: "Àwọn ìfiránṣẹ́ & Ìpè", type_message: "Kọ ìfiránṣẹ́ tàbí tẹ 🎤...",
+    send: "Firánṣẹ́", upload_title: "Gbé àwòrán tàbí fídíò sókè", whats_on_mind: "Kí ni ó wà lọ́kàn rẹ lónìí?",
+    publish: "Tẹ̀jáde Báyìí", my_profile: "Profile Mi", edit_profile: "Ṣatúnṣe Profile",
+    change_account: "Yí Àkọọ́lẹ̀ padà / Forúkọsilẹ̀", connect_firebase: "☁️ So Firebase pọ̀",
+    admin_panel: "👑 Admin Panel (Sulaiman)", language: "🌍 Èdè",
+    my_posts: "Àwọn ìfiránṣẹ́ mi", saved_posts: "🔖 Àwọn tí a fi pamọ́", following: "Títẹ̀lé",
+    followers: "Àwọn olùtẹ̀lé", saved: "Ti fi pamọ́", online: "● Wà lórí ayélujára", last_seen: "A rí i láìpẹ́",
+    you_typing: "✍️ O ń tẹ̀...", recording: "🎤 Ó ń gba ohùn...",
+    is_typing: "ń tẹ̀...", is_listening: "ń fetí sí...",
+    voice_call: "Ìpè ohùn", video_call: "Ìpè fídíò",
+    local_mode: "📱 Ipo agbegbe", online_mode: "☁️ Wà lórí ayélujára",
+    sponsored: "📢 ÌPOLÓWÓ", notifications: "🔔 Àwọn ìfitónilétí"
+  }
+};
+
+function t(key) {
+  const lang = (state && state.lang) || "ha";
+  return (translations[lang] && translations[lang][key]) || translations.ha[key] || key;
+}
+
+function changeLanguage(lang) {
+  if (!translations[lang]) return;
+  state.lang = lang;
+  saveState();
+  applyLanguage();
+}
+
+function applyLanguage() {
+  const lang = state.lang || "ha";
+  document.documentElement.lang = lang;
+
+  // Update select
+  const sel = document.getElementById("langSelect");
+  if (sel) sel.value = lang;
+
+  // Nav buttons
+  const navMap = {
+    "nav-home": "home",
+    "nav-live": "live",
+    "nav-chat": "chat",
+    "nav-upload": "upload",
+    "nav-profile": "profile"
+  };
+  Object.keys(navMap).forEach(id => {
+    const btn = document.getElementById(id);
+    if (btn) {
+      const icon = btn.querySelector("strong");
+      const iconText = icon ? icon.outerHTML : "";
+      btn.innerHTML = `${iconText}${t(navMap[id])}`;
+    }
+  });
+
+  // Elements with data-i18n
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (key && t(key)) el.textContent = t(key);
+  });
+
+  // Placeholders & specific elements
+  const search = document.getElementById("searchInput");
+  if (search) search.placeholder = t("search_placeholder");
+
+  const chatInput = document.getElementById("chatInput");
+  if (chatInput) chatInput.placeholder = t("type_message");
+
+  const postText = document.getElementById("postText");
+  if (postText) postText.placeholder = t("whats_on_mind");
+
+  // Section titles
+  const homeH2 = document.querySelector("#home h2");
+  if (homeH2) homeH2.textContent = t("new_posts");
+
+  const liveH2 = document.querySelector("#live h2");
+  if (liveH2) liveH2.textContent = "🔴 " + t("world_live");
+
+  const chatH2 = document.querySelector("#chat h2");
+  if (chatH2) chatH2.textContent = "💬 " + t("messages");
+
+  const uploadH2 = document.querySelector("#upload h2");
+  if (uploadH2) uploadH2.textContent = "➕ " + t("upload_title");
+
+  const profileH2 = document.querySelector("#profile h2");
+  if (profileH2) profileH2.textContent = "👤 " + t("my_profile");
+
+  // Live button
+  const liveBtn = document.getElementById("liveBtn");
+  if (liveBtn && !liveStream) liveBtn.textContent = t("start_live");
+
+  // Profile tabs
+  const tabMine = document.getElementById("tabMyPosts");
+  if (tabMine) tabMine.textContent = t("my_posts");
+  const tabSaved = document.getElementById("tabSavedPosts");
+  if (tabSaved) tabSaved.textContent = t("saved_posts");
+
+  // Cloud status
+  const cloud = document.getElementById("cloudStatus");
+  if (cloud) {
+    cloud.textContent = state.firebaseUrl ? t("online_mode") : t("local_mode");
+  }
+
+  // Publish button
+  const pubBtn = document.querySelector("#upload .primary");
+  if (pubBtn) pubBtn.textContent = t("publish");
+}
+
+const defaultPosts = [
+  {
+    id: 1,
+    author: "Amina Bello",
+    avatar: "👩🏽",
+    location: "Lagos, Nigeria · 2h",
+    text: "Barka da zuwa WORLD CONNECT! Wurin haɗuwa da abokai a ko'ina a duniya.",
+    banner: "🌍 WORLD CONNECT",
+    pink: false,
+    likes: 12,
+    liked: false,
+    saved: false,
+    reactions: { "❤️": 5, "😂": 2, "🔥": 8, "😮": 1, "😢": 0 },
+    myReaction: null,
+    comments: [{ user: "John Musa", text: "Muna godiya sosai!" }]
+  },
+  {
+    id: 2,
+    author: "John Musa",
+    avatar: "🧑🏾",
+    location: "Abuja, Nigeria · 5h",
+    text: "Rana ta faɗi, lokaci mai kyau na hutawa.",
+    banner: "🌅 Beautiful moments",
+    pink: true,
+    likes: 8,
+    liked: false,
+    saved: false,
+    reactions: { "❤️": 3, "😂": 0, "🔥": 4, "😮": 2, "😢": 1 },
+    myReaction: null,
+    comments: []
+  }
+];
+
+/* ===================== SECURITY CORE ===================== */
+
+function escapeHtml(str) {
+  if (str == null) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function sanitizeText(str, maxLen = 500) {
+  if (!str) return "";
+  let clean = String(str).trim().slice(0, maxLen);
+  // Remove potential script-like patterns
+  clean = clean.replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "");
+  clean = clean.replace(/javascript:/gi, "");
+  clean = clean.replace(/on\w+\s*=/gi, "");
+  return clean;
+}
+
+// Simple but effective obfuscation + integrity for localStorage
+// (Not military-grade, but stops casual inspection and tampering)
+async function deriveKey(password) {
+  const enc = new TextEncoder();
+  const keyMaterial = await crypto.subtle.importKey(
+    "raw", enc.encode(password), { name: "PBKDF2" }, false, ["deriveKey"]
+  );
+  return crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: enc.encode("wc_saulawa_salt_2026"), iterations: 100000, hash: "SHA-256" },
+    keyMaterial,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["encrypt", "decrypt"]
+  );
+}
+
+async function encryptData(data, password = "wc_default_protect_key_v6") {
+  try {
+    const key = await deriveKey(password);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const encoded = new TextEncoder().encode(JSON.stringify(data));
+    const cipher = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoded);
+    const combined = new Uint8Array(iv.length + cipher.byteLength);
+    combined.set(iv);
+    combined.set(new Uint8Array(cipher), iv.length);
+    return btoa(String.fromCharCode(...combined));
+  } catch (e) {
+    console.warn("Encrypt fallback");
+    return btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  }
+}
+
+async function decryptData(encrypted, password = "wc_default_protect_key_v6") {
+  try {
+    const key = await deriveKey(password);
+    const combined = Uint8Array.from(atob(encrypted), c => c.charCodeAt(0));
+    const iv = combined.slice(0, 12);
+    const data = combined.slice(12);
+    const decrypted = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, data);
+    return JSON.parse(new TextDecoder().decode(decrypted));
+  } catch (e) {
+    // Fallback for older/non-encrypted data
+    try {
+      return JSON.parse(decodeURIComponent(escape(atob(encrypted))));
+    } catch (e2) {
+      return null;
+    }
+  }
+}
+
+async function sha256(message) {
+  const msgBuffer = new TextEncoder().encode(message);
+  const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+/* ===================== STATE ===================== */
+
+let state = {
+  user: { name: "Sulaiman Yunusa Saulawa", bio: "Founder & CEO — WORLD CONNECT 🌍", loggedIn: false },
+  adminHash: DEFAULT_ADMIN_HASH,
+  isDefaultPassword: true,
+  verifiedUsers: ["Sulaiman Yunusa Saulawa", "Amina Bello", "David"],
+  ad: {
+    visible: true,
+    title: "Tallata Kasuwancinka a WORLD CONNECT!",
+    desc: "Isar da saƙon hajarka zuwa dubban mutane a kullum. Tuntuɓi Admin don sanya tallanka a nan.",
+    btnText: "Nemi Talla Yanzu →"
+  },
+  darkMode: false,
+  lang: "ha",
+  firebaseUrl:"https:wold-connect-227dd-default-rtdb.firebaseio.com",
+  following: [],
+  posts: defaultPosts,
+  notifications: [
+    "👑 <b>WORLD CONNECT:</b> Barka da zuwa shafin Sulaiman Yunusa Saulawa!",
+    "👩🏽 <b>Amina Bello ✅</b> ta yi maka barka da zuwa!"
+  ],
+  myStory: null,
+  failedAttempts: 0,
+  lockUntil: 0,
+  lastPostTime: 0,
+  lastBroadcastTime: 0
+};
+
+let liveStream = null;
+let callStream = null;
+let callInterval = null;
+let callSeconds = 0;
+let isMuted = false;
+let currentChatName = "Amina Bello";
+let currentChatIcon = "👩🏽";
+let profileTab = "mine";
+let adminAuthenticated = false;
+let adminActivityTimer = null;
+
+/* ===================== PERSISTENCE ===================== */
+
+async function saveState() {
+  try {
+    const encrypted = await encryptData(state);
+    localStorage.setItem(STORAGE_KEY, encrypted);
+  } catch (e) {
+    console.warn("Storage error");
+  }
+}
+
+async function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const data = await decryptData(raw);
+    if (data && typeof data === "object") {
+      state = { ...state, ...data };
+      // Safety: never allow empty adminHash
+      if (!state.adminHash) state.adminHash = DEFAULT_ADMIN_HASH;
+    }
+  } catch (e) {
+    console.warn("Load state failed, using defaults");
+  }
+}
+
+/* ===================== ADMIN SECURITY ===================== */
+
+function isAdminLocked() {
+  return Date.now() < (state.lockUntil || 0);
+}
+
+function getRemainingLockSeconds() {
+  return Math.ceil(((state.lockUntil || 0) - Date.now()) / 1000);
+}
+
+function updateLockUI() {
+  const warning = document.getElementById("lockWarning");
+  const loginBtn = document.getElementById("adminLoginBtn");
+  const passInput = document.getElementById("adminPassInput");
+
+  if (isAdminLocked()) {
+    const secs = getRemainingLockSeconds();
+    warning.textContent = `🔒 An kulle Admin Panel. Jira ${secs} seconds.`;
+    warning.classList.add("show");
+    loginBtn.disabled = true;
+    loginBtn.style.opacity = "0.55";
+    passInput.disabled = true;
+    setTimeout(() => {
+      if (!isAdminLocked()) {
+        warning.classList.remove("show");
+        loginBtn.disabled = false;
+        loginBtn.style.opacity = "1";
+        passInput.disabled = false;
+        state.failedAttempts = 0;
+        saveState();
+      } else {
+        updateLockUI();
+      }
+    }, 1000);
+  } else {
+    warning.classList.remove("show");
+    loginBtn.disabled = false;
+    loginBtn.style.opacity = "1";
+    passInput.disabled = false;
+  }
+}
+
+function recordFailedAttempt() {
+  state.failedAttempts = (state.failedAttempts || 0) + 1;
+  if (state.failedAttempts >= MAX_ATTEMPTS) {
+    state.lockUntil = Date.now() + LOCK_DURATION_MS;
+    state.failedAttempts = 0;
+  }
+  saveState();
+  updateLockUI();
+}
+
+function clearFailedAttempts() {
+  state.failedAttempts = 0;
+  state.lockUntil = 0;
+  saveState();
+}
+
+function startAdminSession() {
+  adminAuthenticated = true;
+  sessionStorage.setItem(SESSION_KEY, Date.now().toString());
+  resetAdminActivityTimer();
+}
+
+function endAdminSession() {
+  adminAuthenticated = false;
+  sessionStorage.removeItem(SESSION_KEY);
+  if (adminActivityTimer) clearTimeout(adminActivityTimer);
+}
+
+function resetAdminActivityTimer() {
+  if (adminActivityTimer) clearTimeout(adminActivityTimer);
+  adminActivityTimer = setTimeout(() => {
+    if (adminAuthenticated) {
+      endAdminSession();
+      closeAdminModal();
+      alert("Admin session ya ƙare saboda rashin aiki (15 minti). Sake shiga.");
+    }
+  }, ADMIN_SESSION_TIMEOUT);
+}
+
+function checkAdminSession() {
+  const ts = sessionStorage.getItem(SESSION_KEY);
+  if (!ts) return false;
+  const age = Date.now() - parseInt(ts, 10);
+  if (age > ADMIN_SESSION_TIMEOUT) {
+    endAdminSession();
+    return false;
+  }
+  return true;
+}
+
+/* ===================== RATE LIMITING ===================== */
+
+function canPost() {
+  const now = Date.now();
+  if (now - (state.lastPostTime || 0) < POST_COOLDOWN_MS) {
+    const wait = Math.ceil((POST_COOLDOWN_MS - (now - state.lastPostTime)) / 1000);
+    const el = document.getElementById("postRateLimit");
+    el.textContent = `⏳ Jira ${wait} seconds kafin ka sake wallafa.`;
+    el.classList.add("show");
+    setTimeout(() => el.classList.remove("show"), 3000);
+    return false;
+  }
+  return true;
+}
+
+function canBroadcast() {
+  const now = Date.now();
+  if (now - (state.lastBroadcastTime || 0) < BROADCAST_COOLDOWN_MS) {
+    const wait = Math.ceil((BROADCAST_COOLDOWN_MS - (now - state.lastBroadcastTime)) / 1000);
+    const el = document.getElementById("broadcastRateLimit");
+    el.textContent = `⏳ Jira ${wait} seconds kafin ka sake aika sanarwa.`;
+    el.classList.add("show");
+    setTimeout(() => el.classList.remove("show"), 3000);
+    return false;
+  }
+  return true;
+}
+
+/* ===================== CORE APP ===================== */
+
+async function syncFromFirebase() {
+  if (!state.firebaseUrl) return;
+  try {
+    const cleanUrl = state.firebaseUrl.replace(/\/$/, "");
+    const res = await fetch(`${cleanUrl}/posts.json`);
+    const data = await res.json();
+    if (data) {
+      const cloudPosts = Object.values(data).sort((a, b) => b.id - a.id);
+      if (cloudPosts.length > 0) {
+        state.posts = cloudPosts;
+        await saveState();
+        renderPosts();
+      }
+    }
+  } catch (e) {
+    console.warn("Firebase sync error");
+  }
+}
+
+async function pushPostToFirebase(post) {
+  if (!state.firebaseUrl) return;
+  try {
+    const cleanUrl = state.firebaseUrl.replace(/\/$/, "");
+    await fetch(`${cleanUrl}/posts/${post.id}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(post)
+    });
+  } catch (e) {
+    console.warn("Firebase push error");
+  }
+}
+
+async function initApp() {
+  await loadState();
+  if (!state.lang) state.lang = "ha";
+  if (state.darkMode) {
+    document.body.classList.add("dark");
+    document.getElementById("themeBtn").textContent = "☀️";
+  }
+  applyLanguage();
+  renderAd();
+  updateProfileUI();
+  renderPosts();
+  renderNotifs();
+  if (state.firebaseUrl) {
+    document.getElementById("cloudStatus").textContent = t("online_mode");
+    syncFromFirebase();
+  }
+  if (checkAdminSession()) {
+    adminAuthenticated = true;
+  }
+}
+
+function isUserVerified(name) {
+  return (state.verifiedUsers || []).some(u => u.toLowerCase() === String(name).toLowerCase());
+}
+
+function renderAd() {
+  const box = document.getElementById("adBannerContainer");
+  if (!state.ad || !state.ad.visible) {
+    box.style.display = "none";
+    return;
+  }
+  box.style.display = "block";
+  document.getElementById("adTitleDisplay").textContent = state.ad.title || "";
+  document.getElementById("adDescDisplay").textContent = state.ad.desc || "";
+  document.getElementById("adLinkDisplay").textContent = state.ad.btnText || "Duba";
+}
+
+function adClicked() {
+  alert("Don sanya tallanka a WORLD CONNECT, tuntuɓi Mamallakin manhajar: Sulaiman Yunusa Saulawa!");
+}
+
+function toggleDarkMode() {
+  state.darkMode = !state.darkMode;
+  document.body.classList.toggle("dark", state.darkMode);
+  document.getElementById("themeBtn").textContent = state.darkMode ? "☀️" : "🌙";
+  saveState();
+}
+
+function go(id, b) {
+  document.querySelectorAll(".page").forEach(x => x.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".nav button").forEach(x => x.classList.remove("active"));
+  if (b) b.classList.add("active");
+  if (id === "profile") renderProfilePosts();
+  window.scrollTo(0, 0);
+}
+
+function goTab(id) {
+  go(id, document.getElementById("nav-" + id));
+}
+
+function buildPostCard(post) {
+  const isFollowing = state.following.includes(post.author);
+  const isMe = post.author === state.user.name;
+  const verifiedBadge = isUserVerified(post.author) ? `<span class="verified" title="Verified">✅</span>` : "";
+
+  // Ensure reactions object exists
+  if (!post.reactions) {
+    post.reactions = { "❤️": 0, "😂": 0, "🔥": 0, "😮": 0, "😢": 0 };
+  }
+  if (!post.myReaction) post.myReaction = null;
+
+  let mediaHTML = "";
+  if (post.mediaUrl) {
+    if (post.mediaType === "video") {
+      mediaHTML = `<div class="post" style="background:#000;padding:0"><video src="${escapeHtml(post.mediaUrl)}" controls></video></div>`;
+    } else {
+      mediaHTML = `<div class="post" style="background:#000;padding:0"><img src="${escapeHtml(post.mediaUrl)}" alt="Post"></div>`;
+    }
+  } else {
+    const bannerText = escapeHtml(post.banner || post.text || "");
+    mediaHTML = `<div class="post ${post.pink ? "pink" : ""}">${bannerText}</div>`;
+  }
+
+  const commentsHTML = (post.comments || []).map(c => {
+    const cBadge = isUserVerified(c.user) ? " ✅" : "";
+    return `<div class="comment-item"><b>${escapeHtml(c.user)}${cBadge}:</b> ${escapeHtml(c.text)}</div>`;
+  }).join("");
+
+  // Build reactions bar
+  const reactionEmojis = ["❤️", "😂", "🔥", "😮", "😢"];
+  const reactionsHTML = reactionEmojis.map(emoji => {
+    const count = post.reactions[emoji] || 0;
+    const active = post.myReaction === emoji ? "active" : "";
+    return `<button class="react-btn ${active}" onclick="reactToPost(${post.id}, '${emoji}')">${emoji} <span class="react-count">${count || ""}</span></button>`;
+  }).join("");
+
+  const safeAuthor = escapeHtml(post.author);
+  const safeLocation = escapeHtml(post.location || "");
+  const safeText = escapeHtml(post.text || "");
+
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="user-row">
+      <div class="user">
+        <div class="pfp">${post.avatar || "🙂"}</div>
+        <div>
+          <div class="username">${safeAuthor}${verifiedBadge}</div>
+          <div class="sub">${safeLocation}</div>
+        </div>
+      </div>
+      ${isMe
+        ? `<button class="del-btn" onclick="deletePost(${post.id})" title="Goge Post">🗑️</button>`
+        : `<button class="follow-btn ${isFollowing ? "following" : ""}" onclick="toggleFollow('${safeAuthor}')">${isFollowing ? "✓ Following" : "+ Follow"}</button>`
+      }
+    </div>
+    ${mediaHTML}
+    <div class="actions">
+      <button onclick="toggleLike(${post.id})" style="color:${post.liked ? "#e63d9a" : "var(--text)"}">
+        ${post.liked ? "♥" : "♡"} Like (${post.likes || 0})
+      </button>
+      <button onclick="toggleComments(this)">💬 Comment (${(post.comments || []).length})</button>
+      <button onclick="toggleSave(${post.id})" style="color:${post.saved ? "var(--primary)" : "var(--text)"}">
+        ${post.saved ? "🔖 Saved" : "🔖 Save"}
+      </button>
+      <button onclick="sharePost('${safeAuthor}')">↗ Share</button>
+    </div>
+    <div class="reactions">${reactionsHTML}</div>
+    ${post.text ? `<div class="caption"><b>${safeAuthor}${verifiedBadge}</b> ${safeText}</div>` : ""}
+    <div class="comments-box">
+      <div class="comments-list">${commentsHTML}</div>
+      <div class="comment-form">
+        <input type="text" placeholder="Rubuta comment..." maxlength="300">
+        <button onclick="addComment(${post.id}, this)">Tura</button>
+      </div>
+    </div>
+  `;
+  return card;
+}
+
+function renderPosts(filter = "") {
+  const feed = document.getElementById("feed");
+  feed.innerHTML = "";
+  const q = filter.toLowerCase();
+  const filtered = state.posts.filter(p =>
+    (p.author && p.author.toLowerCase().includes(q)) ||
+    (p.text && p.text.toLowerCase().includes(q))
+  );
+  filtered.forEach(post => feed.appendChild(buildPostCard(post)));
+}
+
+function filterPosts() {
+  renderPosts(document.getElementById("searchInput").value);
+}
+
+function toggleLike(id) {
+  const post = state.posts.find(p => p.id === id);
+  if (!post) return;
+  post.liked = !post.liked;
+  post.likes += post.liked ? 1 : -1;
+  saveState();
+  renderPosts(document.getElementById("searchInput").value);
+  renderProfilePosts();
+}
+
+function reactToPost(id, emoji) {
+  const post = state.posts.find(p => p.id === id);
+  if (!post) return;
+  if (!post.reactions) post.reactions = { "❤️": 0, "😂": 0, "🔥": 0, "😮": 0, "😢": 0 };
+
+  // Remove previous reaction if any
+  if (post.myReaction) {
+    post.reactions[post.myReaction] = Math.max(0, (post.reactions[post.myReaction] || 0) - 1);
+  }
+
+  // Toggle same reaction off, or set new one
+  if (post.myReaction === emoji) {
+    post.myReaction = null;
+  } else {
+    post.myReaction = emoji;
+    post.reactions[emoji] = (post.reactions[emoji] || 0) + 1;
+  }
+
+  saveState();
+  renderPosts(document.getElementById("searchInput").value);
+  renderProfilePosts();
+}
+
+function toggleSave(id) {
+  const post = state.posts.find(p => p.id === id);
+  if (!post) return;
+  post.saved = !post.saved;
+  saveState();
+  updateProfileUI();
+  renderPosts(document.getElementById("searchInput").value);
+  renderProfilePosts();
+}
+
+function deletePost(id) {
+  if (!confirm("Kana da tabbacin kana son goge wannan post ɗin?")) return;
+  state.posts = state.posts.filter(p => p.id !== id);
+  saveState();
+  renderPosts();
+  renderProfilePosts();
+}
+
+function toggleFollow(author) {
+  const cleanAuthor = sanitizeText(author, 40);
+  const idx = state.following.indexOf(cleanAuthor);
+  if (idx > -1) {
+    state.following.splice(idx, 1);
+  } else {
+    state.following.push(cleanAuthor);
+    addNotif(`Ka fara bin <b>${escapeHtml(cleanAuthor)}</b>.`);
+  }
+  updateProfileUI();
+  saveState();
+  renderPosts(document.getElementById("searchInput").value);
+}
+
+function toggleComments(btn) {
+  btn.closest(".card").querySelector(".comments-box").classList.toggle("open");
+}
+
+function addComment(postId, btn) {
+  const input = btn.previousElementSibling;
+  const text = sanitizeText(input.value, 300);
+  if (!text) return;
+  const post = state.posts.find(p => p.id === postId);
+  if (post) {
+    if (!post.comments) post.comments = [];
+    post.comments.push({ user: state.user.name, text });
+    saveState();
+    renderPosts(document.getElementById("searchInput").value);
+    input.value = "";
+  }
+}
+
+function sharePost(author) {
+  if (navigator.share) {
+    navigator.share({ title: "WORLD CONNECT", text: `Kalli rubutun ${author} a WORLD CONNECT!` });
+  } else {
+    alert("An kwafi hanyar haɗi (Link) na wannan post!");
+  }
+}
+
+function publishPost() {
+  if (!canPost()) return;
+
+  const text = sanitizeText(document.getElementById("postText").value, 1000);
+  const fileInput = document.getElementById("postFile");
+  const file = fileInput.files[0];
+
+  if (!text && !file) {
+    alert("Da fatan za a rubuta wani abu ko a zaɓi hoto/bidiyo.");
+    return;
+  }
+
+  // File size limit (100MB)
+  if (file && file.size > 100 * 1024 * 1024) {
+    alert("Fayil ɗin ya yi girma sosai (maksimum 8MB).");
+    return;
+  }
+
+  const createAndSave = (mediaUrl = null, mediaType = null) => {
+    const newPost = {
+      id: Date.now(),
+      author: state.user.name,
+      avatar: "🙂",
+      location: "Yanzu · Nigeria",
+      text: text,
+      banner: text ? `✨ ${text.slice(0, 60)}` : "✨ New Post",
+      pink: Math.random() > 0.5,
+      mediaUrl,
+      mediaType,
+      likes: 0,
+      liked: false,
+      saved: false,
+      reactions: { "❤️": 0, "😂": 0, "🔥": 0, "😮": 0, "😢": 0 },
+      myReaction: null,
+      comments: []
+    };
+    state.posts.unshift(newPost);
+    state.lastPostTime = Date.now();
+    saveState();
+    pushPostToFirebase(newPost);
+    renderPosts();
+    document.getElementById("postText").value = "";
+    fileInput.value = "";
+    goTab("home");
+  };
+if (file) {
+  if (file.type.startsWith("video/")) {
+    if (file.size > 100 * 1024 * 1024) {
+      alert("Bidiyon ya yi nauyi! Zaɓi bidiyo ƙasa da 100MB.");
+      return;
+    }
+    const videoUrl = URL.createObjectURL(file);
+    createAndSave(videoUrl, "video");
+  } else {
+    const reader = new FileReader();
+    reader.onload = e => createAndSave(e.target.result, "image");
+    reader.readAsDataURL(file);
+  }
+} else {
+  createAndSave();
+}
+}
+
+function openStoryModal() {
+  document.getElementById("storyModalTitle").textContent = "➕ Ƙara Sabon Story";
+  document.getElementById("storyCreateArea").style.display = "block";
+  document.getElementById("storyViewArea").style.display = "none";
+  document.getElementById("storyModal").classList.add("open");
+}
+function saveStory() {
+  const txt = sanitizeText(document.getElementById("storyTextInput").value, 300);
+  if (!txt) return;
+  state.myStory = txt;
+  saveState();
+  document.getElementById("storyTextInput").value = "";
+  document.getElementById("storyModal").classList.remove("open");
+  addNotif("An wallafa sabon Story naka!");
+}
+
+function viewStory(name, content) {
+  document.getElementById("storyModalTitle").textContent = `Labarin ${escapeHtml(name)}`;
+  document.getElementById("storyCreateArea").style.display = "none";
+  document.getElementById("storyViewArea").style.display = "block";
+  document.getElementById("storyViewContent").textContent = content; // textContent is safe
+  document.getElementById("storyModal").classList.add("open");
+}
+
+function addNotif(msg) {
+  // Store raw, render escaped
+  state.notifications.unshift(msg);
+  if (state.notifications.length > 50) state.notifications.pop();
+  saveState();
+  renderNotifs();
+}
+
+function renderNotifs() {
+  const badge = document.getElementById("notifBadge");
+  badge.textContent = state.notifications.length;
+  badge.style.display = state.notifications.length ? "inline-block" : "none";
+  // Notifications may contain limited HTML (we control them), but still escape user parts if needed
+  document.getElementById("notifList").innerHTML = state.notifications.map(n =>
+    `<div class="notif-item">${n}</div>`
+  ).join("");
+}
+
+function openNotifs() {
+  document.getElementById("notifModal").classList.add("open");
+  document.getElementById("notifBadge").style.display = "none";
+}
+
+let typingTimeout = null;
+let partnerTypingTimeout = null;
+
+function showActivityStatus(text, isRecording = false) {
+  const el = document.getElementById("chatActivityStatus");
+  if (!el) return;
+  if (!text) {
+    el.style.display = "none";
+    el.textContent = "";
+    return;
+  }
+  el.style.display = "block";
+  el.style.color = isRecording ? "#ef4444" : "var(--sub)";
+  el.style.fontWeight = isRecording ? "bold" : "normal";
+  el.textContent = text;
+}
+
+function onChatTyping() {
+  const input = document.getElementById("chatInput");
+  if (!input) return;
+
+  // Show that YOU are typing
+  if (input.value.trim().length > 0) {
+    showActivityStatus(t("you_typing"));
+  } else {
+    showActivityStatus("");
+  }
+
+  // Clear previous timeout
+  if (typingTimeout) clearTimeout(typingTimeout);
+
+  // Hide "you are typing" after 2 seconds of no typing
+  typingTimeout = setTimeout(() => {
+    if (!isRecording) showActivityStatus("");
+  }, 2000);
+
+  // Simulate the other person can also "see" you typing (just visual feedback for now)
+}
+
+function openChat(name, icon, firstMsg, isOnline = false) {
+  currentChatName = name;
+  currentChatIcon = icon;
+  document.getElementById("chatList").style.display = "none";
+  document.getElementById("chatWindow").style.display = "block";
+  
+  const statusHtml = isOnline 
+    ? `<span class="online-text" style="font-size:12px">● Online</span>` 
+    : `<span class="offline-text" style="font-size:12px">Last seen recently</span>`;
+  
+  document.getElementById("chatPartnerName").innerHTML = `${icon} ${escapeHtml(name)} <br>${statusHtml}`;
+  
+  const box = document.getElementById("chatMessages");
+  box.innerHTML = "";
+  const div = document.createElement("div");
+  div.className = "msg them";
+  div.textContent = firstMsg;
+  box.appendChild(div);
+
+  showActivityStatus("");
+
+  // Simulated partner typing (incoming)
+  if (partnerTypingTimeout) clearTimeout(partnerTypingTimeout);
+  partnerTypingTimeout = setTimeout(() => {
+    showActivityStatus(`${name} ${t("is_typing")}`);
+    setTimeout(() => {
+      // only clear if user is not typing/recording
+      const input = document.getElementById("chatInput");
+      if ((!input || !input.value.trim()) && !isRecording) {
+        showActivityStatus("");
+      }
+    }, 2200);
+  }, 1400);
+
+  if (isRecording) stopVoiceRecord(true);
+}
+
+function closeChat() {
+  stopVoiceRecord(true);
+  showActivityStatus("");
+  if (typingTimeout) clearTimeout(typingTimeout);
+  if (partnerTypingTimeout) clearTimeout(partnerTypingTimeout);
+  document.getElementById("chatWindow").style.display = "none";
+  document.getElementById("chatList").style.display = "block";
+}
+
+function sendMessage() {
+  const input = document.getElementById("chatInput");
+  const text = sanitizeText(input.value, 500);
+  if (!text) return;
+  const box = document.getElementById("chatMessages");
+  const me = document.createElement("div");
+  me.className = "msg me";
+  me.textContent = text;
+  box.appendChild(me);
+  input.value = "";
+  showActivityStatus(""); // stop "you are typing"
+  box.scrollTop = box.scrollHeight;
+
+  // Simulate partner typing then reply
+  setTimeout(() => {
+    showActivityStatus(`${currentChatName} ${t("is_typing")}`);
+  }, 400);
+
+  setTimeout(() => {
+    showActivityStatus("");
+    const reply = document.createElement("div");
+    reply.className = "msg them";
+    reply.textContent = `Na gode ${state.user.name}! Saƙonka ya iso lafiya. 👍`;
+    box.appendChild(reply);
+    box.scrollTop = box.scrollHeight;
+  }, 1600);
+}
+
+/* ===================== VOICE NOTES (Robust Version) ===================== */
+let mediaRecorder = null;
+let audioChunks = [];
+let isRecording = false;
+let recordStartTime = 0;
+let currentStream = null;
+
+function getSupportedMimeType() {
+  const types = [
+    'audio/webm;codecs=opus',
+    'audio/webm',
+    'audio/ogg;codecs=opus',
+    'audio/ogg',
+    'audio/mp4',
+    'audio/mpeg'
+  ];
+  for (const type of types) {
+    if (MediaRecorder.isTypeSupported(type)) return type;
+  }
+  return ''; // let browser choose
+}
+
+function toggleVoiceRecord() {
+  if (isRecording) {
+    stopVoiceRecord();
+  } else {
+    startVoiceRecord();
+  }
+}
+
+async function startVoiceRecord() {
+  if (isRecording) return;
+
+  // Check support
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    alert("❌ Browser ɗinka bai goyi bayan microphone ba.\nGwada Chrome ko Edge.");
+    return;
+  }
+  if (typeof MediaRecorder === 'undefined') {
+    alert("❌ Browser ɗinka bai goyi bayan MediaRecorder ba.\nGwada Chrome, Edge ko Firefox.");
+    return;
+  }
+
+  try {
+    currentStream = await navigator.mediaDevices.getUserMedia({ 
+      audio: {
+        echoCancellation: true,
+        noiseSuppression: true,
+        autoGainControl: true
+      } 
+    });
+
+    const mimeType = getSupportedMimeType();
+    const options = mimeType ? { mimeType } : {};
+    mediaRecorder = new MediaRecorder(currentStream, options);
+    audioChunks = [];
+    isRecording = true;
+    recordStartTime = Date.now();
+
+    mediaRecorder.ondataavailable = (e) => {
+      if (e.data && e.data.size > 0) {
+        audioChunks.push(e.data);
+      }
+    };
+
+    mediaRecorder.onerror = (e) => {
+      console.error("MediaRecorder error:", e);
+      alert("An sami matsala yayin ɗaukar murya.");
+      cleanupRecording();
+    };
+
+    mediaRecorder.onstop = () => {
+      const duration = Math.round((Date.now() - recordStartTime) / 1000);
+      cleanupRecording();
+
+      if (duration < 1 || audioChunks.length === 0) {
+        document.getElementById("voiceStatus").textContent = "⚠️ Saƙon ya yi gajere sosai. Gwada kuma.";
+        document.getElementById("voiceStatus").classList.add("show");
+        setTimeout(() => {
+          document.getElementById("voiceStatus").classList.remove("show");
+        }, 2500);
+        return;
+      }
+
+      const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        if (reader.result) {
+          sendVoiceNote(reader.result, duration);
+        }
+      };
+      reader.onerror = () => {
+        alert("An kasa ajiye saƙon murya.");
+      };
+      reader.readAsDataURL(blob);
+    };
+
+    mediaRecorder.start(250);
+    
+    // UI update
+    const btn = document.getElementById("voiceBtn");
+    btn.classList.add("recording");
+    btn.textContent = "⏹️";
+    document.getElementById("voiceStatus").textContent = "🔴 Ana ɗaukar murya... Danna ⏹️ don tura";
+    document.getElementById("voiceStatus").classList.add("show");
+    
+    // Show activity status so it is visible that you are recording
+    showActivityStatus(t("recording"), true);
+
+  } catch (err) {
+    console.error("getUserMedia error:", err);
+    let msg = "Ba a samu damar buɗe microphone ba.\n\n";
+    
+    if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+      msg += "❌ Ka ƙi ba da izini.\nJe Settings → Site settings → Microphone → Allow.";
+    } else if (err.name === 'NotFoundError') {
+      msg += "❌ Ba a sami microphone ba a wayarka.";
+    } else if (location.protocol === 'file:') {
+      msg += "⚠️ Kana buɗe fayil a kai tsaye (file://).\n\nHanyoyin gyara:\n1. Yi amfani da Chrome\n2. Ko ajiye shi a online (Netlify/GitHub Pages)\n3. Ko yi amfani da 'Live Server' a VS Code";
+    } else {
+      msg += "Error: " + (err.message || err.name);
+    }
+    
+    alert(msg);
+    cleanupRecording();
+  }
+}
+
+function cleanupRecording() {
+  if (currentStream) {
+    currentStream.getTracks().forEach(t => t.stop());
+    currentStream = null;
+  }
+  const btn = document.getElementById("voiceBtn");
+  if (btn) {
+    btn.classList.remove("recording");
+    btn.textContent = "🎤";
+  }
+  const status = document.getElementById("voiceStatus");
+  if (status) status.classList.remove("show");
+  isRecording = false;
+  showActivityStatus(""); // clear recording indicator
+}
+
+function stopVoiceRecord(force = false) {
+  if (!isRecording && !force) return;
+  
+  if (mediaRecorder && mediaRecorder.state !== "inactive") {
+    try {
+      mediaRecorder.stop();
+    } catch (e) {
+      cleanupRecording();
+    }
+  } else {
+    cleanupRecording();
+  }
+}
+
+function sendVoiceNote(dataUrl, duration) {
+  const box = document.getElementById("chatMessages");
+  if (!box) return;
+
+  // My voice note
+  const me = document.createElement("div");
+  me.className = "msg me voice";
+  me.innerHTML = `
+    <span style="font-size:18px">🎤</span>
+    <audio controls src="${dataUrl}" style="max-width:160px"></audio>
+    <small style="opacity:0.85;font-size:11px">${duration}s</small>
+  `;
+  box.appendChild(me);
+  box.scrollTop = box.scrollHeight;
+
+  // Show that partner is "listening / typing"
+  showActivityStatus(`${currentChatName} ${t("is_listening")}`);
+
+  setTimeout(() => {
+    showActivityStatus(`${currentChatName} ${t("is_typing")}`);
+  }, 700);
+
+  // Simulated reply
+  setTimeout(() => {
+    showActivityStatus("");
+    const reply = document.createElement("div");
+    reply.className = "msg them";
+    reply.textContent = `Na ji Voice Note ɗinka (${duration}s)! Na gode ${state.user.name} 👍🎤`;
+    box.appendChild(reply);
+    box.scrollTop = box.scrollHeight;
+  }, 1800);
+}
+
+// CALLS
+async function startCall(name, icon, mode) {
+  const screen = document.getElementById("callScreen");
+  const typeLabel = document.getElementById("callTypeLabel");
+  const avatar = document.getElementById("callAvatar");
+  const partner = document.getElementById("callPartner");
+  const timer = document.getElementById("callTimer");
+  const videoEl = document.getElementById("callVideo");
+
+  partner.textContent = name;
+  avatar.textContent = icon;
+  timer.textContent = "Ana kira...";
+  screen.classList.add("open");
+
+  if (mode === "video") {
+    typeLabel.textContent = "📹 VIDEO CALL";
+    try {
+      callStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      videoEl.srcObject = callStream;
+      videoEl.style.display = "block";
+      avatar.style.display = "none";
+    } catch (e) {
+      videoEl.style.display = "none";
+      avatar.style.display = "grid";
+    }
+  } else {
+    typeLabel.textContent = "📞 VOICE CALL";
+    videoEl.style.display = "none";
+    avatar.style.display = "grid";
+    try {
+      callStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    } catch (e) {}
+  }
+
+  setTimeout(() => {
+    if (!screen.classList.contains("open")) return;
+    callSeconds = 0;
+    timer.textContent = "00:00 · An haɗa kira";
+    callInterval = setInterval(() => {
+      callSeconds++;
+      const mins = String(Math.floor(callSeconds / 60)).padStart(2, "0");
+      const secs = String(callSeconds % 60).padStart(2, "0");
+      timer.textContent = `${mins}:${secs}`;
+    }, 1000);
+  }, 1800);
+}
+
+function toggleMute() {
+  isMuted = !isMuted;
+  const btn = document.getElementById("muteBtn");
+  btn.classList.toggle("active", isMuted);
+  btn.textContent = isMuted ? "🔇" : "🎤";
+  if (callStream) callStream.getAudioTracks().forEach(t => t.enabled = !isMuted);
+}
+
+function toggleSpeaker() {
+  document.getElementById("speakerBtn").classList.toggle("active");
+}
+
+async function upgradeToVideo() {
+  const videoEl = document.getElementById("callVideo");
+  const avatar = document.getElementById("callAvatar");
+  document.getElementById("callTypeLabel").textContent = "📹 VIDEO CALL";
+  try {
+    if (callStream) callStream.getTracks().forEach(t => t.stop());
+    callStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+    videoEl.srcObject = callStream;
+    videoEl.style.display = "block";
+    avatar.style.display = "none";
+  } catch (e) {
+    alert("Ba a samu damar buɗe kamara ba.");
+  }
+}
+
+function endCall() {
+  clearInterval(callInterval);
+  if (callStream) {
+    callStream.getTracks().forEach(t => t.stop());
+    callStream = null;
+  }
+  document.getElementById("callScreen").classList.remove("open");
+}
+
+async function toggleLive() {
+  const video = document.getElementById("liveCam");
+  const banner = document.getElementById("liveBanner");
+  const btn = document.getElementById("liveBtn");
+  const status = document.getElementById("liveStatus");
+
+  if (!liveStream) {
+    try {
+      liveStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      video.srcObject = liveStream;
+      video.style.display = "block";
+      banner.style.display = "none";
+      btn.textContent = "Tsayar da Live";
+      btn.classList.add("danger");
+      status.textContent = "🔴 Kana kan iska kai tsaye (LIVE)!";
+    } catch (e) {
+      alert("Ba a samu damar buɗe kamara ba. Tabbatar ka ba browser izinin amfani da kamara.");
+    }
+  } else {
+    liveStream.getTracks().forEach(track => track.stop());
+    liveStream = null;
+    video.style.display = "none";
+    banner.style.display = "grid";
+    btn.textContent = "Fara Live Yanzu";
+    btn.classList.remove("danger");
+    status.textContent = "An tsayar da watsa shirin.";
+  }
+}
+
+function updateProfileUI() {
+  document.getElementById("profName").textContent = state.user.name;
+  document.getElementById("profVerifiedBadge").style.display = isUserVerified(state.user.name) ? "inline" : "none";
+  document.getElementById("profBio").textContent = state.user.bio;
+  document.getElementById("followingCount").textContent = state.following.length;
+  document.getElementById("savedCount").textContent = state.posts.filter(p => p.saved).length;
+}
+
+function switchProfileTab(tab) {
+  profileTab = tab;
+  document.getElementById("tabMyPosts").classList.toggle("active", tab === "mine");
+  document.getElementById("tabSavedPosts").classList.toggle("active", tab === "saved");
+  renderProfilePosts();
+}
+
+function renderProfilePosts() {
+  const container = document.getElementById("profilePostsList");
+  container.innerHTML = "";
+  const list = profileTab === "mine"
+    ? state.posts.filter(p => p.author === state.user.name)
+    : state.posts.filter(p => p.saved);
+
+  if (list.length === 0) {
+    container.innerHTML = `<div class="card" style="text-align:center;color:var(--sub);font-size:13px">Babu komai a nan tukuna.</div>`;
+    return;
+  }
+  list.forEach(p => container.appendChild(buildPostCard(p)));
+}
+
+function toggleEditProfile() {
+  const box = document.getElementById("editProfileBox");
+  box.style.display = box.style.display === "none" ? "block" : "none";
+  document.getElementById("editNameInput").value = state.user.name;
+  document.getElementById("editBioInput").value = state.user.bio;
+}
+
+function saveProfile() {
+  const newName = sanitizeText(document.getElementById("editNameInput").value, 40);
+  const newBio = sanitizeText(document.getElementById("editBioInput").value, 120);
+  if (newName) state.user.name = newName;
+  if (newBio) state.user.bio = newBio;
+  saveState();
+  updateProfileUI();
+  renderPosts();
+  document.getElementById("editProfileBox").style.display = "none";
+}
+
+function openAuthModal() {
+  document.getElementById("authModal").classList.add("open");
+}
+
+function registerUser() {
+  const name = sanitizeText(document.getElementById("authName").value, 40);
+  if (!name) {
+    alert("Da fatan za a rubuta sunanka.");
+    return;
+  }
+  state.user.name = name;
+  state.user.loggedIn = true;
+  saveState();
+  localStorage.setItem("wc_registered", "1");
+  updateProfileUI();
+  renderPosts();
+  document.getElementById("authModal").classList.remove("open");
+  addNotif(`Barka da shigowa WORLD CONNECT, <b>${escapeHtml(name)}</b>!`);
+}
+
+function openFirebaseModal() {
+  document.getElementById("fbUrlInput").value = state.firebaseUrl || "";
+  document.getElementById("firebaseModal").classList.add("open");
+}
+
+function saveFirebaseUrl() {
+  let url = sanitizeText(document.getElementById("fbUrlInput").value, 200);
+  // Basic URL validation
+  if (url && !url.startsWith("https://")) {
+    alert("Firebase URL dole ya fara da https://");
+    return;
+  }
+  state.firebaseUrl = url;
+  saveState();
+  document.getElementById("firebaseModal").classList.remove("open");
+  if (url) {
+    document.getElementById("cloudStatus").textContent = "☁️ Online (Firebase Connected)";
+    syncFromFirebase();
+    alert("An haɗa da Firebase!");
+  } else {
+    document.getElementById("cloudStatus").textContent = "📱 Local Mode (Offline)";
+  }
+}
+
+/* ===================== ADMIN ===================== */
+
+function openAdminModal() {
+  document.getElementById("adminLoginArea").style.display = "block";
+  document.getElementById("forceChangeArea").style.display = "none";
+  document.getElementById("adminControlsArea").style.display = "none";
+  document.getElementById("adminPassInput").value = "";
+
+  if (adminAuthenticated && checkAdminSession()) {
+    document.getElementById("adminLoginArea").style.display = "none";
+    showAdminControls();
+    resetAdminActivityTimer();
+  } else {
+    updateLockUI();
+  }
+  document.getElementById("adminModal").classList.add("open");
+}
+
+function closeAdminModal() {
+  document.getElementById("adminModal").classList.remove("open");
+}
+
+async function verifyAdmin() {
+  if (isAdminLocked()) {
+    updateLockUI();
+    return;
+  }
+
+  const pass = document.getElementById("adminPassInput").value;
+  if (!pass) {
+    alert("Da fatan za a shigar da kalmar sirri.");
+    return;
+  }
+
+  const inputHash = await sha256(pass);
+  const storedHash = state.adminHash || DEFAULT_ADMIN_HASH;
+
+  if (inputHash === storedHash) {
+    clearFailedAttempts();
+    startAdminSession();
+
+    if (state.isDefaultPassword) {
+      document.getElementById("adminLoginArea").style.display = "none";
+      document.getElementById("forceChangeArea").style.display = "block";
+      document.getElementById("forceNewPass").value = "";
+      document.getElementById("forceConfirmPass").value = "";
+    } else {
+      document.getElementById("adminLoginArea").style.display = "none";
+      showAdminControls();
+    }
+  } else {
+    recordFailedAttempt();
+    const remaining = MAX_ATTEMPTS - (state.failedAttempts || 0);
+    if (isAdminLocked()) {
+      alert("An kulle Admin Panel na minti 1.5 saboda ƙoƙari da yawa.");
+    } else {
+      alert(`Kalmar sirri ba daidai ba ce!\nRage ƙoƙari: ${remaining}`);
+    }
+    document.getElementById("adminPassInput").value = "";
+  }
+}
+
+async function forceChangePassword() {
+  const np = document.getElementById("forceNewPass").value.trim();
+  const confirm = document.getElementById("forceConfirmPass").value.trim();
+
+  if (np.length < 8) {
+    alert("Kalmar sirri dole ta kasance aƙalla haruffa 8.");
+    return;
+  }
+  if (np !== confirm) {
+    alert("Kalmar sirri ba su yi daidai ba.");
+    return;
+  }
+
+  const newHash = await sha256(np);
+  if (newHash === DEFAULT_ADMIN_HASH) {
+    alert("Ba za ka iya amfani da tsohuwar default password ba.");
+    return;
+  }
+
+  state.adminHash = newHash;
+  state.isDefaultPassword = false;
+  await saveState();
+
+  document.getElementById("forceChangeArea").style.display = "none";
+  showAdminControls();
+  alert("✅ An canza kalmar sirrin Admin cikin nasara!");
+}
+
+function showAdminControls() {
+  document.getElementById("adminControlsArea").style.display = "block";
+  document.getElementById("adminAdTitle").value = state.ad.title || "";
+  document.getElementById("adminAdDesc").value = state.ad.desc || "";
+  document.getElementById("adminAdBtnText").value = state.ad.btnText || "";
+  document.getElementById("adminAdVisible").checked = !!state.ad.visible;
+  renderAdminPosts();
+  resetAdminActivityTimer();
+}
+
+function adminLogout() {
+  endAdminSession();
+  document.getElementById("adminControlsArea").style.display = "none";
+  document.getElementById("adminLoginArea").style.display = "block";
+  document.getElementById("adminPassInput").value = "";
+  alert("An fita daga Admin Panel cikin nasara.");
+}
+
+function adminSaveAd() {
+  if (!adminAuthenticated) return;
+  resetAdminActivityTimer();
+  state.ad.title = sanitizeText(document.getElementById("adminAdTitle").value, 80) || "WORLD CONNECT";
+  state.ad.desc = sanitizeText(document.getElementById("adminAdDesc").value, 200);
+  state.ad.btnText = sanitizeText(document.getElementById("adminAdBtnText").value, 40) || "Duba Yanzu";
+  state.ad.visible = document.getElementById("adminAdVisible").checked;
+  saveState();
+  renderAd();
+  alert("An sabunta tallan shafin Home!");
+}
+
+function adminToggleVerify(give) {
+  if (!adminAuthenticated) return;
+  resetAdminActivityTimer();
+  const name = sanitizeText(document.getElementById("adminVerifyName").value, 40);
+  if (!name) {
+    alert("Rubuta sunan wanda za a ba da ko a cire wa alamar ✅.");
+    return;
+  }
+  if (!state.verifiedUsers) state.verifiedUsers = [];
+  if (give) {
+    if (!isUserVerified(name)) state.verifiedUsers.push(name);
+    addNotif(`👑 Admin ya ba <b>${escapeHtml(name)} ✅</b> alamar tabbaci!`);
+    alert(`An sanya alamar Verified (✅) ga ${name}!`);
+  } else {
+    state.verifiedUsers = state.verifiedUsers.filter(u => u.toLowerCase() !== name.toLowerCase());
+    alert(`An cire alamar Verified ga ${name}.`);
+  }
+  document.getElementById("adminVerifyName").value = "";
+  saveState();
+  updateProfileUI();
+  renderPosts();
+}
+
+function renderAdminPosts() {
+  document.getElementById("adminPostCount").textContent = state.posts.length;
+  const list = document.getElementById("adminPostsList");
+  list.innerHTML = state.posts.map(p => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid var(--border);font-size:12px">
+      <div><b>${escapeHtml(p.author)}:</b> ${escapeHtml((p.text || "Media Post").slice(0, 30))}...</div>
+      <button onclick="adminDeletePost(${p.id})" style="background:#d92638;color:white;border:0;padding:4px 8px;border-radius:6px;cursor:pointer">Goge</button>
+    </div>
+  `).join("");
+}
+
+function adminDeletePost(id) {
+  if (!adminAuthenticated) return;
+  resetAdminActivityTimer();
+  state.posts = state.posts.filter(p => p.id !== id);
+  saveState();
+  renderPosts();
+  renderAdminPosts();
+}
+
+function adminSendBroadcast() {
+  if (!adminAuthenticated) return;
+  if (!canBroadcast()) return;
+  resetAdminActivityTimer();
+
+  const msg = sanitizeText(document.getElementById("adminBroadcastInput").value, 200);
+  if (!msg) return;
+  addNotif(`👑 <b>Sulaiman Y. Saulawa (Admin):</b> ${escapeHtml(msg)}`);
+  document.getElementById("adminBroadcastInput").value = "";
+  state.lastBroadcastTime = Date.now();
+  saveState();
+  alert("An aika sanarwa ga dukkan masu amfani!");
+}
+
+async function adminChangePass() {
+  if (!adminAuthenticated) return;
+  resetAdminActivityTimer();
+
+  const np = document.getElementById("adminNewPass").value.trim();
+  const confirm = document.getElementById("adminConfirmPass").value.trim();
+
+  if (np.length < 8) {
+    alert("Kalmar sirri dole ta kasance aƙalla haruffa 8.");
+    return;
+  }
+  if (np !== confirm) {
+    alert("Kalmar sirri ba su yi daidai ba.");
+    return;
+  }
+
+  const newHash = await sha256(np);
+  state.adminHash = newHash;
+  state.isDefaultPassword = false;
+  await saveState();
+
+  document.getElementById("adminNewPass").value = "";
+  document.getElementById("adminConfirmPass").value = "";
+  alert("✅ An canza kalmar sirrin Admin cikin nasara!");
+}
+
+// Boot
+initApp();
+if (!localStorage.getItem("wc_registered")) {setTimeout(openAuthModal, 600); }
+</script>
+</body>
+</html>
