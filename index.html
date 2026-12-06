@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#063bba">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>WORLD CONNECT — Sulaiman Yunusa Saulawa</title>
+<style>
+:root{<script>
+const myDict = {
+  en: {
+    "nemanbidiyokofilm": "Search Video or Movie",
+    "nemobidiyo": "Search Video",
+    "nemanwakakoaudio": "Search Music or Audio",
+    "nemowaka": "Search Music",
+    "nemanlittattafai": "Search Books",
+    "nemolittafi": "Search Book",
+    "dorakowaneirinfayilmymedialibrary": "Upload Any File / My Media Library",
+    "dorafayiloli": "Upload Files",
+    "fayilolinasaukekoshare": "My Files — Download or Share",
+    "bakadorafayilbatukuna": "You haven't uploaded any files yet.",
+    "sannuaboki": "Hello, Friend!",
+    "wallafayanzu": "Post Now",
+    "nemoabokai": "Find Friends",
+    "sakonnidakira": "Messages & Calls",
+    "abokaina": "My Friends",
+    "kasuwa": "Marketplace"
+  },
+  yo: {
+    "nemanbidiyokofilm": "Wá Fídíò tàbí Fíìmù",
+    "nemobidiyo": "Wá Fídíò",
+    "nemanwakakoaudio": "Wá Orin tàbí Ohùn",
+    "nemowaka": "Wá Orin",
+    "nemanlittattafai": "Wá Àwọn Ìwé",
+    "nemolittafi": "Wá Ìwé",
+    "sannuaboki": "Pẹ̀lẹ́, Ọ̀rẹ́!",
+    "sakonnidakira": "Ìfọ̀rọ̀wérọ̀ àti Ìpè",
+    "abokaina": "Àwọn Ọ̀rẹ́ Mi",
+    "kasuwa": "Ọjà"
+  },
+  ig: {
+    "nemanbidiyokofilm": "Chọọ Vidiyo ma ọ bụ Ihe Nkiri",
+    "nemobidiyo": "Chọọ Vidiyo",
+    "nemanwakakoaudio": "Chọọ Egwu ma ọ bụ Ụda",
+    "nemowaka": "Chọọ Egwu",
+    "nemanlittattafai": "Chọọ Akwụkwọ",
+    "nemolittafi": "Chọọ Akwụkwọ",
+    "sannuaboki": "Ndewo, Enyi!",
+    "sakonnidakira": "Ozi na Oku",
+    "abokaina": "Ndị Enyi M",
+    "kasuwa": "Ahịa"
+  }
+};
+
+function normText(t) {
+  return t.toLowerCase().replace(/[^a-z]/g, '');
+}
+
+document.querySelectorAll('h1,h2,h3,h4,p,button,span,label').forEach(el => {
+  if (el.children.length === 0 && el.textContent.trim().length > 1) {
+    el.setAttribute('data-orig', el.textContent.trim());
+  }
+});
+
+let curLang = '';
+setInterval(() => {
+  const sel = document.querySelector('select');
+  if (!sel) return;
+  const v = sel.value.toLowerCase();
+  const l = v.includes('en') ? 'en' : v.includes('yo') ? 'yo' : v.includes('ig') ? 'ig' : 'ha';
+  if (l === curLang) return;
+  curLang = l;
+  document.querySelectorAll('[data-orig]').forEach(el => {
+    const orig = el.getAttribute('data-orig');
+    const key = normText(orig);
+    if (l === 'ha') el.textContent = orig;
+    else if (myDict[l] && myDict[l][key]) el.textContent = myDict[l][key];
+  });
+}, 400);
+</script>
+  --bg:#f3f6fc;
+  --card:#ffffff;
+  --text:#17233d;
+  --sub:#6c7890;
+  --border:#e5eaf3;
+  --input-bg:#ffffff;
+  --soft:#f4f7fc;
+  --primary:#0755d9;
+}
+body.dark{
+  --bg:#0d1321;
+  --card:#161f33;
+  --text:#f0f4fc;
+  --sub:#9aa7c0;
+  --border:#26324d;
+  --input-bg:#1e2942;
+  --soft:#1e2942;
+  --primary:#3b82f6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:background 0.2s,color 0.2s}
+header{background:linear-gradient(130deg,#03164c,#0867ee);color:white;padding:14px 16px;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:20px;font-weight:900}
+.tag{font-size:11px;color:#d6e7ff;margin-top:2px}
+.header-icons{display:flex;gap:8px;align-items:center}
+.icon-btn{background:rgba(255,255,255,0.16);border:0;color:white;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;position:relative;display:grid;place-items:center}
+.badge{position:absolute;top:-2px;right:-2px;background:#e63d9a;color:white;font-size:10px;font-weight:bold;padding:2px 5px;border-radius:10px}
+
+main{max-width:540px;margin:auto;padding:12px 12px 95px}
+.media-results{margin-top:10px}.media-result{border:1px solid var(--border);background:var(--soft);padding:10px;border-radius:10px;margin:8px 0}.media-result img{width:76px;height:100px;object-fit:cover;border-radius:6px}.media-result a{color:var(--primary);font-weight:bold}.media-result audio,.media-result video{width:100%;max-height:240px}.media-result small{display:block;color:var(--sub);margin-top:4px}
+.search-bar{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:20px;background:var(--card);color:var(--text);font-size:13px;margin-bottom:10px;outline:none}
+
+.stories{display:flex;gap:14px;overflow:auto;padding:8px 0}
+.story{text-align:center;font-size:11px;min-width:60px;color:var(--sub);cursor:pointer}
+.avatar{width:54px;height:54px;border-radius:50%;background:#dce9ff;border:3px solid var(--card);outline:3px solid #e63d9a;display:grid;place-items:center;margin:0 auto 6px;font-size:24px;overflow:hidden}
+
+.quick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.tile,.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:13px;box-shadow:0 3px 15px rgba(0,0,0,0.06);border:1px solid var(--border)}
+.tile{cursor:pointer;transition:transform 0.1s;padding:12px 8px;text-align:center;margin-bottom:0}
+.tile:active{transform:scale(0.98)}
+.tile b{display:block;margin:5px 0 2px;font-size:12px}
+.tile small,.sub{color:var(--sub);font-size:10px}
+.tile span{font-size:22px}
+
+.ad-banner{background:linear-gradient(125deg,#1e1b4b,#312e81,#4338ca);color:white;border-radius:16px;padding:14px;margin-bottom:14px;position:relative;border:1px solid #6366f1}
+.ad-tag{background:rgba(255,255,255,0.2);font-size:10px;font-weight:bold;padding:3px 8px;border-radius:10px;display:inline-block;margin-bottom:6px;letter-spacing:0.5px}
+.ad-title{font-size:16px;font-weight:bold;margin:0 0 4px}
+.ad-desc{font-size:12px;color:#e0e7ff;margin:0 0 10px;line-height:1.4}
+.ad-cta{background:#facc15;color:#1e1b4b;border:0;padding:8px 14px;border-radius:10px;font-weight:bold;font-size:12px;cursor:pointer;text-decoration:none;display:inline-block}
+
+.verified{color:#1d9bf0;font-size:14px;margin-left:3px;vertical-align:middle}
+
+h2{font-size:17px;margin:14px 3px 10px}
+.user-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.user{display:flex;align-items:center;gap:9px}
+.pfp{width:40px;height:40px;border-radius:50%;background:#dce9ff;color:#17233d;display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.username{font-weight:bold;font-size:13px}
+.sub{font-size:11px;margin-top:2px}
+.follow-btn{background:var(--soft);color:var(--primary);border:0;padding:6px 12px;border-radius:16px;font-size:12px;font-weight:bold;cursor:pointer}
+.follow-btn.following{background:var(--primary);color:white}
+.del-btn{background:none;border:0;color:#e63d9a;font-size:16px;cursor:pointer;padding:4px}
+
+.post{min-height:240px;border-radius:12px;background:linear-gradient(145deg,#06327e,#0878e9,#61c6ff);display:grid;place-content:center;text-align:center;color:white;font-weight:900;font-size:22px;overflow:hidden;padding:16px}
+.post.pink{background:linear-gradient(145deg,#21125d,#df5b89,#ffbd73)}
+.post img,.post video{width:100%;max-height:340px;object-fit:cover;display:block;border-radius:8px}
+
+
+.reaction-bar{display:flex;flex-wrap:wrap;gap:7px;padding:9px 0 3px}
+.reaction-btn{border:1px solid var(--border);background:var(--soft);color:var(--text);border-radius:18px;padding:6px 10px;font-size:14px;cursor:pointer}
+.reaction-btn.active{border-color:var(--primary);background:rgba(45,110,230,.16);font-weight:700}
+.reaction-btn .reaction-count{font-size:11px;margin-left:4px}
+
+.actions{display:flex;justify-content:space-between;padding:12px 2px 6px;border-bottom:1px solid var(--border)}
+.actions button,.nav button{border:0;background:none;color:var(--text);font-size:12px;cursor:pointer;font-weight:600}
+.caption{font-size:13px;line-height:1.5;margin-top:8px}
+
+.comments-box{margin-top:10px;padding-top:8px;display:none}
+.comments-box.open{display:block}
+.comment-item{font-size:12px;background:var(--soft);padding:7px 10px;border-radius:8px;margin-bottom:5px}
+.comment-reply{margin:6px 0 0 18px;padding-left:9px;border-left:2px solid var(--primary)}
+.reply-btn{border:0;background:transparent;color:var(--primary);font-size:11px;padding:5px 0;cursor:pointer}.replies-toggle{border:0;background:transparent;color:var(--primary);font-size:11px;font-weight:700;padding:5px 0 2px 18px;cursor:pointer}.replies-list{display:none}.replies-list.open{display:block}
+.reply-form{display:none;gap:6px;margin:5px 0 4px 18px}.reply-form.open{display:flex}.reply-form input{flex:1;min-width:0;margin:0;padding:7px;font-size:12px}.reply-form button{background:var(--primary);color:white;border:0;border-radius:7px;padding:5px 10px;font-size:11px}
+.comment-form{display:flex;gap:6px;margin-top:6px}
+.comment-form input{margin:0;padding:8px;font-size:12px}
+.comment-form button{background:var(--primary);color:white;border:0;border-radius:8px;padding:0 12px;font-size:12px;cursor:pointer}
+
+.page{display:none}
+.page.active{display:block}
+
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:9px 0 calc(9px + env(safe-area-inset-bottom));z-index:20;overflow-x:auto;gap:2px}.nav button{flex:1;min-width:38px;white-space:nowrap}main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}.page{display:none!important}.page.active{display:block!important}.modal{position:fixed!important;inset:0!important;display:none!important;place-items:center!important;z-index:1000!important}.modal.open{display:grid!important}.modal:not(.open){visibility:hidden!important;pointer-events:none!important}.chat-window{display:none!important}.chat-window.open{display:block!important}#adminControlsArea[hidden]{display:none!important}#overlaySourceImage{display:none!important}@media(max-width:420px){.nav button{font-size:9px}.nav strong{font-size:17px}.quick{gap:6px}.tile{padding:10px 5px}}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--sub)}
+.nav strong{font-size:19px}
+.nav .active{color:var(--primary);font-weight:bold}
+
+.primary{background:var(--primary);color:white;border:0;border-radius:10px;padding:12px;width:100%;font-weight:bold;margin-top:8px;cursor:pointer}
+.gold{background:linear-gradient(135deg,#d97706,#f59e0b);color:white}
+.danger{background:#d92638;color:white}
+.secondary{background:var(--soft);color:var(--text)}
+input,textarea,select{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;margin:7px 0;font:inherit;background:var(--input-bg);color:var(--text)}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab-btn{flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:bold;font-size:12px;cursor:pointer}
+.tab-btn.active{background:var(--primary);color:white;border-color:var(--primary)}
+
+.chat-list-item{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.chat-window{display:none}
+.chat-messages{height:260px;overflow-y:auto;background:var(--soft);border-radius:12px;padding:10px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:78%;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.4}
+.msg.them{background:var(--card);align-self:flex-start;border:1px solid var(--border)}
+.msg.me{background:var(--primary);color:white;align-self:flex-end}
+
+video#liveCam{width:100%;height:260px;object-fit:cover;border-radius:12px;background:#000;display:none}
+
+/* Call Overlay */
+.call-screen{position:fixed;inset:0;background:linear-gradient(160deg,#03164c,#0a2e73,#0d1321);color:white;z-index:100;display:none;flex-direction:column;justify-content:space-between;align-items:center;padding:40px 20px;text-align:center}
+.call-screen.open{display:flex}
+.call-avatar{width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,0.15);display:grid;place-items:center;font-size:48px;margin:20px auto;border:3px solid rgba(255,255,255,0.4);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,0.4)}70%{box-shadow:0 0 0 20px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.call-controls{display:flex;gap:18px;align-items:center;margin-bottom:20px}
+.call-btn{width:56px;height:56px;border-radius:50%;border:0;font-size:22px;cursor:pointer;display:grid;place-items:center;background:rgba(255,255,255,0.2);color:white}
+.call-btn.active{background:white;color:#03164c}
+.call-btn.end{background:#ef4444;width:64px;height:64px;font-size:26px}
+video#callVideo{width:100%;max-width:340px;height:210px;border-radius:16px;background:#000;object-fit:cover;display:none;margin:10px auto}
+
+.overlay-canvas-wrap canvas{display:block;width:100%;height:auto;max-height:52vh;object-fit:contain;background:#080808}.overlay-canvas-hint{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#cbd5e1;font-size:13px;pointer-events:none}.overlay-canvas-wrap.has-preview .overlay-canvas-hint{display:none}
+.modal{position:fixed;inset:0;background:rgba(10,20,40,0.7);display:none;place-items:center;padding:16px;z-index:50}
+.modal.open{display:grid}
+.modal-card{background:var(--card);color:var(--text);border-radius:18px;padding:20px;width:100%;max-width:420px;max-height:85vh;overflow-y:auto;border:1px solid var(--border)}
+.notif-item{padding:10px;border-bottom:1px solid var(--border);font-size:13px}
+.status-pill{display:inline-block;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:bold;background:#dcfce7;color:#166534;margin-bottom:8px}
+.owner-footer{text-align:center;font-size:11px;color:var(--sub);margin-top:18px;padding:10px;border-top:1px solid var(--border)}
+.admin-section{border-top:1px solid var(--border);padding-top:12px;margin-top:12px}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.file-link{display:block;padding:12px;background:var(--soft);border-radius:10px;color:var(--primary);overflow-wrap:anywhere}
+.market-item{border:1px solid var(--border);border-radius:12px;padding:12px;margin:8px 0;background:var(--soft)}
+.filter-choice{padding:11px 8px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-weight:700;cursor:pointer}.filter-choice.active{border:2px solid #2563eb;background:rgba(37,99,235,.16);box-shadow:0 0 0 2px rgba(37,99,235,.12)}
+
+/* Quote/overlay post layout */
+.quote-post{border:1px solid var(--border);background:var(--soft);border-radius:14px;padding:11px;margin:10px 0;overflow:hidden}
+.quote-post .quote-label{font-size:10px;font-weight:800;color:var(--primary);margin-bottom:6px;letter-spacing:.3px}
+.quote-post .quote-author{font-size:12px;font-weight:800;margin-bottom:5px}
+.quote-post .quote-text{font-size:12px;line-height:1.45;white-space:pre-wrap}
+.quote-post .quote-media{width:100%;max-height:230px;object-fit:contain;background:#080808;border-radius:9px;margin-top:8px;display:block}
+.quote-own-text{font-size:14px;line-height:1.5;white-space:pre-wrap;margin:8px 0}
+.quote-layout.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;align-items:start}
+.quote-layout.side .quote-post{margin:0;min-width:0}
+.quote-layout.side .quote-post .quote-media{max-height:190px}
+.quote-layout.top .quote-post{margin-top:0}
+.quote-layout.bottom .quote-post{margin-bottom:0}
+.quote-own-post{border:1px solid var(--primary);background:var(--card);border-radius:14px;padding:11px;margin:10px 0;overflow:hidden;min-width:0}
+.quote-own-post .quote-label{font-size:10px;font-weight:800;color:var(--primary);margin-bottom:6px;letter-spacing:.3px}
+.quote-own-media .quote-media{margin-top:8px}
+.quote-layout.side{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.quote-layout.side .quote-own-post,.quote-layout.side .quote-post{margin:0}
+.quote-layout.side .quote-media{max-height:190px}
+
+
+#videoOverlayStudio{align-items:flex-start!important;overflow-y:auto!important;padding:12px!important;overscroll-behavior:contain}#videoOverlayStudio .modal-card{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;padding:14px!important;margin:auto}#overlayCanvas{background:#111;border:1px solid var(--border);border-radius:12px;cursor:grab;width:100%;height:auto;max-height:42dvh;object-fit:contain;touch-action:none;display:block}#overlayCanvas:active{cursor:grabbing}#overlayBaseFile{display:block;width:100%;max-width:100%;box-sizing:border-box;margin:8px 0;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--soft);color:var(--text);font-size:13px}#videoOverlayStudio .overlay-controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}#videoOverlayStudio .overlay-controls label{display:block;min-width:0}#videoOverlayStudio input[type=range],#videoOverlayStudio input[type=number],#videoOverlayStudio select{width:100%;box-sizing:border-box}#videoOverlayStudio .overlay-preview-actions{display:flex;gap:8px;margin:9px 0}#videoOverlayStudio .overlay-preview-actions button{flex:1;min-width:0}#overlayExportBtn{width:100%;margin-top:10px;min-height:46px}@media(max-width:380px){#videoOverlayStudio .overlay-controls{grid-template-columns:1fr}}
+
+/* WORLD CONNECT refreshed home and profile cover overlay */
+.home-hero{position:relative;overflow:hidden;border-radius:20px;padding:20px 17px;margin:4px 0 14px;color:#fff;background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.28),transparent 32%),linear-gradient(125deg,#071b52,#075bd4 58%,#20b8c8);box-shadow:0 10px 26px rgba(5,55,140,.22)}
+.home-hero:after{content:'🌍';position:absolute;right:10px;bottom:-20px;font-size:112px;opacity:.13;transform:rotate(-12deg);pointer-events:none}
+.home-hero h2{font-size:22px;margin:5px 0 7px;max-width:78%;line-height:1.18}.home-hero p{font-size:12px;opacity:.9;margin:0 0 13px;max-width:75%;line-height:1.5}.hero-actions{display:flex;gap:8px;position:relative;z-index:1}.hero-actions button{border:0;border-radius:22px;padding:9px 13px;font-weight:700;font-size:11px;background:#fff;color:#0647a5}.hero-actions button:last-child{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.home-section-title{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 9px}.home-section-title h3{font-size:15px;margin:0}.home-section-title span{font-size:11px;color:var(--sub)}
+.home-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 15px}.home-tool{border:1px solid var(--border);background:var(--card);border-radius:14px;padding:11px 4px;text-align:center;color:var(--text);font-size:10px;font-weight:700;box-shadow:0 3px 12px rgba(0,0,0,.04);cursor:pointer}.home-tool b{display:block;font-size:22px;margin-bottom:5px}
+.stories{padding:10px 2px 13px}.story .avatar{box-shadow:0 3px 12px rgba(12,76,180,.13)}
+.quick .tile{border-radius:15px;min-height:82px;display:flex;flex-direction:column;justify-content:center;gap:4px;box-shadow:0 5px 16px rgba(0,0,0,.06)}
+#profileCover{height:145px!important;position:relative;overflow:hidden;border-radius:15px!important;margin-bottom:-42px!important;background:linear-gradient(120deg,#0756b8,#43b8d5)}#profileCover .cover-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#profileCover:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,18,55,.05),rgba(3,18,55,.38));pointer-events:none}
+@media(min-width:700px){.home-hero{padding:28px}.home-hero h2{font-size:28px}.home-tools{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.call-screen,.modal{display:none!important}.call-screen.open{display:flex!important}.modal.open{display:grid!important
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand">🌍 WORLD CONNECT</div>
+    <div class="tag">Watch • Chat • Share • Live</div>
+  </div>
+  <div class="header-icons">
+    <select id="languageSelect" aria-label="Zaɓi yare" onchange="setAppLanguage(this.value)" style="width:auto;max-width:112px;margin:0;padding:7px 8px;border-radius:18px;background:rgba(255,255,255,.16);color:white;border:1px solid rgba(255,255,255,.3);font-size:11px"><option value="ha">Hausa</option><option value="en">English</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option></select>
+    <button id="themeBtn" class="icon-btn" onclick="toggleDarkMode()" title="Yanayin Dare">🌙</button>
+    <button class="icon-btn" onclick="openNotifs()" title="Sanarwa">🔔<span id="notifBadge" class="badge">2</span></button>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="page active">
+    <input type="text" id="searchInput" class="search-bar" placeholder="🔍 Nemo mutane ko rubutu..." oninput="filterPosts()">
+
+    <div class="home-hero">
+      <div style="font-size:10px;font-weight:800;letter-spacing:1.5px;opacity:.85">WELCOME TO WORLD CONNECT</div>
+      <h2>Sannu, <span id="homeUserName">Aboki</span>! 👋</h2>
+      <p>Haɗu da mutane, raba lokutanka, ka kalli sabbin hotuna da bidiyoyi a wuri guda.</p>
+      <div class="hero-actions"><button onclick="go('upload')">＋ Wallafa yanzu</button><button onclick="goTab('friends')">👥 Nemo abokai</button></div>
+    </div>
+    <div class="home-section-title"><h3>✨ Abubuwan da ke faruwa</h3><span>Ka shiga cikin nishadi</span></div>
+    <div class="stories">
+      <div class="story" onclick="openStoryModal()"><div class="avatar" id="yourStoryAvatar">➕</div>Your story</div>
+      <div class="story" onclick="viewStory('Amina Bello ✅', 'Barka da zuwa WORLD CONNECT! Muna farin cikin ganin ku.')"><div class="avatar">👩🏽</div>Amina ✅</div>
+      <div class="story" onclick="viewStory('John Musa', 'Yau rana ce mai kyau don sabon aiki!')"><div class="avatar">🧑🏾</div>John</div>
+      <div class="story" onclick="viewStory('David ✅', 'Ku shirya don sabon shirin Live da yamma.')"><div class="avatar">👨🏻</div>David ✅</div>
+      <div class="story" onclick="viewStory('Fatima', 'Sannunku da zuwa abokai!')"><div class="avatar">👩🏾</div>Fatima</div>
+    </div>
+
+
+    <div class="quick">
+      <div class="tile" onclick="goTab('live')"><span>🔴</span><b>WORLD LIVE — Watsa shiri</b></div>
+      <div class="tile" onclick="startCall('Amina Bello', '👩🏽', 'voice')"><span>📞</span><b>Voice Call — Kiran murya</b></div>
+      <div class="tile" onclick="startCall('Amina Bello', '👩🏽', 'video')"><span>📹</span><b>Video Call — Kiran bidiyo</b></div>
+    </div>
+
+    <div id="adBannerContainer" class="ad-banner">
+      <span class="ad-tag">📢 TALLAN KASUWANCI</span>
+      <h4 id="adTitleDisplay" class="ad-title">Tallata Kasuwancinka a WORLD CONNECT!</h4>
+      <p id="adDescDisplay" class="ad-desc">Isar da saƙon hajarka zuwa dubban mutane a kullum. Tuntuɓi Admin don sanya tallanka a nan.</p>
+      <a id="adLinkDisplay" href="javascript:void(0)" onclick="adClicked()" class="ad-cta">Nemi Talla Yanzu →</a>
+    </div>
+
+    <div class="card"><h2 style="margin-top:0">🔎 Bincike</h2><input type="search" id="globalSearch" placeholder="Nemo posts, mutane ko kaya..." oninput="runGlobalSearch()"></div>
+    <div class="tabs"><button class="tab-btn active" id="feedAllBtn" onclick="showFeedMode('all')">🌍 Duk wallafe-wallafe</button><button class="tab-btn" id="feedReelsBtn" onclick="showFeedMode('reels')">🎞️ Reels</button></div>
+    <h2 id="feedHeading">Sabbin bidiyoyi da hotuna</h2>
+    <div id="feed"></div>
+  </section>
+
+  <section id="live" class="page">
+    <h2>🔴 WORLD LIVE — Watsa shiri</h2>
+    <div class="card">
+      <div id="liveBanner" class="post pink">🔴 LIVE<br><small style="font-size:13px;font-weight:normal">A shirye don watsa shiri kai tsaye</small></div>
+      <video id="liveCam" autoplay playsinline muted></video>
+      <p id="liveStatus" class="sub" style="font-size:13px;margin-top:10px">Danna maɓallin ƙasa don fara watsa shiri ta kamarar wayarka.</p>
+      <button id="liveBtn" class="primary" onclick="toggleLive()">Fara Live Yanzu</button>
+      <div id="liveAudienceControls" style="display:none;margin-top:12px">
+        <button class="tab-btn" onclick="requestToSpeak()">✋ Ina son yin magana</button>
+        <p id="liveRequestStatus" class="sub">Masu kallo za su iya neman izinin magana.</p>
+      </div>
+      <div id="liveHostRequests" class="card" style="display:none;margin-top:12px">
+        <b>📨 Buƙatun yin magana</b><div id="liveRequestsList" class="sub">Babu buƙata a yanzu.</div>
+      </div>
+      <div id="liveSpeakerStatus" class="sub" style="margin-top:8px"></div>
+      <button id="leaveLiveBtn" class="tab-btn" style="display:none;margin-top:10px" onclick="leaveLive()">🚪 Fita daga Live</button>
+    </div>
+  </section>
+
+  <section id="chat" class="page">
+    <h2>💬 Saƙonni da Kira</h2>
+    <div class="card" style="margin-bottom:12px">
+      <h3>👥 Ƙirƙiri Group Chat</h3>
+      <input id="groupNameInput" placeholder="Sunan group (misali: Iyali, Abokai)">
+      <input id="groupMembersInput" placeholder="Sunayen membobi, raba da waƙafi (misali: Amina, John)">
+      <button class="primary" onclick="createGroupChat()">➕ Ƙirƙiri Group</button>
+      <p class="sub" style="margin-bottom:0">Za ka iya ƙirƙirar group ka aika saƙonni a ciki. A yanzu ana ajiye saƙonni a wannan na’urar.</p>
+    </div>
+    <div id="groupChatList"></div>
+    <div id="chatList">
+      <div class="card chat-list-item">
+        <div style="display:flex;align-items:center;gap:12px;flex:1" onclick="openChat('Amina Bello', '👩🏽', 'Sannu! Barka da zuwa WORLD CONNECT.')">
+          <div class="pfp">👩🏽</div>
+          <div><b>Amina Bello <span class="verified" title="Verified Account">✅</span></b><div class="sub">Sannu! Barka da zuwa WORLD CONNECT.</div></div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button onclick="startCall('Amina Bello', '👩🏽', 'voice')" style="border:0;background:var(--soft);padding:8px 10px;border-radius:10px;cursor:pointer;font-size:15px" title="Kiran Murya">📞</button>
+          <button onclick="startCall('Amina Bello', '👩🏽', 'video')" style="border:0;background:var(--soft);padding:8px 10px;border-radius:10px;cursor:pointer;font-size:15px" title="Kiran Bidiyo">📹</button>
+        </div>
+      </div>
+
+      <div class="card chat-list-item">
+        <div style="display:flex;align-items:center;gap:12px;flex:1" onclick="openChat('John Musa', '🧑🏾', 'Yaya aiki? Kana lafiya?')">
+          <div class="pfp">🧑🏾</div>
+          <div><b>John Musa</b><div class="sub">Yaya aiki? Kana lafiya?</div></div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button onclick="startCall('John Musa', '🧑🏾', 'voice')" style="border:0;background:var(--soft);padding:8px 10px;border-radius:10px;cursor:pointer;font-size:15px" title="Kiran Murya">📞</button>
+          <button onclick="startCall('John Musa', '🧑🏾', 'video')" style="border:0;background:var(--soft);padding:8px 10px;border-radius:10px;cursor:pointer;font-size:15px" title="Kiran Bidiyo">📹</button>
+        </div>
+      </div>
+
+      <div class="card chat-list-item">
+        <div style="display:flex;align-items:center;gap:12px;flex:1" onclick="openChat('Fatima Ali', '👩🏾', 'Mun gode da haɗuwa a nan!')">
+          <div class="pfp">👩🏾</div>
+          <div><b>Fatima Ali</b><div class="sub">Mun gode da haɗuwa a nan!</div></div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button onclick="startCall('Fatima Ali', '👩🏾', 'voice')" style="border:0;background:var(--soft);padding:8px 10px;border-radius:10px;cursor:pointer;font-size:15px" title="Kiran Murya">📞</button>
+          <button onclick="startCall('Fatima Ali', '👩🏾', 'video')" style="border:0;background:var(--soft);padding:8px 10px;border-radius:10px;cursor:pointer;font-size:15px" title="Kiran Bidiyo">📹</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="chatWindow" class="card chat-window">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:1px solid var(--border);padding-bottom:8px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <button onclick="closeChat()" style="border:0;background:var(--soft);color:var(--text);padding:6px 10px;border-radius:8px;cursor:pointer">← Baya</button>
+          <div><strong id="chatPartnerName">Amina Bello</strong><div id="chatPresence" class="sub">⚫ Ba a haɗa Firebase ba</div><div id="myActivityStatus" class="sub">🟢 Kai: kana cikin manhaja</div></div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button onclick="startCall(currentChatName, currentChatIcon, 'voice')" style="border:0;background:var(--soft);padding:6px 10px;border-radius:8px;cursor:pointer">📞</button>
+          <button onclick="startCall(currentChatName, currentChatIcon, 'video')" style="border:0;background:var(--primary);color:white;padding:6px 10px;border-radius:8px;cursor:pointer">📹</button>
+        </div>
+      </div>
+      <div id="chatMessages" class="chat-messages"></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="recordVoiceBtn" onclick="toggleVoiceNoteRecording()" title="Taɓa don fara rikodin saƙon murya; sake taɓawa don tsayawa" aria-label="Rikodi ko tura saƙon murya" style="border:0;border-radius:10px;padding:0 13px;min-width:44px;min-height:42px;background:var(--soft);color:var(--text);font-size:20px">🎙️</button>
+        <input id="chatInput" type="text" placeholder="Rubuta saƙo..." style="margin:0" oninput="updateTypingStatus()" onkeypress="if(event.key==='Enter')sendMessage()">
+        <button onclick="sendMessage()" style="background:var(--primary);color:white;border:0;border-radius:10px;padding:0 16px;font-weight:bold;cursor:pointer">Tura</button>
+      </div>
+      <p class="sub" style="margin:6px 2px 0">🎙️ Taɓa makirufo don fara rikodin saƙon murya; sake taɓawa don tsayawa da aika shi. Mai karɓa zai iya kunna saƙon daga nan.</p>
+    </div>
+  </section>
+
+  <section id="friends" class="page">
+    <h2>👥 Abokaina</h2>
+    <div class="tabs">
+      <button class="tab-btn active" id="friendsTabMine" onclick="showFriendsTab('mine')">🤝 Abokaina</button>
+      <button class="tab-btn" id="friendsTabAdd" onclick="showFriendsTab('add')">➕ Ƙara Aboki</button>
+      <button class="tab-btn" id="friendsTabRequests" onclick="showFriendsTab('requests')">📨 Buƙatun Abota <span id="friendRequestCount">0</span></button>
+    </div>
+    <div class="card">
+      <input id="friendSearch" type="search" placeholder="🔎 Nemo aboki da suna..." oninput="renderFriends()">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <label class="sub" for="friendCityFilter">Tace ta gari:</label>
+        <select id="friendCityFilter" onchange="renderFriends()" style="flex:1;min-width:130px;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text)">
+          <option value="all">Dukkan garuruwa</option><option value="Abuja">Abuja</option><option value="Lagos">Lagos</option><option value="Kaduna">Kaduna</option><option value="Kano">Kano</option><option value="Other">Sauran wurare</option>
+        </select>
+        <select id="friendSortFilter" onchange="renderFriends()" style="flex:1;min-width:130px;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text)">
+          <option value="name">Jera da suna</option><option value="recent">Sabbin mutane</option>
+        </select>
+      </div>
+    </div>
+    <div id="friendsList"></div>
+    <p class="sub">Lura: Buƙatun abota da jerin abokai suna aiki a wannan na’urar kawai. Don su bayyana ga kowa a duk wayoyi, sai an haɗa tsarin asusun da cloud database.</p>
+  </section>
+
+  <section id="upload" class="page">
+    <h2>➕ Ɗora hoto ko bidiyo</h2>
+    <div class="card">
+      <textarea id="postText" rows="3" placeholder="Me kake son wallafawa a yau?"></textarea>
+      <label style="font-size:13px;font-weight:bold">Zaɓi hoto, bidiyo, sauti, PDF, document, app ko wani fayil (har 100MB)</label>
+      <input id="postFile" type="file" accept="image/*,video/*,*/*" onchange="previewPostMedia()">
+      <div class="card" style="margin-top:12px;padding:12px;background:var(--card)">
+        <strong style="display:block;margin-bottom:8px">✨ Zaɓi Tacewar Launi don ƙawata hoto/bidiyo</strong>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+          <button type="button" class="filter-choice" onclick="setPostFilter('none',this)">◻️ Asali</button>
+          <button type="button" class="filter-choice" onclick="setPostFilter('brightness(1.18) contrast(1.08) saturate(1.12)',this)">☀️ Bright</button>
+          <button type="button" class="filter-choice" onclick="setPostFilter('contrast(1.2) saturate(1.45)',this)">?? Vivid</button>
+          <button type="button" class="filter-choice" onclick="setPostFilter('sepia(.28) saturate(1.15)',this)">🌅 Warm</button>
+          <button type="button" class="filter-choice" onclick="setPostFilter('brightness(1.08) saturate(.78) contrast(.92)',this)">🫧 Soft</button>
+          <button type="button" class="filter-choice" onclick="setPostFilter('brightness(1.12) contrast(1.16) saturate(1.5)',this)">✨ Glow</button>
+          <button type="button" class="filter-choice" onclick="setPostFilter('sepia(.65) contrast(1.08) saturate(.85)',this)">📷 Vintage</button>
+          <button type="button" class="filter-choice" onclick="setPostFilter('grayscale(1)',this)">⚫ Black & White</button>
+        </div>
+        <input type="hidden" id="postFilter" value="none">
+        <p class="sub" style="margin:8px 0 0">Da farko zaɓi hoto ko bidiyo; sai ka taɓa ɗaya daga cikin maɓallan nan domin ganin canjin a samfoti.</p>
+      </div>
+      <div id="postMediaPreview" style="margin-top:10px"></div>
+      <p class="sub">Matsakaicin girman fayil 100MB. Tacewar launi (Filter) tana bayyana a samfoti da wallafar hoto/bidiyo; ajiya da aika manyan fayiloli na iya buƙatar sararin waya ko cloud storage.</p>
+      <button class="primary" onclick="publishPost()">Wallafa Yanzu</button>
+    </div>
+  </section>
+
+  <section id="market" class="page">
+    <h2>🛍️ WORLD MARKETPLACE</h2>
+    <div class="card">
+      <h3>📸 Sanya kaya a kasuwa</h3>
+      <input id="marketTitle" placeholder="Sunan kaya ko sabis">
+      <input id="marketPrice" type="number" min="0" placeholder="Farashi (₦)">
+      <textarea id="marketDesc" rows="2" placeholder="Bayani kan kaya..."></textarea>
+      <label style="font-size:13px;font-weight:bold">Hoto ko bidiyon kayan (zaɓi ɗaya, har 100MB)</label>
+      <input id="marketMedia" type="file" accept="image/*,video/*" onchange="previewMarketMedia()">
+      <div id="marketMediaPreview" style="margin:8px 0"></div>
+      <button class="primary" onclick="addMarketItem()">Sanya kaya a kasuwa</button>
+      <p class="sub">Matsakaicin girman hoto/bidiyo 100MB. A yanzu ana adana su a wannan wayar; don sauran mutane su gani sai an haɗa cloud storage.</p>
+    </div>
+    <div id="marketItems"></div>
+  </section>
+
+  <section id="media" class="page">
+    <h2>🎬 WORLD MEDIA</h2>
+    <div class="card">
+      <h3>📤 Ɗora kowane irin fayil / My Media Library</h3>
+      <p class="sub">Zaɓi bidiyo, waƙa, hoto, littafi, PDF, Word, Excel, ZIP ko duk wani fayil. Za ka iya zaɓar fiye da ɗaya lokaci guda (har 100MB ga kowane fayil).</p>
+      <input id="libraryFilesInput" type="file" multiple accept="*/*">
+      <button class="primary" onclick="uploadLibraryFiles()">⬆️ Ɗora Fayiloli</button>
+      <div id="libraryUploadStatus" class="sub" aria-live="polite"></div>
+      <h3 style="margin-top:16px">📥 Fayilolina — Sauke ko Share</h3>
+      <div id="libraryFilesList" class="media-results"></div>
+    </div>
+    <div class="card">
+      <h3>🎥 Neman Bidiyo ko Film</h3>
+      <input id="videoSearchInput" type="search" placeholder="Rubuta sunan film ko bidiyo..." onkeydown="if(event.key==='Enter')searchMedia('video')">
+      <button class="primary" onclick="searchMedia('video')">🔎 Nemo Bidiyo</button>
+      <div id="videoSearchResults" class="media-results"></div>
+      <p class="sub">Za a nuna bidiyo da aka ɗora a WORLD CONNECT; don neman sauran fina-finai, za ka iya buɗe sakamakon YouTube.</p>
+    </div>
+    <div class="card">
+      <h3>🎵 Neman Waƙa ko Audio</h3>
+      <input id="audioSearchInput" type="search" placeholder="Rubuta sunan waƙa ko mawaƙi..." onkeydown="if(event.key==='Enter')searchMedia('audio')">
+      <button class="primary" onclick="searchMedia('audio')">🔎 Nemo Waƙa</button>
+      <div id="audioSearchResults" class="media-results"></div>
+      <p class="sub">Za a iya kunna audio da aka ɗora a manhajar. Sauran waƙoƙi za su buɗe a YouTube Music.</p>
+    </div>
+    <div class="card">
+      <h3>📚 Neman Littattafai</h3>
+      <input id="bookSearchInput" type="search" placeholder="Rubuta sunan littafi ko marubuci..." onkeydown="if(event.key==='Enter')searchMedia('book')">
+      <button class="primary" onclick="searchMedia('book')">🔎 Nemo Littafi</button>
+      <div id="bookSearchResults" class="media-results"></div>
+      <p class="sub">Ana nemo littattafai ta Google Books. Samuwar karantawa ko preview ya danganta da izinin littafin.</p>
+    </div>
+  </section>
+
+  <section id="profile" class="page">
+    <h2>👤 Profile na</h2>
+    <div class="card" style="text-align:center">
+      <div id="cloudStatus" class="status-pill">📱 Local Mode (Offline)</div>
+      <div id="profileCover"><div class="cover-shade"></div></div><div class="pfp" id="profileAvatar" style="position:relative;margin:auto;width:82px;height:82px;font-size:34px;border:4px solid var(--card);overflow:hidden">🙂</div>
+      <h3 style="margin-bottom:4px"><span id="profName">Mai amfani</span><span id="profVerifiedBadge" class="verified" style="display:none" title="Verified">✅</span></h3>
+      <p id="profBio" class="sub" style="margin-top:0">Ina amfani da WORLD CONNECT 🌍</p>
+      <p style="font-size:13px"><b id="followingCount">0</b> Waɗanda kake bi · <b>45</b> Mabiya · <b id="savedCount">0</b> Abubuwan da aka ajiye</p>
+      <button class="primary" onclick="toggleEditProfile()">Gyara Profile</button>
+      <button class="primary secondary" onclick="openAuthModal()">Canza Asusu / Rajista</button>
+      <button class="primary secondary" onclick="openFirebaseModal()">☁️ Haɗa Firebase (Online)</button>
+      <button id="adminPanelButton" class="primary gold" onclick="openAdminModal()" style="display:none">👑 Admin Panel (Sulaiman)</button>
+
+      <div class="owner-footer">
+        <strong>WORLD CONNECT™</strong><br>
+        © 2026 Owned & Created by <b>Sulaiman Yunusa Saulawa</b>.<br>
+        All Rights Reserved.
+      </div>
+    </div>
+
+    <div id="editProfileBox" class="card" style="display:none">
+      <h3>Sabunta bayanai</h3>
+      <input id="editNameInput" type="text" placeholder="Sabon suna">
+      <input id="editBioInput" type="text" placeholder="Ƙarin bayani (Bio)">
+      <label class="sub">Hoton profile</label><input id="profilePhotoInput" type="file" accept="image/*">
+      <label class="sub">Hoton ko bidiyon cover (Overlay)</label><input id="profileCoverInput" type="file" accept="image/*,video/*">
+      <button class="primary" onclick="saveProfile()">Ajiye Canji</button>
+    </div>
+
+    <div class="tabs">
+      <button id="tabMyPosts" class="tab-btn active" onclick="switchProfileTab('mine')">Wallafe-wallafena</button>
+      <button id="tabSavedPosts" class="tab-btn" onclick="switchProfileTab('saved')">🔖 Abubuwan da aka Ajiye</button>
+    </div>
+    <div id="profilePostsList"></div>
+  </section>
+</main>
+
+
+<div id="videoOverlayStudio" class="modal" onclick="if(event.target===this)closeVideoOverlayStudio()">
+ <div class="modal-card" style="max-width:520px;width:100%">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><h3 style="margin:0">🎬 Video Overlay Studio</h3><small class="sub">Saka bidiyon wani a cikin naka, ka motsa shi yadda kake so.</small></div><button onclick="closeVideoOverlayStudio()" aria-label="Rufe" style="border:0;background:none;color:var(--text);font-size:22px">✕</button></div>
+  <label style="display:block;font-weight:bold;margin-top:12px">1. Zaɓi babban bidiyonka</label><input id="overlayBaseFile" type="file" accept="video/*" onchange="loadOverlayBase(this)">
+  <div id="overlaySourceLabel" class="sub" style="margin:5px 0 8px">Bidiyon/hoton post ɗin da ka zaɓa zai bayyana a kan naka.</div>
+  <div class="overlay-canvas-wrap" style="background:#080808;border-radius:12px;overflow:hidden;position:relative"><canvas id="overlayCanvas" width="720" height="1280" aria-label="Wurin kallon bidiyon da aka haɗa"></canvas><div id="overlayCanvasHint" class="overlay-canvas-hint">Zaɓi babban bidiyonka da bidiyon asali domin ganin samfoti a nan.</div></div>
+  <div class="overlay-preview-actions"><button type="button" onclick="playOverlayPreview()">▶️ Duba samfoti</button><button type="button" onclick="pauseOverlayPreview()">⏸️ Tsaya</button></div>
+  <div class="overlay-controls">
+   <label class="sub">Girman ƙaramin bidiyo<input id="overlaySize" type="range" min="10" max="65" value="30" oninput="drawOverlayPreview()"></label>
+   <label class="sub">Lokacin bayyana (sakan)<input id="overlayStart" type="number" min="0" step="0.1" value="0" oninput="drawOverlayPreview()"></label>
+  </div>
+  <label style="display:block;font-size:12px;margin-top:10px">Matsayin bidiyon da aka saka</label>
+  <select id="overlayPosition" onchange="setOverlayPosition(this.value)"><option value="top-right">Sama dama</option><option value="top-left">Sama hagu</option><option value="bottom-right">Ƙasa dama</option><option value="bottom-left">Ƙasa hagu</option><option value="center">Tsakiya</option></select>
+  <p class="sub" style="font-size:12px">Ja ƙaramin bidiyon da yatsa a kan preview domin sanya shi duk inda kake so. Za ka iya ragewa ko faɗaɗa shi ta hanyar Girman ƙaramin bidiyo.</p>
+  <button class="primary" id="overlayExportBtn" onclick="exportOverlayVideo()">🎞️ Haɗa kuma fitar da bidiyo guda</button>
+  <div id="overlayExportStatus" class="sub" aria-live="polite" style="margin-top:8px"></div>
+  <video id="overlayBaseVideo" playsinline style="display:none"></video><video id="overlaySourceVideo" playsinline muted loop style="display:none"></video><img id="overlaySourceImage" alt="" aria-hidden="true" hidden style="display:none!important;width:0;height:0;visibility:hidden">
+ </div>
+</div>
+
+<div id="callScreen" class="call-screen">
+  <div>
+    <div id="callTypeLabel" style="font-size:13px;letter-spacing:1px;opacity:0.85">📞 VOICE CALL</div>
+    <div id="callAvatar" class="call-avatar">👩🏽</div>
+    <h2 id="callPartner" style="margin:6px 0;font-size:24px">Amina Bello</h2>
+    <div id="callTimer" style="font-size:14px;color:#93c5fd">Ana kira...</div>
+    <video id="callVideo" autoplay playsinline muted></video>
+  </div>
+
+  <div class="call-controls">
+    <button id="muteBtn" class="call-btn" onclick="toggleMute()" title="Kashe/Kunna Murya">🎤</button>
+    <button id="speakerBtn" class="call-btn active" onclick="toggleSpeaker()" title="Speaker">🔊</button>
+    <button id="switchVidBtn" class="call-btn" onclick="upgradeToVideo()" title="Kiran Bidiyo">📹</button>
+    <button class="call-btn end" onclick="endCall()" title="Katse Kira">📵</button>
+  </div>
+</div>
+
+<div id="notifModal" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3 style="margin:0">🔔 Sanarwa</h3>
+      <button onclick="document.getElementById('notifModal').classList.remove('open')" style="border:0;background:none;color:var(--text);font-size:18px;cursor:pointer">✕</button>
+    </div>
+    <div id="notifList"></div>
+  </div>
+</div>
+
+<div id="storyModal" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-card">
+    <h3 id="storyModalTitle">Ƙara Sabon Story</h3>
+    <div id="storyCreateArea">
+      <textarea id="storyTextInput" rows="3" placeholder="Rubuta gajeren labari na awa 24..."></textarea>
+      <label class="sub">Ƙara hoto ko bidiyo (Story yana ƙarewa bayan awa 24)</label><input id="storyFileInput" type="file" accept="image/*,video/*">
+      <button class="primary" onclick="saveStory()">Wallafa Story</button>
+    </div>
+    <div id="storyViewArea" style="display:none;text-align:center;padding:20px 0">
+      <div id="storyViewMedia"></div><p id="storyViewContent" style="font-size:16px;font-weight:bold"></p>
+      <button id="newStoryBtn" class="primary" style="display:none;margin-bottom:8px" onclick="showCreateStoryForm()">➕ Ƙara Sabon Story</button>
+      <button class="primary secondary" onclick="document.getElementById('storyModal').classList.remove('open')">Rufe</button>
+    </div>
+  </div>
+</div>
+
+<div id="authModal" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-card">
+    <h3 style="margin-top:0">🌍 Shiga WORLD CONNECT</h3>
+    <p class="sub">Cika bayananka domin ƙirƙirar profile a WORLD CONNECT.</p>
+    <input type="text" id="authName" autocomplete="name" placeholder="Cikakken Suna" required>
+    <input type="text" id="authContact" autocomplete="username" placeholder="Lambar waya ko Imel" required>
+    <input type="password" id="authPass" autocomplete="new-password" minlength="8" placeholder="Kalmar sirri (aƙalla haruffa 8)" required>
+    <input type="password" id="authPassConfirm" autocomplete="new-password" minlength="8" placeholder="Sake rubuta kalmar sirri" required>
+    <p class="sub">Kada ka yi amfani da kalmar sirri da kake amfani da ita a wani muhimmin asusu. Wannan sigar tana ajiye profile a na’urar; ba ta da cikakken tsarin tantance password na uwar garken tukuna.</p>
+    <button class="primary" onclick="registerUser()">Ƙirƙiri Account / Shiga</button>
+  </div>
+</div>
+
+<div id="firebaseModal" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-card">
+    <h3 style="margin-top:0">☁️ Haɗa Firebase Database</h3>
+    <p class="sub" style="line-height:1.4">Liƙa adireshin Firebase Realtime Database URL ɗinka a ƙasa don posts su riƙa hawa intanet kai tsaye:</p>
+    <input type="text" id="fbUrlInput" placeholder="https://your-project.firebaseio.com">
+    <button class="primary" onclick="saveFirebaseUrl()">Haɗa Yanzu</button>
+    <button class="primary secondary" onclick="document.getElementById('firebaseModal').classList.remove('open')">Rufe</button>
+  </div>
+</div>
+
+<div id="adminModal" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-card">
+    <h3 style="margin-top:0">👑 Admin Panel — Sulaiman Yunusa Saulawa</h3>
+    <div id="adminLoginArea">
+      <p class="sub">Shigar da lambar sirrin Admin don sarrafa manhajar:</p>
+      <input type="password" id="adminPassInput" placeholder="Kalmar sirrin Admin">
+      <button class="primary gold" onclick="verifyAdmin()">Buɗe Admin Panel</button>
+    </div>
+
+    <div id="adminControlsArea" hidden style="display:none">
+      <div class="status-pill">✅ An tabbatar da Mamallaki: Sulaiman Y. Saulawa</div>
+
+      <div class="admin-section">
+        <h4 style="margin:0 0 6px">📢 Sarrafa Talla (Monetization Ad)</h4>
+        <input type="text" id="adminAdTitle" placeholder="Taken Talla (misali: Shagon Alhaji Musa)">
+        <input type="text" id="adminAdDesc" placeholder="Bayanin talla...">
+        <input type="text" id="adminAdBtnText" placeholder="Rubutun maɓalli (misali: Siya Yanzu)">
+        <div style="display:flex;gap:8px;align-items:center;margin:6px 0">
+          <input type="checkbox" id="adminAdVisible" style="width:auto;margin:0" checked>
+          <label for="adminAdVisible" style="font-size:12px">Nuna talla a shafin Home</label>
+        </div>
+        <button class="primary" onclick="adminSaveAd()">Sabunta Talla</button>
+      </div>
+
+      <div class="admin-section">
+        <h4 style="margin:0 0 6px">✅ Ba da Alamar Tabbaci (Verified Badge)</h4>
+        <p class="sub" style="margin:0 0 6px">Sanya ko cire alamar ✅ a jikin sunan mai amfani:</p>
+        <input type="text" id="adminVerifyName" placeholder="Sunan mai amfani (misali: John Musa)">
+        <div style="display:flex;gap:8px">
+          <button class="primary" onclick="adminToggleVerify(true)">Ba da ✅</button>
+          <button class="primary secondary" onclick="adminToggleVerify(false)">Cire ✅</button>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <h4 style="margin:0 0 6px">📣 Aika Saƙo ga Dukkan Mutane</h4>
+        <input type="text" id="adminBroadcastInput" placeholder="Rubuta sanarwa...">
+        <button class="primary" onclick="adminSendBroadcast()">Tura Sanarwa</button>
+      </div>
+
+      <div class="admin-section">
+        <h4 style="margin:0 0 6px">🔐 Canza Kalmar Sirrin Admin</h4>
+        <input type="text" id="adminNewPass" placeholder="Sabuwar kalmar sirri">
+        <button class="primary secondary" onclick="adminChangePass()">Ajiye Sabuwar Kalmar Sirri</button>
+      </div>
+
+      <div class="admin-section">
+        <h4 style="margin:0 0 6px">🗑️ Sarrafa Dukkan Posts (<span id="adminPostCount">0</span>)</h4>
+        <div id="adminPostsList"></div>
+      </div>
+
+      <button class="primary secondary" onclick="document.getElementById('adminModal').classList.remove('open')">Rufe Admin Panel</button>
+    </div>
+  </div>
+</div>
+
+<nav class="nav">
+  <button id="nav-home" class="active" onclick="go('home',this)"><strong>⌂</strong>Home</button>
+  <button id="nav-live" onclick="go('live',this)"><strong>🔴</strong>Live</button>
+  <button id="nav-chat" onclick="go('chat',this)"><strong>💬</strong>Saƙonni</button>
+  <button id="nav-friends" onclick="go('friends',this)"><strong>👥</strong>Abokai</button>
+  <button id="nav-upload" onclick="go('upload',this)"><strong>＋</strong>Ɗora</button>
+  <button id="nav-market" onclick="go('market',this)"><strong>🛍️</strong>Kasuwa</button>
+  <button id="nav-media" onclick="go('media',this)"><strong>🎬</strong>Media</button>
+  <button id="nav-profile" onclick="go('profile',this)"><strong>👤</strong>Profile</button>
+</nav>
+
+<script>
+const defaultPosts = [
+  {
+    id: 1,
+    author: "Amina Bello",
+    avatar: "👩🏽",
+    location: "Lagos, Nigeria · 2h",
+    text: "Barka da zuwa WORLD CONNECT! Wurin haɗuwa da abokai a ko'ina a duniya.",
+    banner: "🌍<br>WORLD CONNECT",
+    pink: false,
+    likes: 12,
+    liked: false,
+    saved: false,
+    comments: [{ user: "John Musa", text: "Muna godiya sosai!" }]
+  },
+  {
+    id: 2,
+    author: "John Musa",
+    avatar: "🧑🏾",
+    location: "Abuja, Nigeria · 5h",
+    text: "Rana ta faɗi, lokaci mai kyau na hutawa.",
+    banner: "🌅<br>Beautiful moments",
+    pink: true,
+    likes: 8,
+    liked: false,
+    saved: false,
+    comments: []
+  }
+];
+
+let state = JSON.parse(localStorage.getItem('wc_saulawa_v4')) || {
+  user: { name: "Sulaiman Yunusa Saulawa", bio: "Founder & CEO — WORLD CONNECT 🌍", loggedIn: false },
+  adminPass: "saulawa2026",
+  verifiedUsers: ["Sulaiman Yunusa Saulawa", "Amina Bello", "David"],
+  ad: {
+    visible: true,
+    title: "Tallata Kasuwancinka a WORLD CONNECT!",
+    desc: "Isar da saƙon hajarka zuwa dubban mutane a kullum. Tuntuɓi Admin don sanya tallanka a nan.",
+    btnText: "Nemi Talla Yanzu →"
+  },
+  darkMode: false,
+  firebaseUrl: "",
+  following: [],
+  posts: defaultPosts,
+  notifications: [
+    "👑 <b>WORLD CONNECT:</b> Barka da zuwa shafin Sulaiman Yunusa Saulawa!",
+    "👩🏽 <b>Amina Bello ✅</b> ta yi maka barka da zuwa!"
+  ],
+  myStory: null,
+  myProfilePhotoKey: null,
+  myProfileCoverKey: null,
+  chats: {}
+};
+
+if (!state.chats) state.chats = {};
+if (!Array.isArray(state.stories)) state.stories = [];
+if (!state.feedMode) state.feedMode = 'all';
+if (!Array.isArray(state.readNotifications)) state.readNotifications = [];
+if (!state.groups) state.groups = [];
+if (!Array.isArray(state.friends)) state.friends = [];
+if (!Array.isArray(state.friendRequests)) state.friendRequests = [];
+if (!Array.isArray(state.sentFriendRequests)) state.sentFriendRequests = [];
+
+let liveStream = null;
+let liveSpeakRequests = [];
+let liveSpeakingGranted = false;
+let liveJoined = false;
+let callStream = null;
+let callInterval = null;
+let callSeconds = 0;
+let isMuted = false;
+let currentChatName = "Amina Bello";
+let currentChatIcon = "👩🏽";
+let profileTab = 'mine';
+let voiceRoomStream = null;
+let wcSessionId = sessionStorage.getItem('wc_session_id');
+if(!wcSessionId){wcSessionId='wc_'+Date.now()+'_'+Math.random().toString(36).slice(2);sessionStorage.setItem('wc_session_id',wcSessionId);}
+let typingTimer=null;
+let presencePollTimer=null;
+let presenceHeartbeatTimer=null;
+let currentPresenceData={};
+let voiceNoteRecorder=null;
+let voiceNoteChunks=[];
+let voiceNoteStream=null;
+
+function openMediaDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open('world_connect_media',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('files'))req.result.createObjectStore('files')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function storeMediaFile(file){const db=await openMediaDB();const key='media_'+Date.now()+'_'+Math.random().toString(36).slice(2);return new Promise((resolve,reject)=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').put(file,key);tx.oncomplete=()=>resolve(key);tx.onerror=()=>reject(tx.error)})}
+async function getMediaFile(key){const db=await openMediaDB();return new Promise((resolve,reject)=>{const req=db.transaction('files').objectStore('files').get(key);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+
+function saveState() {
+  try {
+    localStorage.setItem('wc_saulawa_v4', JSON.stringify(state));
+  } catch (e) {
+    console.warn("Storage full");
+  }
+}
+
+async function syncFromFirebase() {
+  if (!state.firebaseUrl) return;
+  try {
+    const cleanUrl = state.firebaseUrl.replace(/\/$/, "");
+    const res = await fetch(`${cleanUrl}/posts.json`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (data) {
+      const cloudPosts = Object.values(data).sort((a, b) => b.id - a.id);
+      if (cloudPosts.length > 0) {
+        state.posts = cloudPosts;
+        saveState();
+        renderPosts();
+      }
+    }
+    return true;
+  } catch (e) {
+    console.warn("Firebase sync error:", e);
+    return false;
+  }
+}
+
+async function pushPostToFirebase(post) {
+  if (!state.firebaseUrl) return;
+  try {
+    const cleanUrl = state.firebaseUrl.replace(/\/$/, "");
+    await fetch(`${cleanUrl}/posts/${post.id}.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(post)
+    });
+  } catch (e) {
+    console.warn("Firebase push error:", e);
+  }
+}
+
+// Alamun Online / Typing / Recording ta Firebase Realtime Database.
+function presenceEndpoint(path){if(!state.firebaseUrl)return null;return state.firebaseUrl.replace(/\/$/,'')+'/'+path+'.json';}
+async function writePresence(extra={}){
+  const url=presenceEndpoint('presence/'+wcSessionId);if(!url)return;
+  try{await fetch(url,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:state.user.name,status:'online',updatedAt:Date.now(),...extra})});}catch(e){console.warn('Presence update failed',e);}
+}
+async function updateTypingStatus(){
+  if(!state.firebaseUrl||!currentChatName)return;
+  const url=presenceEndpoint('typing/'+wcSessionId);if(!url)return;
+  try{await fetch(url,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:state.user.name,to:currentChatName,typing:true,updatedAt:Date.now()})});}catch(e){}
+  clearTimeout(typingTimer);typingTimer=setTimeout(clearTypingStatus,2200);
+}
+async function clearTypingStatus(){clearTimeout(typingTimer);const url=presenceEndpoint('typing/'+wcSessionId);if(!url)return;try{await fetch(url,{method:'DELETE'});}catch(e){}}
+async function refreshPresence(){
+  if(!state.firebaseUrl)return;
+  try{
+    const [pRes,tRes]=await Promise.all([fetch(presenceEndpoint('presence')),fetch(presenceEndpoint('typing'))]);
+    const pres=pRes.ok?(await pRes.json())||{}:{};const typing=tRes.ok?(await tRes.json())||{}:{};const now=Date.now();
+    currentPresenceData=pres;
+    const partner=Object.values(pres).find(x=>x&&x.name===currentChatName&&now-(x.updatedAt||0)<45000);
+    const typingUser=Object.values(typing).find(x=>x&&x.to===state.user.name&&x.typing&&now-(x.updatedAt||0)<7000);
+    const el=document.getElementById('chatPresence');if(el){
+      if(typingUser)el.textContent='✍️ '+typingUser.name+' yana typing…';
+      else if(partner?.recording)el.textContent='🎙️ '+currentChatName+' yana recording…';
+      else if(partner)el.textContent='🟢 '+currentChatName+' yana online';
+      else el.textContent='⚫ '+currentChatName+' ba ya online (ko ba a haɗa Firebase)';
+    }
+  }catch(e){console.warn('Presence read failed',e);}
+}
+function startPresence(){
+  if(!state.firebaseUrl)return;
+  writePresence();refreshPresence();
+  clearInterval(presenceHeartbeatTimer);clearInterval(presencePollTimer);
+  presenceHeartbeatTimer=setInterval(()=>writePresence(),15000);
+  presencePollTimer=setInterval(refreshPresence,5000);
+  window.addEventListener('beforeunload',()=>{const url=presenceEndpoint('presence/'+wcSessionId);if(url)fetch(url,{method:'DELETE',keepalive:true}).catch(()=>{});});
+}
+
+function getSearchableMedia(kind) {
+  const wanted = kind === 'video' ? 'video' : 'audio';
+  return (state.posts || []).filter(p => p.mediaKey && p.mediaType === wanted);
+}
+
+async function searchMedia(kind) {
+  const inputId = kind + 'SearchInput';
+  const resultId = kind + 'SearchResults';
+  const input = document.getElementById(inputId);
+  const box = document.getElementById(resultId);
+  const q = (input?.value || '').trim();
+  if (!q) { alert('Rubuta sunan abin da kake nema.'); input?.focus(); return; }
+  box.innerHTML = '<p class="sub">Ana nema...</p>';
+  if (kind === 'book') {
+    try {
+      const response = await fetch('https://www.googleapis.com/books/v1/volumes?q=' + encodeURIComponent(q) + '&maxResults=8');
+      if (!response.ok) throw new Error('search failed');
+      const data = await response.json();
+      box.innerHTML = '';
+      if (!data.items?.length) { box.textContent = 'Ba a sami littafi ba. Gwada wani suna.'; return; }
+      data.items.forEach(item => {
+        const info = item.volumeInfo || {};
+        const row = document.createElement('div'); row.className = 'media-result';
+        const title = document.createElement('a'); title.href = info.previewLink || info.infoLink || '#'; title.target = '_blank'; title.rel = 'noopener'; title.textContent = info.title || 'Littafi';
+        const authors = document.createElement('small'); authors.textContent = (info.authors || ['Ba a san marubuci ba']).join(', ');
+        const desc = document.createElement('p'); desc.textContent = (info.description || 'Babu taƙaitaccen bayani.').slice(0,220);
+        row.append(title, authors, desc);
+        if (info.imageLinks?.thumbnail) { const img=document.createElement('img'); img.src=info.imageLinks.thumbnail; img.alt=info.title||'Littafi'; img.style.float='left'; img.style.marginRight='10px'; row.prepend(img); }
+        const clear=document.createElement('div'); clear.style.clear='both'; row.append(clear); box.append(row);
+      });
+    } catch (e) { box.textContent = 'An kasa samun sakamakon littattafai. Duba intanet ka sake gwadawa.'; }
+    return;
+  }
+  const matches = getSearchableMedia(kind).filter(p => ((p.mediaName || '') + ' ' + (p.text || '') + ' ' + (p.author || '')).toLowerCase().includes(q.toLowerCase()));
+  box.innerHTML = '';
+  if (matches.length) {
+    for (const post of matches) {
+      const row = document.createElement('div'); row.className = 'media-result';
+      const title = document.createElement('b'); title.textContent = post.mediaName || post.text || (kind === 'video' ? 'Bidiyo' : 'Audio'); row.append(title);
+      const file = await getMediaFile(post.mediaKey).catch(() => null);
+      if (file) { const url = URL.createObjectURL(file); const player = document.createElement(kind); player.controls = true; player.src = url; row.append(player); }
+      else { const note=document.createElement('small'); note.textContent='Ba a iya buɗe fayil ɗin a wannan na’urar ba.'; row.append(note); }
+      box.append(row);
+    }
+  } else {
+    const empty=document.createElement('p'); empty.className='sub'; empty.textContent='Ba a sami irin wannan fayil a cikin abubuwan da aka ɗora a WORLD CONNECT ba.'; box.append(empty);
+  }
+  const link = document.createElement('a'); link.className='primary'; link.style.display='inline-block'; link.style.marginTop='8px'; link.style.textDecoration='none'; link.style.color='#fff'; link.style.padding='10px 14px'; link.style.borderRadius='9px'; link.target='_blank'; link.rel='noopener';
+  link.href = kind === 'video' ? 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q) : 'https://music.youtube.com/search?q=' + encodeURIComponent(q);
+  link.textContent = kind === 'video' ? 'Bincika a YouTube ↗' : 'Bincika a YouTube Music ↗'; box.append(link);
+}
+
+async function uploadLibraryFiles(){
+  const input=document.getElementById('libraryFilesInput'),status=document.getElementById('libraryUploadStatus');
+  const files=Array.from(input?.files||[]);if(!files.length){alert('Da farko zaɓi fayil ɗaya ko fiye.');return;}
+  const max=100*1024*1024;
+  for(const f of files){if(f.size>max){alert('Fayil '+f.name+' ya wuce 100MB. Ba a ɗora shi ba.');return;}}
+  state.libraryFiles=state.libraryFiles||[];let added=0;
+  status.textContent='Ana adana fayiloli…';
+  for(const file of files){
+    try{const key=await storeMediaFile(file);state.libraryFiles.unshift({id:'lib_'+Date.now()+'_'+Math.random().toString(36).slice(2),key,name:file.name,type:file.type||'application/octet-stream',size:file.size,uploadedAt:Date.now(),owner:state.user?.name||'Mai amfani'});added++;}
+    catch(e){status.textContent='An adana '+added+'; an kasa adana '+file.name+'. Duba sararin ajiyar na’ura.';saveState();renderLibraryFiles();return;}
+  }
+  saveState();input.value='';status.textContent='An adana fayiloli '+added+' a wannan na’urar.';renderLibraryFiles();
+}
+function formatFileSize(bytes){if(!Number.isFinite(bytes))return '';const units=['B','KB','MB','GB'];let n=bytes,i=0;while(n>=1024&&i<units.length-1){n/=1024;i++;}return n.toFixed(i?1:0)+' '+units[i];}
+async function renderLibraryFiles(){
+  const box=document.getElementById('libraryFilesList');if(!box)return;box.innerHTML='';
+  const files=state.libraryFiles||[];if(!files.length){box.textContent='Ba ka ɗora fayil ba tukuna.';return;}
+  for(const item of files){
+    const row=document.createElement('div');row.className='media-result';
+    const name=document.createElement('b');name.textContent=item.name;row.append(name);
+    const meta=document.createElement('small');meta.textContent=(item.type||'Fayil')+' · '+formatFileSize(item.size);row.append(meta);
+    const file=await getMediaFile(item.key).catch(()=>null);
+    if(file){
+      const url=URL.createObjectURL(file);const download=document.createElement('a');download.href=url;download.download=item.name;download.textContent='⬇️ Sauke fayil';download.style.display='inline-block';download.style.marginTop='8px';row.append(download);
+      if((item.type||'').startsWith('video/')){const v=document.createElement('video');v.src=url;v.controls=true;v.style.cssText='width:100%;max-height:220px;margin-top:8px';row.append(v);}
+      else if((item.type||'').startsWith('audio/')){const a=document.createElement('audio');a.src=url;a.controls=true;a.style.cssText='width:100%;margin-top:8px';row.append(a);}
+      else if((item.type||'').startsWith('image/')){const img=document.createElement('img');img.src=url;img.alt=item.name;img.style.cssText='max-width:100%;max-height:180px;object-fit:contain;margin-top:8px';row.append(img);}
+    }else{const missing=document.createElement('small');missing.textContent='Ba a sami fayil ɗin a wannan na’urar ba.';row.append(missing);}
+    box.append(row);
+  }
+}
+
+function initApp() {
+  if (state.darkMode) {
+    document.body.classList.add('dark');
+    document.getElementById('themeBtn').textContent = '☀️';
+  }
+  renderAd();
+  updateProfileUI();
+  renderPosts();
+  renderNotifs();
+  updateOfflineStatus();
+  state.stories=(state.stories||[]).filter(x=>x.expiresAt>Date.now()); renderStories();
+  showFeedMode(state.feedMode||'all');
+  renderGroupChatList();
+  renderLibraryFiles();
+  if (state.firebaseUrl) {
+    startPresence();
+    document.getElementById('cloudStatus').textContent = '☁️ Ana gwada haɗin Firebase…';
+    syncFromFirebase().then(ok => { document.getElementById('cloudStatus').textContent = ok ? '☁️ An samu amsa daga Firebase' : '📱 Ba a iya haɗawa da Firebase ba'; });
+  }
+}
+
+function isUserVerified(name) {
+  return (state.verifiedUsers || []).some(u => u.toLowerCase() === name.toLowerCase());
+}
+
+function renderAd() {
+  const box = document.getElementById('adBannerContainer');
+  if (!state.ad || !state.ad.visible) {
+    box.style.display = 'none';
+    return;
+  }
+  box.style.display = 'block';
+  document.getElementById('adTitleDisplay').textContent = state.ad.title;
+  document.getElementById('adDescDisplay').textContent = state.ad.desc;
+  document.getElementById('adLinkDisplay').textContent = state.ad.btnText;
+}
+
+function adClicked() {
+  alert("Don sanya tallanka a WORLD CONNECT, tuntuɓi Mamallakin manhajar: Sulaiman Yunusa Saulawa!");
+}
+
+function toggleDarkMode() {
+  state.darkMode = !state.darkMode;
+  document.body.classList.toggle('dark', state.darkMode);
+  document.getElementById('themeBtn').textContent = state.darkMode ? '☀️' : '🌙';
+  saveState();
+}
+
+const APP_TRANSLATIONS = {
+  ha: {home:'Gida',live:'Kai tsaye',chat:'Saƙonni',friends:'Abokai',upload:'Ɗora',market:'Kasuwa',media:'Media',profile:'Asusu na',search:'Nemo mutane ko rubutu...',welcome:'Haɗu da mutane, raba lokutanka, ka kalli sabbin hotuna da bidiyoyi a wuri guda.',post:'Wallafa yanzu',findFriends:'Nemo abokai',happening:'Abubuwan da ke faruwa',fun:'Ka shiga cikin nishadi'},
+  en: {home:'Home',live:'Live',chat:'Messages',friends:'Friends',upload:'Upload',market:'Market',media:'Media',profile:'Profile',search:'Find people or posts...',welcome:'Meet people, share moments, and watch new photos and videos in one place.',post:'Create post',findFriends:'Find friends',happening:'What is happening',fun:'Join the fun'},
+  yo: {home:'Ilé',live:'Taara',chat:'Ìfiránṣẹ́',friends:'Ọ̀rẹ́',upload:'Gbé sókè',market:'Ọjà',media:'Amóhùnmáwòrán',profile:'Profaili',search:'Wá ènìyàn tàbí àtẹ̀jáde...',welcome:'Pàdé ènìyàn, pín àkókò rẹ, wo àwòrán àti fídíò tuntun ní ibi kan.',post:'Tẹ̀ àtẹ̀jáde',findFriends:'Wá ọ̀rẹ́',happening:'Ohun tó ń ṣẹlẹ̀',fun:'Darapọ̀ mọ́ ìgbádùn'},
+  ig: {home:'Ụlọ',live:'Ndụ',chat:'Ozi',friends:'Enyi',upload:'Bulite',market:'Ahịa',media:'Mgbasa ozi',profile:'Profaịlụ',search:'Chọọ ndị mmadụ ma ọ bụ akwụkwọ...',welcome:'Zute ndị mmadụ, kesaa oge gị, lelee foto na vidiyo ọhụrụ n’otu ebe.',post:'Bipụta ugbu a',findFriends:'Chọọ ndị enyi',happening:'Ihe na-eme',fun:'Soro nwee anụrị'}
+};
+function setAppLanguage(lang){
+  const safe=APP_TRANSLATIONS[lang]?lang:'ha';
+  localStorage.setItem('wc_language',safe);
+  document.documentElement.lang=safe;
+  const t=APP_TRANSLATIONS[safe];
+  const navMap={home:'nav-home',live:'nav-live',chat:'nav-chat',friends:'nav-friends',upload:'nav-upload',market:'nav-market',media:'nav-media',profile:'nav-profile'};
+  Object.entries(navMap).forEach(([key,id])=>{const el=document.getElementById(id);if(el){const icon=el.querySelector('strong')?.outerHTML||'';el.innerHTML=icon+t[key];}});
+  const search=document.getElementById('searchInput');if(search)search.placeholder='🔍 '+t.search;
+  const hero=document.querySelector('.home-hero p');if(hero)hero.textContent=t.welcome;
+  const heroActions=document.querySelectorAll('.hero-actions button');if(heroActions[0])heroActions[0].textContent='＋ '+t.post;if(heroActions[1])heroActions[1].textContent='👥 '+t.findFriends;
+  const homeTitle=document.querySelector('.home-section-title h3');if(homeTitle)homeTitle.textContent='✨ '+t.happening;
+  const homeFun=document.querySelector('.home-section-title span');if(homeFun)homeFun.textContent=t.fun;
+  const selector=document.getElementById('languageSelect');if(selector)selector.value=safe;
+}
+function initAppLanguage(){let lang='ha';try{lang=localStorage.getItem('wc_language')||'ha';}catch(e){}setAppLanguage(lang);}
+
+function go(id, b) {
+  document.querySelectorAll('.page').forEach(x => { const active=x.id===id; x.classList.toggle('active',active); x.style.setProperty('display',active?'block':'none','important'); });
+  document.querySelectorAll('.nav button').forEach(x => x.classList.remove('active'));
+  if (b) b.classList.add('active');
+  if (id === 'profile') renderProfilePosts();
+  if (id === 'friends') renderFriends();
+  if (id === 'media') renderLibraryFiles();
+  window.scrollTo(0, 0);
+}
+
+function goTab(id) {
+  go(id, document.getElementById('nav-' + id));
+}
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>\"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
+}
+
+function buildPostCard(post) {
+  const isFollowing = state.following.includes(post.author);
+  const isMe = post.author === state.user.name;
+  const verifiedBadge = isUserVerified(post.author) ? `<span class="verified" title="Verified Account">✅</span>` : '';
+  const safeAuthor = post.author.replace(/'/g, "\\'");
+
+  let mediaHTML = "";
+  if (post.mediaUrl) {
+    if (post.mediaType === 'video') mediaHTML = `<div class="post" style="background:#000;padding:0"><video src="${post.mediaUrl}" controls preload="none"></video></div>`;
+    else if (post.mediaType === 'image') mediaHTML = `<div class="post" style="background:#000;padding:0"><img src="${post.mediaUrl}" alt="Post" loading="lazy"></div>`;
+    else if (post.mediaType === 'audio') mediaHTML = `<div class="file-link">🎧 ${escapeHTML(post.mediaName||'Audio')}<audio src="${post.mediaUrl}" controls style="width:100%"></audio></div>`;
+    else mediaHTML = `<a class="file-link" href="${post.mediaUrl}" download="${escapeHTML(post.mediaName||'file')}">📎 ${escapeHTML(post.mediaName||'Sauke fayil')}</a>`;
+  } else if (post.mediaKey) {
+    mediaHTML = `<div class="file-link" id="${post.mediaKey}">⏳ Ana buɗe ${escapeHTML(post.mediaName||'fayil')}...</div>`;
+  } else {
+    mediaHTML = `<div class="post ${post.pink ? 'pink' : ''}">${post.banner || post.text}</div>`;
+  }
+
+  const commentsHTML = (post.comments || []).map((c, index) => {
+    const cBadge = isUserVerified(c.user) ? ` ✅` : '';
+    const replies = c.replies || [];
+    const repliesHTML = replies.map(r => `<div class="comment-reply"><b>${escapeHTML(r.user)}:</b> ${escapeHTML(r.text)}</div>`).join('');
+    const repliesToggle = replies.length ? `<button class="replies-toggle" onclick="toggleReplies(this)">▼ Duba replies ${replies.length} (${replies.length === 1 ? 'reply' : 'replies'})</button>` : '';
+    return `<div class="comment-item"><b>${escapeHTML(c.user)}${cBadge}:</b> ${escapeHTML(c.text)}<br><button class="reply-btn" onclick="toggleReplyForm(this)">↩️ Yi reply</button>${repliesToggle}<div class="replies-list">${repliesHTML}</div><div class="reply-form"><input type="text" placeholder="Rubuta reply..." maxlength="1000"><button onclick="addReply(${post.id}, ${index}, this)">Aika</button></div></div>`;
+  }).join('');
+
+  const reactionChoices = ['👍','❤️','😂','😮','😢','🔥'];
+  const reactionMap = post.reactions || {};
+  const myReaction = reactionMap[state.user.name] || '';
+  const reactionCounts = {};
+  Object.values(reactionMap).forEach(emoji => { reactionCounts[emoji] = (reactionCounts[emoji] || 0) + 1; });
+  const reactionsHTML = `<div class="reaction-bar" aria-label="Reactions">${reactionChoices.map(emoji => `<button type="button" class="reaction-btn ${myReaction===emoji?'active':''}" onclick="togglePostReaction(${post.id}, '${emoji}')" title="React ${emoji}">${emoji}${reactionCounts[emoji] ? `<span class="reaction-count">${reactionCounts[emoji]}</span>` : ''}</button>`).join('')}</div>`;
+
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="user-row">
+      <div class="user">
+        <div class="pfp" data-post-avatar="${post.id}">${escapeHTML(post.avatar || '🙂')}</div>
+        <div>
+          <div class="username">${escapeHTML(post.author)}${verifiedBadge}</div>
+          <div class="sub">${escapeHTML(post.location || '')}</div>
+        </div>
+      </div>
+      ${isMe
+        ? `<button class="del-btn" onclick="deletePost(${post.id})" title="Goge Post">🗑️</button>`
+        : `<button class="follow-btn ${isFollowing ? 'following' : ''}" onclick="toggleFollow('${safeAuthor}')">${isFollowing ? '✓ Following' : '+ Follow'}</button>`
+      }
+    </div>
+    ${post.quoteOf ? renderQuoteLayout(post) : mediaHTML}
+    ${reactionsHTML}
+    <div class="actions">
+      <button onclick="toggleLike(${post.id})" style="color:${post.liked ? '#e63d9a' : 'var(--text)'}">
+        ${post.liked ? '♥' : '♡'} Like (${post.likes})
+      </button>
+      <button onclick="toggleComments(this)">💬 Comment (${(post.comments || []).length})</button>
+      <button onclick="toggleSave(${post.id})" style="color:${post.saved ? 'var(--primary)' : 'var(--text)'}">
+        ${post.saved ? '🔖 Saved' : '🔖 Save'}
+      </button>
+      <button onclick="quotePost(${post.id})">🎬 Video Overlay</button>
+      <button onclick="resharePost(${post.id})">🔁 Reshare</button>
+      <button onclick="sharePost('${safeAuthor}')">↗ Share</button>
+    </div>
+    ${post.quoteOf ? '' : (post.text ? `<div class="caption"><b>${escapeHTML(post.author)}${verifiedBadge}</b> ${escapeHTML(post.text)}</div>` : '')}
+    <div class="comments-box">
+      <div class="comments-list">${commentsHTML}</div>
+      <div class="comment-form">
+        <input type="text" placeholder="Rubuta comment...">
+        <button onclick="addComment(${post.id}, this)">Tura</button>
+      </div>
+    </div>
+  `;
+  // Use the logged-in user's profile photo on every post they publish.
+  if (isMe && state.myProfilePhotoKey) {
+    const avatarEl = card.querySelector(`[data-post-avatar="${post.id}"]`);
+    getMediaFile(state.myProfilePhotoKey).then(file => {
+      if (!avatarEl || !file) return;
+      const url = URL.createObjectURL(file);
+      avatarEl.innerHTML = `<img src="${url}" alt="${escapeHTML(post.author)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+    }).catch(() => {});
+  }
+  if(post.mediaKey){getMediaFile(post.mediaKey).then(file=>{const holder=card.querySelector('#'+CSS.escape(post.mediaKey));if(!holder||!file)return;const url=URL.createObjectURL(file);if(post.mediaType==='video')holder.outerHTML=`<div class="post" style="background:#000;padding:0"><video src="${url}" controls preload="none" style="filter:${post.mediaFilter||'none'}"></video></div>`;else if(post.mediaType==='image')holder.outerHTML=`<div class="post" style="background:#000;padding:0"><img src="${url}" alt="Post" loading="lazy" style="filter:${post.mediaFilter||'none'}"></div>`;else if(post.mediaType==='audio')holder.innerHTML=`🎧 ${escapeHTML(post.mediaName)}<audio src="${url}" controls style="width:100%"></audio>`;else holder.innerHTML=`<a href="${url}" download="${escapeHTML(post.mediaName)}">📎 ${escapeHTML(post.mediaName)} — Sauke fayil</a>`;}).catch(()=>{});}
+  if(post.quoteOf){
+    const original=state.posts.find(p=>String(p.id)===String(post.quoteOf));
+    const loadQuoteMedia=async(key,type,holderId,label)=>{if(!key)return;try{const file=await getMediaFile(key);const holder=card.querySelector('#'+CSS.escape(holderId));if(!holder||!file)return;const url=URL.createObjectURL(file);if(type==='video'||file.type.startsWith('video/'))holder.outerHTML=`<video class="quote-media" src="${url}" controls playsinline preload="metadata"></video>`;else holder.outerHTML=`<img class="quote-media" src="${url}" alt="${label}" loading="lazy">`;}catch(e){}};
+    if(original?.mediaKey)loadQuoteMedia(original.mediaKey,original.mediaType,`quote-media-${post.id}`,'Asalin hoto');
+    if(post.ownMediaKey)loadQuoteMedia(post.ownMediaKey,post.ownMediaType,`quote-own-media-${post.id}`,'Hotona ko bidiyona');
+  }
+  return card;
+}
+
+function renderPosts(filter = "") {
+  const feed = document.getElementById('feed');
+  feed.innerHTML = "";
+  const filtered = state.posts.filter(p => (state.feedMode !== 'reels' || p.mediaType === 'video') && (p.author.toLowerCase().includes(filter.toLowerCase()) || (p.text && p.text.toLowerCase().includes(filter.toLowerCase()))));
+  filtered.forEach(post => feed.appendChild(buildPostCard(post)));
+}
+
+function filterPosts() { renderPosts(document.getElementById('searchInput').value); }
+function showFeedMode(mode){state.feedMode=mode;document.getElementById('feedAllBtn').classList.toggle('active',mode==='all');document.getElementById('feedReelsBtn').classList.toggle('active',mode==='reels');document.getElementById('feedHeading').textContent=mode==='reels'?'🎞️ Reels — gajerun bidiyoyi':'Sabbin bidiyoyi da hotuna';renderPosts(document.getElementById('searchInput').value);}
+
+function togglePostReaction(postId, emoji) {
+  const post = state.posts.find(p => p.id === postId);
+  if (!post) return;
+  if (!post.reactions || typeof post.reactions !== 'object') post.reactions = {};
+  const user = state.user.name;
+  if (post.reactions[user] === emoji) delete post.reactions[user];
+  else post.reactions[user] = emoji;
+  saveState();
+  renderPosts(document.getElementById('searchInput')?.value || '');
+  renderProfilePosts();
+}
+
+function toggleLike(id) {
+  const post = state.posts.find(p => p.id === id);
+  if (!post) return;
+  post.liked = !post.liked;
+  post.likes += post.liked ? 1 : -1;
+  if(post.liked && post.author !== state.user.name) addNotif(`❤️ Ka yi Like a post ɗin <b>${escapeHTML(post.author)}</b>.`);
+  saveState();
+  renderPosts(document.getElementById('searchInput').value);
+  renderProfilePosts();
+}
+
+function toggleSave(id) {
+  const post = state.posts.find(p => p.id === id);
+  if (!post) return;
+  post.saved = !post.saved;
+  saveState();
+  updateProfileUI();
+  renderPosts(document.getElementById('searchInput').value);
+  renderProfilePosts();
+}
+
+function deletePost(id) {
+  if (!confirm("Kana da tabbacin kana son goge wannan post ɗin?")) return;
+  state.posts = state.posts.filter(p => p.id !== id);
+  saveState();
+  renderPosts();
+  renderMarket();
+  renderProfilePosts();
+}
+
+let friendsView = 'mine';
+function showFriendsTab(tab){
+  friendsView=tab;
+  ['mine','add','requests'].forEach(x=>{const el=document.getElementById('friendsTab'+(x==='mine'?'Mine':x==='add'?'Add':'Requests'));if(el)el.classList.toggle('active',x===tab);});
+  renderFriends();
+}
+function friendDirectory(){
+  const map=new Map();
+  (state.posts||[]).forEach((p,i)=>{if(p.author && p.author!==state.user.name && !map.has(p.author))map.set(p.author,{name:p.author,avatar:p.avatar||'🙂',location:p.location||'Ba a bayyana wuri ba',order:i});});
+  ['Amina Bello','John Musa','David','Fatima'].forEach((name,i)=>{if(name!==state.user.name&&!map.has(name))map.set(name,{name,avatar:['👩🏽','🧑🏾','👨🏻','👩🏾'][i],location:'Ba a bayyana wuri ba',order:999+i});});
+  return [...map.values()];
+}
+function friendCity(location){const l=(location||'').toLowerCase();for(const c of ['Abuja','Lagos','Kaduna','Kano'])if(l.includes(c.toLowerCase()))return c;return 'Other';}
+function renderFriends(){
+  const host=document.getElementById('friendsList');if(!host)return;
+  const q=(document.getElementById('friendSearch')?.value||'').trim().toLowerCase();
+  const city=document.getElementById('friendCityFilter')?.value||'all';
+  const sort=document.getElementById('friendSortFilter')?.value||'name';
+  const directory=friendDirectory();
+  const requests=state.friendRequests||[];
+  const sent=state.sentFriendRequests||[];
+  document.getElementById('friendRequestCount').textContent=requests.length;
+  let list=[];
+  if(friendsView==='mine') list=directory.filter(u=>state.friends.includes(u.name));
+  else if(friendsView==='requests') list=requests.map(name=>directory.find(u=>u.name===name)||{name,avatar:'🙂',location:'Ba a bayyana wuri ba'});
+  else list=directory.filter(u=>!state.friends.includes(u.name)&&!sent.includes(u.name)&&!requests.includes(u.name));
+  list=list.filter(u=>(u.name+' '+u.location).toLowerCase().includes(q)&&(city==='all'||friendCity(u.location)===city));
+  if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));else list.sort((a,b)=>(a.order??999)-(b.order??999));
+  if(!list.length){host.innerHTML=`<div class="card sub">${friendsView==='mine'?'Ba ka da aboki a jerin abokai tukuna.':friendsView==='requests'?'Babu sabon buƙatar abota.':'Ba a sami mutum da ya dace da wannan filter ba.'}</div>`;return;}
+  host.innerHTML=list.map(u=>{const safe=escapeHTML(u.name);const isRequest=friendsView==='requests';const action=isRequest?`<button class="primary" onclick="acceptFriendRequest('${safe.replace(/'/g,'&#39;')}')">Karɓa</button> <button class="tab-btn" onclick="declineFriendRequest('${safe.replace(/'/g,'&#39;')}')">Ƙi</button>`:friendsView==='mine'?`<button class="tab-btn" onclick="removeFriend('${safe.replace(/'/g,'&#39;')}')">Cire Aboki</button>`:`<button class="primary" onclick="sendFriendRequest('${safe.replace(/'/g,'&#39;')}')">➕ Ƙara Aboki</button>`;return `<div class="card" style="display:flex;align-items:center;gap:10px"><div class="pfp">${escapeHTML(u.avatar||'🙂')}</div><div style="flex:1;min-width:0"><b>${safe}</b><div class="sub">${escapeHTML(u.location||'')}</div></div>${action}</div>`;}).join('');
+}
+function sendFriendRequest(name){if(!state.sentFriendRequests.includes(name))state.sentFriendRequests.push(name);addNotif(`An aika buƙatar abota zuwa <b>${escapeHTML(name)}</b>.`);saveState();renderFriends();}
+function acceptFriendRequest(name){state.friendRequests=state.friendRequests.filter(x=>x!==name);if(!state.friends.includes(name))state.friends.push(name);saveState();renderFriends();}
+function declineFriendRequest(name){state.friendRequests=state.friendRequests.filter(x=>x!==name);saveState();renderFriends();}
+function removeFriend(name){if(!confirm('Kana son cire '+name+' daga My Friends?'))return;state.friends=state.friends.filter(x=>x!==name);saveState();renderFriends();}
+
+function toggleFollow(author) {
+  const idx = state.following.indexOf(author);
+  if (idx > -1) {
+    state.following.splice(idx, 1);
+  } else {
+    state.following.push(author);
+    addNotif(`Ka fara bin <b>${author}</b>.`);
+  }
+  updateProfileUI();
+  saveState();
+  renderPosts(document.getElementById('searchInput').value);
+}
+
+function toggleComments(btn) {
+  btn.closest('.card').querySelector('.comments-box').classList.toggle('open');
+}
+
+function addComment(postId, btn) {
+  const input = btn.previousElementSibling;
+  const text = input.value.trim();
+  if (!text) return;
+  const post = state.posts.find(p => p.id === postId);
+  if (post) {
+    if (!post.comments) post.comments = [];
+    post.comments.push({ user: state.user.name, text, replies: [] });
+    if(post.author !== state.user.name) addNotif(`💬 Ka yi comment a post ɗin <b>${escapeHTML(post.author)}</b>.`);
+    saveState();
+    renderPosts(document.getElementById('searchInput').value);
+  }
+}
+
+function toggleReplies(btn) {
+  const list = btn.parentElement.querySelector('.replies-list');
+  if (!list) return;
+  list.classList.toggle('open');
+  const count = list.children.length;
+  btn.textContent = `${list.classList.contains('open') ? '▲ Ɓoye replies' : '▼ Duba replies'} ${count} (${count === 1 ? 'reply' : 'replies'})`;
+}
+
+function toggleReplyForm(btn) {
+  const form = btn.parentElement.querySelector('.reply-form');
+  if (form) {
+    form.classList.toggle('open');
+    if (form.classList.contains('open')) form.querySelector('input').focus();
+  }
+}
+
+function addReply(postId, commentIndex, btn) {
+  const input = btn.previousElementSibling;
+  const text = input.value.trim();
+  if (!text) return;
+  const post = state.posts.find(p => p.id === postId);
+  const comment = post && post.comments && post.comments[commentIndex];
+  if (!comment) return;
+  if (!comment.replies) comment.replies = [];
+  comment.replies.push({ user: state.user.name, text, createdAt: Date.now() });
+  if (comment.user !== state.user.name) addNotif(`↩️ ${escapeHTML(state.user.name)} ya mayar da martani ga comment ɗinka.`);
+  saveState();
+  renderPosts(document.getElementById('searchInput').value);
+}
+
+function renderQuoteLayout(post) {
+  const original = state.posts.find(p => String(p.id) === String(post.quoteOf));
+  if (!original) return `<div class="quote-post"><div class="quote-label">ASALIN POST</div><div class="quote-text">Ba a samu asalin post ɗin ba.</div></div>`;
+  const media = original.mediaUrl
+    ? (original.mediaType === 'video' ? `<video class="quote-media" src="${original.mediaUrl}" controls playsinline></video>` : `<img class="quote-media" src="${original.mediaUrl}" alt="Asalin hoto" loading="lazy">`)
+    : (original.mediaKey ? `<div class="quote-media" id="quote-media-${post.id}">⏳ Ana buɗe asalin hoto/bidiyo...</div>` : '');
+  const ownMedia = post.ownMediaKey ? `<div class="quote-own-media" id="quote-own-media-${post.id}">⏳ Ana buɗe naka hoto/bidiyo...</div>` : '';
+  const quoted = `<div class="quote-post"><div class="quote-label">🎬 ASALIN POST · ${escapeHTML(original.author)}</div>${original.text ? `<div class="quote-text">${escapeHTML(original.text)}</div>` : ''}${media}</div>`;
+  const own = `<div class="quote-own-post"><div class="quote-label">🎥 NAKA VIDEO/HOTO</div>${post.text ? `<div class="quote-own-text">${escapeHTML(post.text)}</div>` : ''}${ownMedia}</div>`;
+  const order = post.quoteSequence === 'original-first' ? `${quoted}${own}` : `${own}${quoted}`;
+  const position = ['top','side','bottom'].includes(post.quotePosition) ? post.quotePosition : 'top';
+  if (position === 'side') return `<div class="quote-layout side">${order}</div>`;
+  if (position === 'bottom') return `<div class="quote-layout bottom">${order}</div>`;
+  return `<div class="quote-layout top">${order}</div>`;
+}
+
+let overlayOriginalPost=null, overlayBaseUrl=null, overlaySourceUrl=null, overlaySourceKind='video', overlayDrag=null, overlayRecording=false;
+function quotePost(id){
+ const original=state.posts.find(p=>String(p.id)===String(id));if(!original){alert('Ba a sami post ɗin ba.');return;}
+ if(!original.mediaKey&&!original.mediaUrl){alert('Wannan post ɗin ba shi da hoto ko bidiyo da za a saka.');return;}
+ overlayOriginalPost=original;
+ document.getElementById('overlayBaseFile').value='';document.getElementById('overlayExportStatus').textContent='';
+ document.getElementById('overlaySourceLabel').textContent=`Bidiyon/hoton ${original.author} ne za a saka a kan naka bidiyo.`;
+ document.getElementById('overlayBaseVideo').pause();document.getElementById('overlayBaseVideo').removeAttribute('src');overlayXY={x:.68,y:.08};document.getElementById('overlaySize').value=30;document.getElementById('overlayStart').value=0;document.getElementById('overlayPosition').value='top-right';
+ const canvas=document.getElementById('overlayCanvas'),ctx=canvas.getContext('2d');ctx.fillStyle='#101827';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 28px Arial';ctx.fillText('Zaɓi babban bidiyonka',canvas.width/2,canvas.height/2);
+ document.getElementById('videoOverlayStudio').classList.add('open');
+ loadOverlaySource(original).catch(e=>{console.error(e);document.getElementById('overlayExportStatus').textContent=e.message||'Ba a iya buɗe media na asali ba. Gwada sake buɗe post ɗin.';});
+}
+async function loadOverlaySource(post){
+ // Media records in this app may store mediaType as the short word 'video',
+ // while older uploads store a MIME type such as 'video/mp4'. Accept both.
+ let file=null,url=post.mediaUrl||'';
+ if(post.mediaKey){try{file=await getMediaFile(post.mediaKey);}catch(err){console.warn('Could not read saved overlay media; trying mediaUrl',err);}}
+ if(file)url=URL.createObjectURL(file);
+ if(!url)throw new Error('Ba a sami fayil ɗin bidiyon/hoton asali ba.');
+ if(overlaySourceUrl)URL.revokeObjectURL(overlaySourceUrl);
+ overlaySourceUrl=file?url:null;
+ const vid=document.getElementById('overlaySourceVideo'),img=document.getElementById('overlaySourceImage');
+ vid.pause();vid.removeAttribute('src');vid.load();img.removeAttribute('src');
+ const mediaType=String(post.mediaType||file?.type||'').toLowerCase();
+ const isVideo=mediaType==='video'||mediaType.startsWith('video/')||String(file?.type||'').toLowerCase().startsWith('video/')||/\.(mp4|webm|mov|m4v|ogv)(?:$|[?#])/i.test(url);
+ if(isVideo){
+  overlaySourceKind='video';vid.muted=true;vid.loop=true;vid.playsInline=true;vid.src=url;vid.load();
+  await new Promise((res,rej)=>{let done=false;const finish=(fn,v)=>{if(done)return;done=true;vid.removeEventListener('loadeddata',onReady);vid.removeEventListener('error',onError);fn(v);};const onReady=()=>finish(res);const onError=()=>finish(rej,new Error('Browser bai iya buɗe bidiyon asali ba. Gwada MP4 ko WebM.'));vid.addEventListener('loadeddata',onReady,{once:true});vid.addEventListener('error',onError,{once:true});if(vid.readyState>=2)onReady();});
+  try{vid.currentTime=0;}catch(_){ }
+ } else {
+  overlaySourceKind='image';img.src=url;
+  await new Promise((res,rej)=>{if(img.complete&&img.naturalWidth)return res();img.onload=res;img.onerror=()=>rej(new Error('Browser bai iya buɗe hoton asali ba.'));});
+ }
+ drawOverlayPreview();
+}
+function loadOverlayBase(input){const file=input.files?.[0];if(!file)return;if(!file.type.startsWith('video/')){alert('Zaɓi babban bidiyo ne kawai.');input.value='';return;}if(overlayBaseUrl)URL.revokeObjectURL(overlayBaseUrl);overlayBaseUrl=URL.createObjectURL(file);const v=document.getElementById('overlayBaseVideo');v.pause();v.src=overlayBaseUrl;v.load();v.onloadedmetadata=()=>{const c=document.getElementById('overlayCanvas'),ratio=v.videoWidth/v.videoHeight||9/16;c.width=720;c.height=Math.round(720/ratio);v.currentTime=0;drawOverlayPreview();v.onseeked=()=>drawOverlayPreview();v.onloadeddata=()=>drawOverlayPreview();document.getElementById('overlayExportStatus').textContent=`An ɗora bidiyonka (${Math.round(v.duration||0)} sakan). Danna “Duba preview” domin ganin motsi.`;};v.onerror=()=>{document.getElementById('overlayExportStatus').textContent='Ba a iya karanta wannan bidiyon ba. Gwada MP4 ko WebM.';};}
+function playOverlayPreview(){const base=document.getElementById('overlayBaseVideo'),src=document.getElementById('overlaySourceVideo');if(!base.src){alert('Da farko zaɓi babban bidiyonka.');return;}base.play().then(()=>{if(overlaySourceKind==='video'){src.currentTime=Math.max(0,base.currentTime);src.play().catch(()=>{});}requestOverlayPreviewFrame();}).catch(()=>{document.getElementById('overlayExportStatus').textContent='Danna maɓallin Play domin fara preview.';});}
+function pauseOverlayPreview(){const base=document.getElementById('overlayBaseVideo');base.pause();document.getElementById('overlaySourceVideo').pause();drawOverlayPreview();}
+function requestOverlayPreviewFrame(){const base=document.getElementById('overlayBaseVideo');if(base.paused||base.ended){drawOverlayPreview();return;}if(overlaySourceKind==='video'){const src=document.getElementById('overlaySourceVideo');if(Math.abs(src.currentTime-base.currentTime)>.35&&src.readyState>=2)src.currentTime=base.currentTime; if(src.paused)src.play().catch(()=>{});}drawOverlayPreview();requestAnimationFrame(requestOverlayPreviewFrame);}
+let overlayXY={x:.68,y:.08};
+function setOverlayPosition(pos){const map={'top-right':[.68,.08],'top-left':[.04,.08],'bottom-right':[.68,.72],'bottom-left':[.04,.72],'center':[.35,.4]};const a=map[pos]||map['top-right'];overlayXY={x:a[0],y:a[1]};drawOverlayPreview();}
+function drawOverlayFrame(ctx,canvas,base,source,kind,time){const w=canvas.width,h=canvas.height;ctx.fillStyle='#000';ctx.fillRect(0,0,w,h);if(base?.videoWidth){const scale=Math.max(w/base.videoWidth,h/base.videoHeight),dw=base.videoWidth*scale,dh=base.videoHeight*scale;ctx.drawImage(base,(w-dw)/2,(h-dh)/2,dw,dh);}if(source&&time>=Number(document.getElementById('overlayStart')?.value||0)){const pct=Number(document.getElementById('overlaySize')?.value||30)/100,ow=w*pct,oh=kind==='video'?(source.videoWidth?ow*source.videoHeight/source.videoWidth:ow*.7):(source.naturalWidth?ow*source.naturalHeight/source.naturalWidth:ow);const x=Math.max(0,Math.min(w-ow,overlayXY.x*w)),y=Math.max(0,Math.min(h-oh,overlayXY.y*h));ctx.save();ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=18;ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(3,w*.006);ctx.beginPath();ctx.roundRect(x,y,ow,oh,Math.max(8,w*.018));ctx.clip();ctx.drawImage(source,x,y,ow,oh);ctx.restore();ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(3,w*.006);ctx.strokeRect(x,y,ow,oh);}}
+function drawOverlayPreview(){const c=document.getElementById('overlayCanvas');if(!c)return;const base=document.getElementById('overlayBaseVideo'),src=overlaySourceKind==='video'?document.getElementById('overlaySourceVideo'):document.getElementById('overlaySourceImage');if(base.readyState>=2){document.querySelector('.overlay-canvas-wrap')?.classList.add('has-preview');}drawOverlayFrame(c.getContext('2d'),c,base,src,overlaySourceKind,base.currentTime||0);}
+function closeVideoOverlayStudio(){document.getElementById('videoOverlayStudio').classList.remove('open');pauseOverlayPreview();}
+const overlayCanvasEl=document.getElementById('overlayCanvas');
+overlayCanvasEl.addEventListener('pointerdown',e=>{const r=overlayCanvasEl.getBoundingClientRect();overlayDrag={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};overlayCanvasEl.setPointerCapture(e.pointerId);});
+overlayCanvasEl.addEventListener('pointermove',e=>{if(!overlayDrag)return;const r=overlayCanvasEl.getBoundingClientRect();const pct=Number(document.getElementById('overlaySize').value)/100;overlayXY={x:Math.max(0,Math.min(1-pct,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(.92,(e.clientY-r.top)/r.height))};drawOverlayPreview();});
+overlayCanvasEl.addEventListener('pointerup',()=>overlayDrag=null);overlayCanvasEl.addEventListener('pointercancel',()=>overlayDrag=null);
+async function exportOverlayVideo(){
+ const base=document.getElementById('overlayBaseVideo'),source=overlaySourceKind==='video'?document.getElementById('overlaySourceVideo'):document.getElementById('overlaySourceImage'),status=document.getElementById('overlayExportStatus'),btn=document.getElementById('overlayExportBtn');
+ if(!base.src||!base.videoWidth){alert('Da farko zaɓi babban bidiyonka.');return;}if(!source||!(overlaySourceKind==='video'?source.videoWidth:source.naturalWidth)){alert('Ana jiran media na asali ya buɗe.');return;}
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){alert('Browser ɗinka bai tallafa wa fitar da bidiyo ba. Gwada Chrome na zamani.');return;}
+ btn.disabled=true;status.textContent='Ana haɗa bidiyoyin... Kada ka rufe wannan shafin.';
+ const canvas=document.getElementById('overlayCanvas'),ctx=canvas.getContext('2d');let raf=0,recorder,chunks=[];
+ try{
+  base.currentTime=0;await base.play();if(overlaySourceKind==='video'){source.currentTime=0;await source.play().catch(()=>{});}
+  const stream=canvas.captureStream(30);let audioStream=null;
+  if(base.captureStream){audioStream=base.captureStream();audioStream.getAudioTracks().forEach(t=>stream.addTrack(t));}
+  const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  const finished=new Promise((resolve,reject)=>{recorder.onstop=()=>resolve();recorder.onerror=e=>reject(e.error||new Error('Recording failed'));});
+  const paint=()=>{drawOverlayFrame(ctx,canvas,base,source,overlaySourceKind,base.currentTime||0);if(!base.paused&&!base.ended)raf=requestAnimationFrame(paint);};paint();recorder.start(250);
+  await new Promise(resolve=>{base.onended=resolve;});cancelAnimationFrame(raf);drawOverlayFrame(ctx,canvas,base,source,overlaySourceKind,base.duration||0);recorder.stop();await finished;
+  stream.getTracks().forEach(t=>t.stop());if(audioStream)audioStream.getTracks().forEach(t=>t.stop());base.pause();if(overlaySourceKind==='video')source.pause();
+  const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});if(!blob.size)throw new Error('Ba a samar da bidiyo ba.');
+  const file=new File([blob],`WORLD_CONNECT_overlay_${Date.now()}.webm`,{type:blob.type});const mediaKey=await storeMediaFile(file);
+  const post={id:Date.now(),author:state.user.name,avatar:'🙂',location:'Yanzu · Nigeria',text:`🎬 Video Overlay${overlayOriginalPost?.author?' · Tare da bidiyon '+overlayOriginalPost.author:''}`,mediaKey,mediaName:file.name,mediaType:'video',likes:0,liked:false,saved:false,comments:[],reactions:{},overlaySourceAuthor:overlayOriginalPost?.author||''};
+  state.posts.unshift(post);saveState();renderPosts(document.getElementById('searchInput')?.value||'');closeVideoOverlayStudio();goTab('home');alert('An haɗa bidiyon cikin fayil guda kuma an wallafa shi!');
+ }catch(e){console.error(e);status.textContent='An samu matsala wajen haɗa bidiyon. Gwada ƙaramin bidiyo ko Chrome.';alert('Ba a iya fitar da bidiyon ba: '+(e.message||'Kuskure'));}
+ finally{btn.disabled=false;}
+}
+
+function resharePost(id) {
+  const original = state.posts.find(p => p.id === id);
+  if (!original) return;
+  const groups = state.groups || [];
+  let destination = 'feed';
+  if (groups.length) {
+    const choice = prompt('Inda za a sake yaɗa post:\n1 = Feed nawa\n' + groups.map((g,i)=>`${i+2} = Group: ${g.name}`).join('\n'), '1');
+    if (choice === null) return;
+    const n = Number(choice);
+    if (!Number.isInteger(n) || n < 1 || n > groups.length + 1) { alert('Zaɓin bai dace ba.'); return; }
+    if (n > 1) destination = groups[n-2].id;
+  } else if (!confirm('A sake yaɗa post ɗin zuwa Feed ɗinka?')) return;
+  const caption = `🔁 An sake yaɗa post ɗin ${original.author}: ${original.text || original.mediaName || 'Duba wannan post'}`;
+  if (destination === 'feed') {
+    state.posts.unshift({id:Date.now(),author:state.user.name,avatar:'🙂',text:caption,likes:0,liked:false,saved:false,comments:[],resharedFrom:original.id});
+    renderPosts(); alert('An sake yaɗa post ɗin zuwa Feed ɗinka.');
+  } else {
+    if (!state.chats[destination]) state.chats[destination] = [];
+    state.chats[destination].push({from:'me',text:caption,at:Date.now(),resharedFrom:original.id});
+    const group = groups.find(g=>g.id===destination); alert(`An aika bayanin post ɗin zuwa group ${group?.name || ''}.`);
+  }
+  saveState();
+}
+function sharePost(author) {
+  if (navigator.share) navigator.share({ title: 'WORLD CONNECT', text: `Kalli rubutun ${author} a WORLD CONNECT!` }).catch(()=>{});
+  else alert('Ba a samu tsarin share na browser ba.');
+}
+
+let postPreviewObjectUrl = null;
+function previewPostMedia(){const input=document.getElementById('postFile'),box=document.getElementById('postMediaPreview');box.innerHTML='';if(postPreviewObjectUrl)URL.revokeObjectURL(postPreviewObjectUrl);const file=input.files?.[0];if(!file)return;if(!file.type.startsWith('image/')&&!file.type.startsWith('video/'))return;postPreviewObjectUrl=URL.createObjectURL(file);const el=document.createElement(file.type.startsWith('video/')?'video':'img');el.src=postPreviewObjectUrl;if(el.tagName==='VIDEO'){el.controls=true;el.playsInline=true;}el.style.cssText='width:100%;max-width:100%;max-height:300px;object-fit:contain;border-radius:12px';el.id='postPreviewElement';box.append(el);applyPostFilter();}
+function setPostFilter(filter,button){const field=document.getElementById('postFilter');if(field)field.value=filter;document.querySelectorAll('.filter-choice').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');applyPostFilter();}
+function applyPostFilter(){const filter=document.getElementById('postFilter')?.value||'none';const preview=document.getElementById('postPreviewElement');if(preview)preview.style.filter=filter;const callVideo=document.getElementById('callVideo');if(callVideo)callVideo.style.filter=filter;}
+
+async function publishPost() {
+  const text=document.getElementById('postText').value.trim();const input=document.getElementById('postFile');const file=input.files[0];
+  if(!text&&!file){alert('Rubuta bayani ko zaɓi fayil.');return;}
+  if(file&&file.size>100*1024*1024){alert('Fayil ya wuce 100MB. Zaɓi ƙarami.');return;}
+  let mediaKey=null,mediaType=null;
+  if(file){try{mediaKey=await storeMediaFile(file);mediaType=file.type.startsWith('image/')?'image':file.type.startsWith('video/')?'video':file.type.startsWith('audio/')?'audio':'file';}catch(e){alert('Ba a iya ajiye fayil a wayar ba. Duba sararin ajiyar wayarka.');return;}}
+  const post={id:Date.now(),author:state.user.name,avatar:'🙂',location:'Yanzu · Nigeria',text,banner:`✨<br>${text}`,pink:Math.random()>.5,mediaKey,mediaName:file?.name||'',mediaType,mediaFilter:document.getElementById('postFilter')?.value||'none',likes:0,liked:false,saved:false,comments:[]};
+  state.posts.unshift(post);saveState();renderPosts();document.getElementById('postText').value='';input.value='';document.getElementById('postMediaPreview').innerHTML='';if(postPreviewObjectUrl){URL.revokeObjectURL(postPreviewObjectUrl);postPreviewObjectUrl=null;}document.getElementById('postFilter').value='none';goTab('home');
+}
+
+function runGlobalSearch(){const q=document.getElementById('globalSearch').value.toLowerCase();document.getElementById('searchInput').value=q;renderPosts(q);const market=document.getElementById('marketItems');if(market)market.querySelectorAll('.market-item').forEach(x=>x.style.display=x.textContent.toLowerCase().includes(q)?'':'none');if(document.getElementById('friends')?.classList.contains('active')){const fs=document.getElementById('friendSearch');if(fs){fs.value=q;renderFriends();}}}
+async function previewMarketMedia(){const input=document.getElementById('marketMedia'),box=document.getElementById('marketMediaPreview');box.innerHTML='';const file=input.files?.[0];if(!file)return;if(file.size>100*1024*1024){alert('Fayil ya wuce 100MB.');input.value='';return;}const url=URL.createObjectURL(file);if(file.type.startsWith('image/')){const img=document.createElement('img');img.src=url;img.style.cssText='max-width:100%;max-height:220px;border-radius:12px';box.append(img);}else if(file.type.startsWith('video/')){const video=document.createElement('video');video.src=url;video.controls=true;video.style.cssText='max-width:100%;max-height:220px;border-radius:12px';box.append(video);}else{box.textContent="Ba a tallafa wa wannan nau’in fayil ba.";}}
+async function addMarketItem(){const title=document.getElementById('marketTitle').value.trim(),price=document.getElementById('marketPrice').value,desc=document.getElementById('marketDesc').value.trim(),file=document.getElementById('marketMedia').files?.[0];if(!title||!price){alert('Shigar da sunan kaya da farashi.');return;}if(file&&(!file.type.startsWith('image/')&&!file.type.startsWith('video/'))){alert('Zaɓi hoto ko bidiyo kawai.');return;}if(file&&file.size>100*1024*1024){alert('Fayil ya wuce 100MB.');return;}let mediaKey=null;if(file){try{mediaKey=await storeMediaFile(file);}catch(e){alert('Ba a iya ajiye hoton/bidiyon ba. Duba sararin ajiyar wayarka.');return;}}state.marketItems=state.marketItems||[];state.marketItems.unshift({title,price,desc,owner:state.user.name,mediaKey,mediaType:file?.type||''});saveState();renderMarket();['marketTitle','marketPrice','marketDesc','marketMedia'].forEach(id=>document.getElementById(id).value='');document.getElementById('marketMediaPreview').innerHTML='';}
+async function renderMarket(){const box=document.getElementById('marketItems');if(!box)return;box.innerHTML='';for(const item of (state.marketItems||[])){ const div=document.createElement('div');div.className='market-item';if(item.mediaKey){try{const file=await getMediaFile(item.mediaKey);if(file){const url=URL.createObjectURL(file);if((item.mediaType||file.type).startsWith('image/')){const img=document.createElement('img');img.src=url;img.alt=item.title;img.loading='lazy';img.style.cssText='width:100%;max-height:260px;object-fit:cover;border-radius:10px;margin-bottom:8px';div.append(img);}else if((item.mediaType||file.type).startsWith('video/')){const video=document.createElement('video');video.src=url;video.controls=true;video.preload='none';video.style.cssText='width:100%;max-height:280px;border-radius:10px;margin-bottom:8px';div.append(video);}}}catch(e){console.warn('Marketplace media unavailable',e);}}const h=document.createElement('b');h.textContent=item.title;const p=document.createElement('p');p.textContent='₦'+Number(item.price).toLocaleString();const d=document.createElement('p');d.textContent=item.desc||'';const o=document.createElement('small');o.textContent='Mai sayarwa: '+item.owner;div.append(h,p,d,o);box.appendChild(div);}}
+async function setRecordingPresence(isRecording){await writePresence({recording:!!isRecording});}
+
+async function openVoiceRoom(){let box=document.getElementById('voiceRoomModal');if(!box){box=document.createElement('div');box.id='voiceRoomModal';box.style.cssText='position:fixed;inset:60px 0 65px 0;background:#0f172a;color:#fff;z-index:999;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;';document.body.appendChild(box);}box.style.display='flex';box.innerHTML=`<div style="background:#1e293b;padding:24px;border-radius:16px;width:90%;max-width:360px;border:1px solid #334155;"><div style="font-size:42px;margin-bottom:10px;">🎙️</div><h3 style="margin:0 0 8px;">Dakin Voice Chat</h3><p id="vrStatus" style="color:#94a3b8;font-size:14px;margin-bottom:18px;">Ana hada makirufo...</p><button id="vrMuteBtn" onclick="toggleVoiceMute()" style="background:#2563eb;color:#fff;border:none;padding:12px 20px;border-radius:10px;font-weight:bold;width:100%;margin-bottom:10px;">🎤 Kunna / Kashe Makirufo</button><button onclick="closeVoiceRoom()" style="background:#dc2626;color:#fff;border:none;padding:10px 20px;border-radius:10px;width:100%;">Bar Dakin Hira</button></div>`;try{if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){document.getElementById('vrStatus').innerText='⚠️ Lura: Makirufo yana bukatar HTTPS ko localhost (an bude offline).';return;}voiceRoomStream=await navigator.mediaDevices.getUserMedia({audio:true});document.getElementById('vrStatus').innerText='🟢 Makirufo yana aiki! Kana cikin dakin murya.';}catch(e){document.getElementById('vrStatus').innerText='❌ An hana izinin makirufo a browser (Site settings).';}}function toggleVoiceMute(){if(!voiceRoomStream)return;const t=voiceRoomStream.getAudioTracks()[0];if(t){t.enabled=!t.enabled;document.getElementById('vrStatus').innerText=t.enabled?'🟢 Makirufo a kunne yake':'🔇 An rufe makirufo (Muted)';}}function closeVoiceRoom(){if(voiceRoomStream){voiceRoomStream.getTracks().forEach(t=>t.stop());voiceRoomStream=null;}const box=document.getElementById('voiceRoomModal');if(box)box.style.display='none';if(typeof goToTab==='function')goToTab('home');}
+
+function showCreateStoryForm() {
+  document.getElementById('storyModalTitle').textContent = "➕ Ƙara Sabon Story";
+  document.getElementById('storyCreateArea').style.display = "block";
+  document.getElementById('storyViewArea').style.display = "none";
+}
+
+function openStoryModal() {
+  if (state.myStory) {
+    viewStory(`${state.user.name} (Naka)`, state.myStory, true);
+    return;
+  }
+  showCreateStoryForm();
+  document.getElementById('storyModal').classList.add('open');
+}
+
+async function saveStory() {
+  const txt = document.getElementById('storyTextInput').value.trim();
+  const file = document.getElementById('storyFileInput').files?.[0];
+  if (!txt && !file) { alert('Rubuta labari ko zaɓi hoto/bidiyo.'); return; }
+  if (file && file.size > 100*1024*1024) { alert('Fayil ya wuce 100MB.'); return; }
+  let mediaKey=null; if(file){try{mediaKey=await storeMediaFile(file);}catch(e){alert('Ba a iya ajiye Story ba. Duba sararin wayarka.');return;}}
+  state.stories = (state.stories||[]).filter(x=>x.expiresAt>Date.now());
+  const story={id:Date.now(),author:state.user.name,text:txt,mediaKey,mediaType:file?.type||'',createdAt:Date.now(),expiresAt:Date.now()+86400000};
+  state.stories.unshift(story); state.myStory=story; saveState();
+  document.getElementById('storyTextInput').value=''; document.getElementById('storyFileInput').value='';
+  document.getElementById('storyModal').classList.remove('open'); renderStories(); addNotif('An wallafa sabon Story naka!');
+}
+async function updateYourStoryAvatar(){const avatar=document.getElementById('yourStoryAvatar');if(!avatar)return;avatar.innerHTML='➕';if(state.myProfilePhotoKey){try{const file=await getMediaFile(state.myProfilePhotoKey);if(file){const url=URL.createObjectURL(file);avatar.innerHTML=`<img src="${url}" alt="Hoton profile" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;}}catch(e){console.warn('Profile photo for story unavailable',e);}}}
+function renderStories(){updateYourStoryAvatar();const strip=document.querySelector('.stories');if(!strip)return;strip.querySelectorAll('[data-dynamic-story]').forEach(x=>x.remove());(state.stories||[]).filter(x=>x.expiresAt>Date.now()).forEach(st=>{const el=document.createElement('div');el.className='story';el.dataset.dynamicStory='1';el.innerHTML='<div class="avatar">📖</div>'+escapeHTML(st.author.split(' ')[0]);el.onclick=()=>viewStory(st.author,st.text||'',st.author===state.user.name,st);strip.append(el);});}
+async function viewStory(name, content, isMine = false, story = null) {
+  document.getElementById('storyModalTitle').textContent = `Labarin ${name}`;
+  document.getElementById('storyCreateArea').style.display = 'none'; document.getElementById('storyViewArea').style.display = 'block';
+  document.getElementById('storyViewContent').textContent = content;
+  document.getElementById('storyViewMedia').innerHTML='';
+  document.getElementById('newStoryBtn').style.display = isMine ? 'block' : 'none';
+  if(story?.mediaKey){try{const f=await getMediaFile(story.mediaKey);if(f){const u=URL.createObjectURL(f);const el=document.createElement(f.type.startsWith('video/')?'video':'img');el.src=u;if(el.tagName==='VIDEO'){el.controls=true;el.autoplay=true;el.playsInline=true;}el.style.cssText='max-width:100%;max-height:55vh;border-radius:12px';document.getElementById('storyViewMedia').append(el);}}catch(e){}}
+  document.getElementById('storyModal').classList.add('open');
+}
+
+async function enableNotifications() {
+  if (!('Notification' in window)) { alert('Wannan browser ba ya goyon bayan sanarwar na’ura.'); return; }
+  if (!('serviceWorker' in navigator)) { alert('Browser ɗin ba ya goyon bayan service worker.'); return; }
+  try {
+    const permission = await Notification.requestPermission();
+    if (permission === 'granted') {
+      const reg = await navigator.serviceWorker.ready;
+      await reg.showNotification('WORLD CONNECT', { body: 'An kunna sanarwa a wannan wayar.', icon: 'icon.svg', badge: 'icon.svg' });
+      alert('An kunna izinin sanarwa. Sanarwar lokacin da app yake rufe tana buƙatar haɗin Push Server.');
+    } else alert('Ba a ba WORLD CONNECT izinin sanarwa ba. Ka kunna shi a saitunan browser.');
+  } catch (e) { alert('An samu matsala wajen kunna sanarwa. Ka tabbatar kana amfani da HTTPS.'); }
+}
+function updateOfflineStatus(){const el=document.getElementById('offlineAppStatus');if(el)el.textContent=navigator.onLine?'🟢 Kana online. Shafin da aka cache zai iya buɗewa offline.':'📴 Kana offline. Za ka iya amfani da abubuwan da aka riga aka ajiye a wannan wayar.';}
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('SW registration failed',e))); }
+window.addEventListener('online',updateOfflineStatus);window.addEventListener('offline',updateOfflineStatus);
+
+function addNotif(msg) {
+  state.notifications.unshift(msg);
+  saveState();
+  renderNotifs();
+  if ('Notification' in window && Notification.permission === 'granted' && document.visibilityState === 'visible') {
+    const plain = String(msg).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+    navigator.serviceWorker?.ready.then(reg=>reg.showNotification('WORLD CONNECT', {body:plain.slice(0,180),icon:'icon.svg',badge:'icon.svg'})).catch(()=>{});
+  }
+}
+
+function renderNotifs() {
+  const badge = document.getElementById('notifBadge');
+  const unread=(state.notifications||[]).filter(n=>!state.readNotifications.includes(n)).length;
+  badge.textContent = unread;
+  badge.style.display = unread ? 'inline-block' : 'none';
+  document.getElementById('notifList').innerHTML = state.notifications.map(n =>
+    `<div class="notif-item">${n}</div>`
+  ).join('');
+}
+
+function openNotifs() {
+  document.getElementById('notifModal').classList.add('open');
+  document.getElementById('notifBadge').style.display = 'none';
+}
+
+function renderGroupChatList(){
+  const box=document.getElementById('groupChatList');if(!box)return;box.innerHTML='';
+  (state.groups||[]).forEach(group=>{
+    const card=document.createElement('div');card.className='card chat-list-item';
+    const info=document.createElement('div');info.style.cssText='display:flex;align-items:center;gap:12px;flex:1;cursor:pointer';
+    info.innerHTML='<div class="pfp">👥</div>';
+    const details=document.createElement('div');const title=document.createElement('b');title.textContent=group.name;
+    const sub=document.createElement('div');sub.className='sub';sub.textContent=(group.members||[]).join(', ')||'Group Chat';details.append(title,sub);info.append(details);
+    info.onclick=()=>openGroupChat(group.id);card.append(info);box.append(card);
+  });
+}
+function createGroupChat(){
+  const nameEl=document.getElementById('groupNameInput'),membersEl=document.getElementById('groupMembersInput');
+  const name=nameEl.value.trim();if(!name){alert('Da fatan ka saka sunan group.');nameEl.focus();return;}
+  const members=membersEl.value.split(',').map(x=>x.trim()).filter(Boolean);
+  const group={id:'group_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name,members,createdAt:Date.now()};
+  state.groups=state.groups||[];state.groups.unshift(group);state.chats[group.id]=[];saveState();nameEl.value='';membersEl.value='';renderGroupChatList();openGroupChat(group.id);
+}
+function openGroupChat(id){
+  const group=(state.groups||[]).find(g=>g.id===id);if(!group)return;
+  currentChatName=group.id;currentChatIcon='👥';
+  document.getElementById('chatList').style.display='none';document.getElementById('groupChatList').style.display='none';
+  document.querySelector('#chat .card h3')?.parentElement;
+  document.getElementById('chatWindow').classList.add('open');
+  document.getElementById('chatPartnerName').textContent='👥 '+group.name+' ('+(group.members||[]).length+' membobi)';
+  const presence=document.getElementById('chatPresence');if(presence)presence.textContent='Group Chat';
+  renderChatMessages();
+}
+function openChat(name, icon, firstMsg) {
+  currentChatName = name;
+  currentChatIcon = icon;
+  document.getElementById('chatList').style.display = 'none';
+  document.getElementById('groupChatList').style.display = 'none';
+  document.getElementById('chatWindow').classList.add('open');
+  document.getElementById('chatPartnerName').textContent = `${icon} ${name}`;
+  if (!state.chats[name]) state.chats[name] = [{ from: 'them', text: firstMsg }];
+  renderChatMessages();
+  refreshPresence();
+}
+
+function renderChatMessages() {
+  const box = document.getElementById('chatMessages');
+  const messages = state.chats[currentChatName] || [];
+  box.innerHTML = messages.map((m,i) => `<div class="msg ${m.from === 'me' ? 'me' : 'them'}">${m.mediaKey ? `<span id="voice_${i}">🎧 Ana buɗe saƙon murya…</span>` : escapeHTML(m.text||'')}</div>`).join('');
+  messages.forEach(async(m,i)=>{if(m.mediaKey){try{const f=await getMediaFile(m.mediaKey);const el=document.getElementById('voice_'+i);if(f&&el){const a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(f);a.style.maxWidth='100%';el.replaceWith(a);}}catch(e){}}});
+  box.scrollTop = box.scrollHeight;
+}
+
+async function toggleVoiceNoteRecording(){
+  const btn=document.getElementById('recordVoiceBtn');
+  if(voiceNoteRecorder&&voiceNoteRecorder.state==='recording'){voiceNoteRecorder.stop();btn.textContent='🎙️';btn.style.background='var(--soft)';const activity=document.getElementById('myActivityStatus');if(activity)activity.textContent='🟢 Kai: kana cikin manhaja';return;}
+  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){alert('Rikodin murya na bukatar HTTPS da izinin Microphone.');return;}
+  try{
+    voiceNoteStream=await navigator.mediaDevices.getUserMedia({audio:true});voiceNoteChunks=[];
+    voiceNoteRecorder=new MediaRecorder(voiceNoteStream);
+    voiceNoteRecorder.ondataavailable=e=>{if(e.data.size)voiceNoteChunks.push(e.data);};
+    voiceNoteRecorder.onstop=async()=>{
+      try{const blob=new Blob(voiceNoteChunks,{type:voiceNoteRecorder.mimeType||'audio/webm'});if(blob.size){const key=await storeMediaFile(blob);if(!state.chats[currentChatName])state.chats[currentChatName]=[];state.chats[currentChatName].push({from:'me',mediaKey:key,mediaType:'audio',text:'Saƙon murya',at:Date.now()});saveState();renderChatMessages();}}catch(e){alert('Ba a iya ajiye saƙon muryar ba.');}
+      voiceNoteStream?.getTracks().forEach(t=>t.stop());voiceNoteStream=null;btn.textContent='🎙️';btn.style.background='var(--soft)';await setRecordingPresence(false);const activity=document.getElementById('myActivityStatus');if(activity)activity.textContent='🟢 Kai: kana cikin manhaja';
+    };
+    voiceNoteRecorder.start();btn.textContent='⏹️';btn.style.background='#fee2e2';const activity=document.getElementById('myActivityStatus');if(activity)activity.textContent='🔴 Kai: kana recording…';await setRecordingPresence(true);
+  }catch(e){alert('Ba a samu izinin makirufo ba. Duba izinin Microphone a browser.');}
+}
+
+
+function closeChat() {
+  document.getElementById('chatWindow').classList.remove('open');
+  document.getElementById('chatList').style.display = 'block';
+  document.getElementById('groupChatList').style.display = 'block';renderGroupChatList();
+}
+
+function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  clearTypingStatus();
+  if (!state.chats[currentChatName]) state.chats[currentChatName] = [];
+  state.chats[currentChatName].push({ from: 'me', text, at: Date.now() });
+  saveState();
+  input.value = '';
+  renderChatMessages();
+}
+
+// VOICE & VIDEO CALL FUNCTIONS
+async function startCall(name, icon, mode) {
+  const screen = document.getElementById('callScreen');
+  const typeLabel = document.getElementById('callTypeLabel');
+  const avatar = document.getElementById('callAvatar');
+  const partner = document.getElementById('callPartner');
+  const timer = document.getElementById('callTimer');
+  const videoEl = document.getElementById('callVideo');
+
+  partner.textContent = name;
+  avatar.textContent = icon;
+  timer.textContent = 'Ana buɗe na’urar ka…';
+  screen.classList.add('open');
+
+  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) { screen.classList.remove('open'); alert('Kira da kamara/makirufo na bukatar HTTPS ko localhost. content:// ba ya goyon bayan wannan izini. Ka bude manhajar daga adireshin HTTPS.'); return; }
+  if (mode === 'video') {
+    typeLabel.textContent = "📹 VIDEO CALL";
+    try {
+      callStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      videoEl.srcObject = callStream;
+      videoEl.style.display = "block";
+      avatar.style.display = "none";
+    } catch (e) {
+      videoEl.style.display = "none";
+      avatar.style.display = "grid";
+    }
+  } else {
+    typeLabel.textContent = "📞 VOICE CALL";
+    videoEl.style.display = "none";
+    avatar.style.display = "grid";
+    try {
+      callStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    } catch (e) {}
+  }
+
+  setTimeout(() => {
+    if (!screen.classList.contains('open')) return;
+    clearInterval(callInterval);
+    callSeconds = 0;
+    timer.textContent = 'Preview na gida kawai — ba a haɗa da mai kiran ba.';
+  }, 1800);
+}
+
+function toggleMute() {
+  isMuted = !isMuted;
+  const btn = document.getElementById('muteBtn');
+  btn.classList.toggle('active', isMuted);
+  btn.textContent = isMuted ? '🔇' : '🎤';
+  if (callStream) {
+    callStream.getAudioTracks().forEach(t => t.enabled = !isMuted);
+  }
+}
+
+function toggleSpeaker() {
+  document.getElementById('speakerBtn').classList.toggle('active');
+}
+
+async function upgradeToVideo() {
+  const videoEl = document.getElementById('callVideo');
+  const avatar = document.getElementById('callAvatar');
+  document.getElementById('callTypeLabel').textContent = "📹 VIDEO CALL";
+  try {
+    if (callStream) callStream.getTracks().forEach(t => t.stop());
+    callStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+    videoEl.srcObject = callStream;
+    videoEl.style.display = "block";
+    avatar.style.display = "none";
+  } catch (e) {
+    alert("Ba a samu damar buɗe kamara ba.");
+  }
+}
+
+function endCall() {
+  clearInterval(callInterval);
+  if (callStream) {
+    callStream.getTracks().forEach(t => t.stop());
+    callStream = null;
+  }
+  document.getElementById('callScreen').classList.remove('open');
+  document.getElementById('callVideo').srcObject = null;
+  document.getElementById('callVideo').style.display = 'none';
+  document.getElementById('callAvatar').style.display = 'grid';
+  isMuted = false;
+  document.getElementById('muteBtn').classList.remove('active');
+  document.getElementById('muteBtn').textContent = '🎤';
+}
+
+// LIVE ROOM: these controls are a local prototype; remote permissions need a realtime backend.
+function requestToSpeak() {
+  if (!liveJoined) { liveJoined=true; document.getElementById('leaveLiveBtn').style.display='inline-block'; }
+  if (liveSpeakingGranted) { alert('An riga an ba ka damar magana.'); return; }
+  const name=state.user?.name||'Baƙo';
+  if (!liveSpeakRequests.some(r=>r.name===name)) liveSpeakRequests.push({name,at:Date.now()});
+  document.getElementById('liveRequestStatus').textContent='An aika buƙatarka. Jira mai gudanarwa ya amince.';
+  renderLiveRequests();
+}
+function renderLiveRequests() {
+  const hostBox=document.getElementById('liveHostRequests'),list=document.getElementById('liveRequestsList');
+  if(!hostBox||!list)return; hostBox.style.display=liveStream?'block':'none'; list.innerHTML='';
+  if(!liveSpeakRequests.length){list.textContent='Babu buƙata a yanzu.';return;}
+  liveSpeakRequests.forEach((r,i)=>{const row=document.createElement('div');row.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px';const name=document.createElement('span');name.textContent=r.name;const btn=document.createElement('button');btn.className='tab-btn';btn.textContent='✓ Amince';btn.onclick=()=>grantLiveSpeaker(i);row.append(name,btn);list.append(row);});
+}
+function grantLiveSpeaker(index) {
+  const request=liveSpeakRequests[index];if(!request)return;liveSpeakRequests.splice(index,1);
+  document.getElementById('liveSpeakerStatus').textContent=`🎙️ An ba ${request.name} damar yin magana.`;
+  if(request.name===(state.user?.name||'Baƙo')){liveSpeakingGranted=true;document.getElementById('liveRequestStatus').textContent='An amince da buƙatarka.';}
+  renderLiveRequests();
+}
+function leaveLive() {
+  liveJoined=false;liveSpeakingGranted=false;document.getElementById('liveAudienceControls').style.display='none';
+  document.getElementById('leaveLiveBtn').style.display='none';document.getElementById('liveRequestStatus').textContent='Ka fita daga Live.';document.getElementById('liveSpeakerStatus').textContent='';
+}
+function joinLiveRoom() {liveJoined=true;document.getElementById('liveAudienceControls').style.display='block';document.getElementById('leaveLiveBtn').style.display='inline-block';document.getElementById('liveRequestStatus').textContent='Kana cikin Live a wannan na’urar.';}
+
+// LIVE CAMERA
+async function toggleLive() {
+  const video = document.getElementById('liveCam');
+  const banner = document.getElementById('liveBanner');
+  const btn = document.getElementById('liveBtn');
+  const status = document.getElementById('liveStatus');
+
+  if (!liveStream) {
+    try {
+      if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) throw new Error('secure-context');
+      liveStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      video.srcObject = liveStream;
+      video.style.display = 'block';
+      joinLiveRoom();
+      renderLiveRequests();
+      banner.style.display = 'none';
+      btn.textContent = 'Tsayar da Live';
+      btn.classList.add('danger');
+      status.textContent = 'Kamararka tana nuna a wannan wayar kawai; ba a watsa bidiyon ga sauran mutane ba.';
+    } catch (e) {
+      alert(!window.isSecureContext || !navigator.mediaDevices?.getUserMedia ? 'An bude shafin ta content://. Kamara na bukatar HTTPS ko localhost. Ka bude WORLD CONNECT daga HTTPS, sannan ka ba browser izinin Camera.' : 'Ba a samu damar buɗe kamara ba. Je zuwa Site settings na browser ka ba da izinin Camera.')
+    }
+  } else {
+    liveStream.getTracks().forEach(track => track.stop());
+    liveStream = null;
+    leaveLive();
+    document.getElementById('liveHostRequests').style.display='none';
+    video.style.display = 'none';
+    banner.style.display = 'grid';
+    btn.textContent = 'Fara Live Yanzu';
+    btn.classList.remove('danger');
+    status.textContent = 'An tsayar da watsa shirin.';
+  }
+}
+
+function updateProfileUI() {
+  document.getElementById('profName').textContent = state.user.name;
+  const homeName=document.getElementById('homeUserName'); if(homeName) homeName.textContent=state.user.name.split(' ')[0];
+  const avatar=document.getElementById('profileAvatar'); if(avatar){avatar.textContent='🙂';avatar.innerHTML='🙂';if(state.myProfilePhotoKey)getMediaFile(state.myProfilePhotoKey).then(f=>{if(f){const u=URL.createObjectURL(f);avatar.innerHTML=`<img src="${u}" style="width:100%;height:100%;object-fit:cover">`;}}).catch(()=>{});}
+  const cover=document.getElementById('profileCover'); if(cover){cover.innerHTML='<div class="cover-shade"></div>';cover.style.background='linear-gradient(120deg,#0756b8,#43b8d5)';if(state.myProfileCoverKey)getMediaFile(state.myProfileCoverKey).then(f=>{if(!f)return;const u=URL.createObjectURL(f);if(f.type.startsWith('video/')){const v=document.createElement('video');v.className='cover-media';v.src=u;v.autoplay=true;v.muted=true;v.loop=true;v.playsInline=true;cover.prepend(v);}else if(f.type.startsWith('image/')){const img=document.createElement('img');img.className='cover-media';img.src=u;img.alt='Cover';cover.prepend(img);}}).catch(()=>{});}
+  document.getElementById('profVerifiedBadge').style.display = isUserVerified(state.user.name) ? 'inline' : 'none';
+  document.getElementById('profBio').textContent = state.user.bio;
+  document.getElementById('followingCount').textContent = state.following.length;
+  document.getElementById('savedCount').textContent = state.posts.filter(p => p.saved).length;
+}
+
+function switchProfileTab(tab) {
+  profileTab = tab;
+  document.getElementById('tabMyPosts').classList.toggle('active', tab === 'mine');
+  document.getElementById('tabSavedPosts').classList.toggle('active', tab === 'saved');
+  renderProfilePosts();
+}
+
+function renderProfilePosts() {
+  const container = document.getElementById('profilePostsList');
+  container.innerHTML = "";
+  const list = profileTab === 'mine'
+    ? state.posts.filter(p => p.author === state.user.name)
+    : state.posts.filter(p => p.saved);
+
+  if (list.length === 0) {
+    container.innerHTML = `<div class="card" style="text-align:center;color:var(--sub);font-size:13px">Babu komai a nan tukuna.</div>`;
+    return;
+  }
+  list.forEach(p => container.appendChild(buildPostCard(p)));
+}
+
+function toggleEditProfile() {
+  const box = document.getElementById('editProfileBox');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+  document.getElementById('editNameInput').value = state.user.name;
+  document.getElementById('editBioInput').value = state.user.bio;
+}
+
+async function saveProfile() {
+  const newName = document.getElementById('editNameInput').value.trim();
+  const newBio = document.getElementById('editBioInput').value.trim();
+  if (newName) state.user.name = newName;
+  if (newBio) state.user.bio = newBio;
+  const photo=document.getElementById('profilePhotoInput').files?.[0], cover=document.getElementById('profileCoverInput').files?.[0];
+  try{if(photo){if(!photo.type.startsWith('image/'))throw new Error('Hoton profile ya zama image.');state.myProfilePhotoKey=await storeMediaFile(photo);}if(cover){if(!cover.type.startsWith('image/')&&!cover.type.startsWith('video/'))throw new Error('Cover ya zama hoto ko bidiyo.');state.myProfileCoverKey=await storeMediaFile(cover);}}catch(e){alert(e.message||'Ba a iya ajiye hoton ba.');return;}
+  saveState();
+  updateProfileUI();
+  updateYourStoryAvatar();
+  renderPosts();
+  document.getElementById('editProfileBox').style.display = 'none';
+}
+
+function openAuthModal() {
+  document.getElementById('authModal').classList.add('open');
+}
+
+function registerUser() {
+  const name = document.getElementById('authName').value.trim();
+  const contact = document.getElementById('authContact').value.trim();
+  const password = document.getElementById('authPass').value;
+  const confirmPassword = document.getElementById('authPassConfirm').value;
+  if (!name || !contact || !password || !confirmPassword) {
+    alert('Cika dukkan guraben rajista.'); return;
+  }
+  if (password.length < 8) { alert('Kalmar sirri ta kasance aƙalla haruffa 8.'); return; }
+  if (password !== confirmPassword) { alert('Kalmomin sirri ba su yi daidai ba.'); return; }
+  // Never store the password in local browser storage. Secure account authentication
+  // must be connected to a trusted backend such as Firebase Authentication.
+  state.user.name = name;
+  state.user.contact = contact;
+  state.user.loggedIn = true;
+  saveState();
+  updateProfileUI();
+  renderPosts();
+  document.getElementById('authModal').classList.remove('open');
+  document.getElementById('authPass').value = '';
+  document.getElementById('authPassConfirm').value = '';
+  addNotif(`Barka da shigowa WORLD CONNECT, <b>${name}</b>!`);
+}
+
+function openFirebaseModal() {
+  document.getElementById('fbUrlInput').value = state.firebaseUrl;
+  document.getElementById('firebaseModal').classList.add('open');
+}
+
+function saveFirebaseUrl() {
+  const url = document.getElementById('fbUrlInput').value.trim();
+  if (url && !/^https:\/\//i.test(url)) { alert('Yi amfani da cikakken HTTPS Firebase Database URL.'); return; }
+  state.firebaseUrl = url;
+  saveState();
+  if(url)startPresence();
+  document.getElementById('firebaseModal').classList.remove('open');
+  if (url) {
+    document.getElementById('cloudStatus').textContent = '☁️ Ana gwada haɗin Firebase…';
+    syncFromFirebase().then(ok => {
+      document.getElementById('cloudStatus').textContent = ok ? '☁️ An samu amsa daga Firebase' : '📱 Ba a iya haɗawa da Firebase ba';
+    });
+  } else {
+    document.getElementById('cloudStatus').textContent = "📱 Local Mode (Offline)";
+  }
+}
+
+// ADMIN PANEL FUNCTIONS
+function openAdminModal() {
+  document.getElementById('adminLoginArea').style.display = 'block';
+  document.getElementById('adminControlsArea').hidden = true;
+  document.getElementById('adminControlsArea').style.display = 'none';
+  document.getElementById('adminPassInput').value = '';
+  document.getElementById('adminModal').classList.add('open');
+}
+
+function verifyAdmin() {
+  const pass = document.getElementById('adminPassInput').value;
+  if (pass === state.adminPass) {
+    document.getElementById('adminLoginArea').style.display = 'none';
+    document.getElementById('adminControlsArea').hidden = false;
+    document.getElementById('adminControlsArea').style.display = 'block';
+    document.getElementById('adminPanelButton').style.display = 'block';
+    document.getElementById('adminAdTitle').value = state.ad.title;
+    document.getElementById('adminAdDesc').value = state.ad.desc;
+    document.getElementById('adminAdBtnText').value = state.ad.btnText;
+    document.getElementById('adminAdVisible').checked = state.ad.visible;
+    renderAdminPosts();
+  } else {
+    alert("Kalmar sirri ba daidai ba ce!");
+  }
+}
+
+function adminSaveAd() {
+  state.ad.title = document.getElementById('adminAdTitle').value.trim() || "WORLD CONNECT";
+  state.ad.desc = document.getElementById('adminAdDesc').value.trim();
+  state.ad.btnText = document.getElementById('adminAdBtnText').value.trim() || "Duba Yanzu";
+  state.ad.visible = document.getElementById('adminAdVisible').checked;
+  saveState();
+  renderAd();
+  alert("An sabunta tallan shafin Home!");
+}
+
+function adminToggleVerify(give) {
+  const name = document.getElementById('adminVerifyName').value.trim();
+  if (!name) {
+    alert("Rubuta sunan wanda za a ba da ko a cire wa alamar ✅.");
+    return;
+  }
+  if (!state.verifiedUsers) state.verifiedUsers = [];
+  if (give) {
+    if (!isUserVerified(name)) state.verifiedUsers.push(name);
+    addNotif(`👑 Admin ya ba <b>${name} ✅</b> alamar tabbaci (Verified)!`);
+    alert(`An sanya alamar Verified (✅) ga ${name}!`);
+  } else {
+    state.verifiedUsers = state.verifiedUsers.filter(u => u.toLowerCase() !== name.toLowerCase());
+    alert(`An cire alamar Verified ga ${name}.`);
+  }
+  document.getElementById('adminVerifyName').value = '';
+  saveState();
+  updateProfileUI();
+  renderPosts();
+}
+
+function renderAdminPosts() {
+  document.getElementById('adminPostCount').textContent = state.posts.length;
+  const list = document.getElementById('adminPostsList');
+  list.innerHTML = state.posts.map(p => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid var(--border);font-size:12px">
+      <div><b>${p.author}:</b> ${(p.text || 'Media Post').slice(0, 30)}...</div>
+      <button onclick="adminDeletePost(${p.id})" style="background:#d92638;color:white;border:0;padding:4px 8px;border-radius:6px;cursor:pointer">Goge</button>
+    </div>
+  `).join('');
+}
+
+function adminDeletePost(id) {
+  state.posts = state.posts.filter(p => p.id !== id);
+  saveState();
+  renderPosts();
+  renderAdminPosts();
+}
+
+function adminSendBroadcast() {
+  const msg = document.getElementById('adminBroadcastInput').value.trim();
+  if (!msg) return;
+  addNotif(`👑 <b>Sulaiman Y. Saulawa (Admin):</b> ${msg}`);
+  document.getElementById('adminBroadcastInput').value = '';
+  alert("An aika sanarwa ga dukkan masu amfani!");
+}
+
+function adminChangePass() {
+  const np = document.getElementById('adminNewPass').value.trim();
+  if (!np) return;
+  state.adminPass = np;
+  saveState();
+  document.getElementById('adminNewPass').value = '';
+  alert("An canza kalmar sirrin Admin!");
+}
+
+function initializeVisibility(){
+  document.querySelectorAll('.page').forEach(page=>{const active=page.id==='home';page.classList.toggle('active',active);page.style.setProperty('display',active?'block':'none','important');});
+  document.querySelectorAll('.modal').forEach(modal=>{modal.classList.remove('open');modal.style.setProperty('display','none','important');});
+  const chatWindow=document.getElementById('chatWindow');if(chatWindow){chatWindow.classList.remove('open');chatWindow.style.setProperty('display','none','important');}
+  const chatList=document.getElementById('chatList');if(chatList)chatList.style.display='block';
+  const groupList=document.getElementById('groupChatList');if(groupList)groupList.style.display='block';
+  const adminArea=document.getElementById('adminControlsArea');if(adminArea){adminArea.hidden=true;adminArea.style.display='none';}
+  const adminLogin=document.getElementById('adminLoginArea');if(adminLogin)adminLogin.style.display='block';
+  const adminButton=document.getElementById('adminPanelButton');if(adminButton)adminButton.style.display='none';
+  const sourceImage=document.getElementById('overlaySourceImage');if(sourceImage)sourceImage.style.display='none';
+  document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.id==='nav-home'));
+}
+
+// Enforce modal/chat visibility at runtime even if an old stylesheet is cached.
+const visibilityObserver=new MutationObserver(records=>{for(const record of records){const el=record.target;if(el.classList?.contains('modal'))el.style.setProperty('display',el.classList.contains('open')?'grid':'none','important');if(el.id==='chatWindow')el.style.setProperty('display',el.classList.contains('open')?'block':'none','important');}});
+document.querySelectorAll('.modal,#chatWindow').forEach(el=>visibilityObserver.observe(el,{attributes:true,attributeFilter:['class']}));
+initializeVisibility();
+initApp();
+
+initAppLanguage();
+</script>
+<script>
+// 1. CIKAKKEN KAMUS NA DUKKAN SHAFIN (HAUSA -> ENGLISH, YORUBA, IGBO)
+const kamus = {
+  en: {
+    // Home
+    "Sannu, Aboki! 👋": "Hello, Friend! 👋",
+    "＋ Wallafa yanzu": "＋ Post Now",
+    "👥 Nemo abokai": "👥 Find Friends",
+    "WORLD LIVE — Watsa shiri": "WORLD LIVE — Go Live",
+    "Voice Call — Kiran murya": "Voice Call",
+    "Video Call — Kiran bidiyo": "Video Call",
+    "🌍 Duk wallafe-wallafe": "🌍 All Posts",
+    "TALLAN KASUWANCI": "SPONSORED AD",
+    "Nemi Talla Yanzu": "Apply for Ad Now",
+    // Live
+    "🔴 WORLD LIVE": "🔴 WORLD LIVE",
+    "Fara Live Yanzu": "Start Live Now",
+    "Masu Kallo": "Viewers",
+    // Chat / Saƙonni
+    "Saƙonni da Kira": "Messages & Calls",
+    "Tura": "Send",
+    "Rubuta saƙo...": "Write a message...",
+    // Friends / Abokai
+    "Abokaina": "My Friends",
+    "Ƙara Aboki": "Add Friend",
+    "Buƙatun Abota": "Friend Requests",
+    "Lura: Buƙatun abota da jerin abokai suna bayyana a nan.": "Note: Friend requests and friends list appear here.",
+    // Upload / Ɗora
+    "Ɗora Sabon Abu": "Upload New Content",
+    "Zaɓi Tacewar Launi": "Choose Filter",
+    "Wallafa Yanzu": "Publish Now",
+    // Market / Kasuwa
+    "Kasuwa": "Marketplace",
+    "Tace ta Gari": "Filter by City",
+    "Ɗora Kayan Sayarwa": "List Item for Sale",
+    "Saya Yanzu": "Buy Now",
+    // Media
+    "Ɗora kowane irin fayil / My Media Library": "Upload Any File / My Media Library",
+    "Zaɓi bidiyo, waka, hoto, littafi, PDF, Word, Excel, ZIP ko duk wani fayil. Za ka iya zaɓar fiye da ɗaya lokaci guda (har 100MB ga kowane fayil).": "Select video, audio, photo, book, PDF, Word, Excel, ZIP or any file. You can select multiple files at once (up to 100MB per file).",
+    "⬆ Ɗora Fayiloli": "⬆ Upload Files",
+    "Fayilolina — Sauke ko Share": "My Files — Download or Share",
+    "Ba ka ɗora fayil ba tukuna.": "You haven't uploaded any files yet.",
+    "Neman Bidiyo ko Film": "Search Video or Movie",
+    // Profile
+    "Bayani na": "My Profile",
+    "Gyara Profile": "Edit Profile",
+    "Abubuwan da aka Ajiye": "Saved Posts",
+    "Wallafe-wallafena": "My Posts",
+    "☁ Haɗa Firebase (Online)": "☁ Connect Firebase (Online)"
+  },
+  yo: {
+    // Home
+    "Sannu, Aboki! 👋": "Pẹ̀lẹ́, Ọ̀rẹ́! 👋",
+    "＋ Wallafa yanzu": "＋ Fi Sókè Báyìí",
+    "👥 Nemo abokai": "👥 Wá Àwọn Ọ̀rẹ́",
+    "WORLD LIVE — Watsa shiri": "WORLD LIVE — Ìfihàn Tààrà",
+    "Voice Call — Kiran murya": "Ìpè Ohùn",
+    "Video Call — Kiran bidiyo": "Ìpè Fídíò",
+    "🌍 Duk wallafe-wallafe": "🌍 Gbogbo Àwọn Ìfìwéránṣẹ́",
+    "TALLAN KASUWANCI": "ÌPOLÓWÓ ỌJÀ",
+    "Nemi Talla Yanzu": "Bèrè Fún Ìpolówó Báyìí",
+    // Live
+    "🔴 WORLD LIVE": "🔴 WORLD LIVE",
+    "Fara Live Yanzu": "Bẹ̀rẹ̀ Ìfihàn Báyìí",
+    "Masu Kallo": "Àwọn Olùwòran",
+    // Chat
+    "Saƙonni da Kira": "Ìfọ̀rọ̀wérọ̀ àti Ìpè",
+    "Tura": "Firánṣẹ́",
+    "Rubuta saƙo...": "Kọ ìfọ̀rọ̀wérọ̀...",
+    // Friends
+    "Abokaina": "Àwọn Ọ̀rẹ́ Mi",
+    "Ƙara Aboki": "Fi Ọ̀rẹ́ Kún",
+    "Buƙatun Abota": "Ìbéèrè Ọ̀rẹ́",
+    "Lura: Buƙatun abota da jerin abokai suna bayyana a nan.": "Àkíyèsí: Ìbéèrè ọ̀rẹ́ àti àtòjọ àwọn ọ̀rẹ́ máa ń hàn níbí.",
+    // Upload
+    "Ɗora Sabon Abu": "Gbé Nǹkan Tuntun Sókè",
+    "Zaɓi Tacewar Launi": "Yan Àwọ̀ Àyípadà",
+    "Wallafa Yanzu": "Tẹ̀jáde Báyìí",
+    // Market
+    "Kasuwa": "Ọjà",
+    "Tace ta Gari": "Ṣẹ́ nípa Ìlú",
+    "Ɗora Kayan Sayarwa": "Fi Ọjà Sílẹ̀ Fún Títà",
+    "Saya Yanzu": "Rà Báyìí",
+    // Media
+    "Ɗora kowane irin fayil / My Media Library": "Gbé Fáìlì Èyíkéyìí Sókè / Àkójọpọ̀ Mídíà Mi",
+    "Zaɓi bidiyo, waka, hoto, littafi, PDF, Word, Excel, ZIP ko duk wani fayil. Za ka iya zaɓar fiye da ɗaya lokaci guda (har 100MB ga kowane fayil).": "Yan fídíò, orin, fọ́tò, ìwé, PDF, Word, Excel, ZIP tàbí fáìlì èyíkéyìí. O lè yan púpọ̀ lẹ́ẹ̀kan náà (tó 100MB fún fáìlì kọ̀ọ̀kan).",
+    "⬆ Ɗora Fayiloli": "⬆ Gbé Àwọn Fáìlì Sókè",
+    "Fayilolina — Sauke ko Share": "Àwọn Fáìlì Mi — Gba Sílẹ̀ tàbí Pín",
+    "Ba ka ɗora fayil ba tukuna.": "O kò tíì gbé fáìlì kankan sókè.",
+    "Neman Bidiyo ko Film": "Wá Fídíò tàbí Fíìmù",
+    // Profile
+    "Bayani na": "Ìrísí Mi",
+    "Gyara Profile": "Ṣàtúnṣe Ìrísí",
+    "Abubuwan da aka Ajiye": "Àwọn Ohun Tí A Fipamọ́",
+    "Wallafe-wallafena": "Àwọn Ìfìwéránṣẹ́ Mi",
+    "☁ Haɗa Firebase (Online)": "☁ So Pọ̀ Mọ́ Firebase (Online)"
+  },
+  ig: {
+    // Home
+    "Sannu, Aboki! 👋": "Ndewo, Enyi! 👋",
+    "＋ Wallafa yanzu": "＋ Bipụta Ugbu a",
+    "👥 Nemo abokai": "👥 Chọta Ndị Enyi",
+    "WORLD LIVE — Watsa shiri": "WORLD LIVE — Mgbasa Ozugbo",
+    "Voice Call — Kiran murya": "Oku Olu",
+    "Video Call — Kiran bidiyo": "Oku Vidiyo",
+    "🌍 Duk wallafe-wallafe": "🌍 Ozi Niile",
+    "TALLAN KASUWANCI": "MGBASA OZI AHỊA",
+    "Nemi Talla Yanzu": "Tinye Akwụkwọ Maka Mgbasa Ozi",
+    // Live
+    "🔴 WORLD LIVE": "🔴 WORLD LIVE",
+    "Fara Live Yanzu": "Malite Mgbasa Ozugbo",
+    "Masu Kallo": "Ndị Na-ekiri",
+    // Chat
+    "Saƙonni da Kira": "Ozi na Oku",
+    "Tura": "Ziga",
+    "Rubuta saƙo...": "Dee ozi...",
+    // Friends
+    "Abokaina": "Ndị Enyi M",
+    "Ƙara Aboki": "Tinye Enyi",
+    "Buƙatun Abota": "Arịrịọ Enyi",
+    "Lura: Buƙatun abota da jerin abokai suna bayyana a nan.": "Rịba ama: Arịrịọ enyi na ndepụta ndị enyi na-apụta ebe a.",
+    // Upload
+    "Ɗora Sabon Abu": "Bulite Ihe Ọhụrụ",
+    "Zaɓi Tacewar Launi": "Họrọ Agba",
+    "Wallafa Yanzu": "Bipụta Ugbu a",
+    // Market
+    "Kasuwa": "Ahịa",
+    "Tace ta Gari": "Họrọ Site n'Obodo",
+    "Ɗora Kayan Sayarwa": "Tinye Ngwaahịa Maka Ọrịre",
+    "Saya Yanzu": "Zụta Ugbu a",
+    // Media
+    "Ɗora kowane irin fayil / My Media Library": "Bulite Faịlụ Ọ Bụla / Ọbá Mgbasa Ozi M",
+    "Zaɓi bidiyo, waka, hoto, littafi, PDF, Word, Excel, ZIP ko duk wani fayil. Za ka iya zaɓar fiye da ɗaya lokaci guda (har 100MB ga kowane fayil).": "Họrọ vidiyo, egwu, foto, akwụkwọ, PDF, Word, Excel, ZIP ma ọ bụ faịlụ ọ bụla. Ị nwere ike ịhọrọ ọtụtụ n'otu oge (ruo 100MB maka faịlụ ọ bụla).",
+    "⬆ Ɗora Fayiloli": "⬆ Bulite Faịlụ",
+    "Fayilolina — Sauke ko Share": "Faịlụ M — Budata ma ọ bụ Kekọrịta",
+    "Ba ka ɗora fayil ba tukuna.": "Ị bubeghị faịlụ ọ bụla.",
+    "Neman Bidiyo ko Film": "Chọọ Vidiyo ma ọ bụ Ihe Nkiri",
+    // Profile
+    "Bayani na": "Profaịlụ M",
+    "Gyara Profile": "Dezie Profaịlụ",
+    "Abubuwan da aka Ajiye": "Ihe E Chekwara",
+    "Wallafe-wallafena": "Ozi M",
+    "☁ Haɗa Firebase (Online)": "☁ Jikọọ Firebase (Online)"
+  }
+};
+
+// Ajiye ainihin rubutun Hausa (da placeholders na input) kafin a canza
+document.querySelectorAll('h1, h2, h3, h4, p, button, span, label, div').forEach(el => {
+  if (el.children.length === 0 && el.textContent.trim()) {
+    el.setAttribute('data-ha', el.textContent.trim());
+  }
+});
+document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+  el.setAttribute('data-ha-ph', el.getAttribute('placeholder'));
+});
+
+function canzaYarenShafi(lang) {
+  localStorage.setItem('wc_saved_lang', lang);
+  document.querySelectorAll('[data-ha]').forEach(el => {
+    const haText = el.getAttribute('data-ha');
+    if (lang === 'ha') {
+      el.textContent = haText;
+    } else if (kamus[lang] && kamus[lang][haText]) {
+      el.textContent = kamus[lang][haText];
+    }
+  });
+  document.querySelectorAll('[data-ha-ph]').forEach(el => {
+    const haPh = el.getAttribute('data-ha-ph');
+    if (lang === 'ha') {
+      el.setAttribute('placeholder', haPh);
+    } else if (kamus[lang] && kamus[lang][haPh]) {
+      el.setAttribute('placeholder', kamus[lang][haPh]);
+    }
+  });
+}
+
+// Saurari duk akwatin <select> na yare a shafin
+document.querySelectorAll('select').forEach(sel => {
+  const saved = localStorage.getItem('wc_saved_lang');
+  if (saved) {
+    for (let opt of sel.options) {
+      if (opt.value.toLowerCase().includes(saved)) sel.value = opt.value;
+    }
+    canzaYarenShafi(saved);
+  }
+  sel.addEventListener('change', (e) => {
+    const val = e.target.value.toLowerCase();
+    const lang = val.includes('en') ? 'en' : val.includes('yo') ? 'yo' : val.includes('ig') ? 'ig' : 'ha';
+    canzaYarenShafi(lang);
+  });
+});
+
+// 2. TSARIN SAKON MURYA (VOICE NOTE KAMAR WHATSAPP)
+let mediaRecorder, audioChunks = [], yanaRikodin = false, lokaciRikodin, sakan = 0;
+
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  if ((btn.textContent.includes('🎙') || btn.textContent.includes('⏹')) && !btn.textContent.includes('Tura') && !btn.textContent.includes('Send')) {
+    if (!yanaRikodin) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+        sakan = 0;
+        mediaRecorder.ondataavailable = ev => audioChunks.push(ev.data);
+        mediaRecorder.onstop = () => {
+          clearInterval(lokaciRikodin);
+          const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+          const audioUrl = URL.createObjectURL(audioBlob);
+          const chatBox = document.getElementById('chatMessages') || btn.closest('.chat-window') || btn.parentElement.parentElement;
+          const msgDiv = document.createElement('div');
+          msgDiv.style.cssText = 'background:#0084ff;color:#fff;padding:8px 12px;border-radius:14px;margin:8px 0;max-width:82%;margin-left:auto;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
+          msgDiv.innerHTML = `<div style="font-size:11px;opacity:0.9;margin-bottom:4px;">🎙 Voice Note (${sakan}s)</div><audio controls src="${audioUrl}" style="width:100%;height:32px;"></audio>`;
+          chatBox.appendChild(msgDiv);
+          chatBox.scrollTop = chatBox.scrollHeight;
+          stream.getTracks().forEach(t => t.stop());
+        };
+        mediaRecorder.start();
+        yanaRikodin = true;
+        btn.style.background = '#e11d48';
+        btn.style.color = '#fff';
+        btn.textContent = '⏹ 0s';
+        lokaciRikodin = setInterval(() => {
+          sakan++;
+          btn.textContent = `⏹ ${sakan}s`;
+        }, 1000);
+      } catch (err) {
+        alert('Da fatan a ba da izinin amfani da makirufo (Microphone) a wayarka.');
+      }
+    } else {
+      mediaRecorder.stop();
+      yanaRikodin = false;
+      btn.style.background = '';
+      btn.style.color = '';
+      btn.textContent = '🎙';
+    }
+  }
+});
+</script>
+<script>
+const myDict = {
+  en: {
+    "nemanbidiyokofilm": "Search Video or Movie",
+    "nemobidiyo": "Search Video",
+    "nemanwakakoaudio": "Search Music or Audio",
+    "nemowaka": "Search Music",
+    "nemanlittattafai": "Search Books",
+    "nemolittafi": "Search Book",
+    "dorakowaneirinfayilmymedialibrary": "Upload Any File / My Media Library",
+    "dorafayiloli": "Upload Files",
+    "fayilolinasaukekoshare": "My Files — Download or Share",
+    "bakadorafayilbatukuna": "You haven't uploaded any files yet.",
+    "sannuaboki": "Hello, Friend!",
+    "wallafayanzu": "Post Now",
+    "nemoabokai": "Find Friends",
+    "sakonnidakira": "Messages & Calls",
+    "abokaina": "My Friends",
+    "kasuwa": "Marketplace"
+  },
+  yo: {
+    "nemanbidiyokofilm": "Wá Fídíò tàbí Fíìmù",
+    "nemobidiyo": "Wá Fídíò",
+    "nemanwakakoaudio": "Wá Orin tàbí Ohùn",
+    "nemowaka": "Wá Orin",
+    "nemanlittattafai": "Wá Àwọn Ìwé",
+    "nemolittafi": "Wá Ìwé",
+    "sannuaboki": "Pẹ̀lẹ́, Ọ̀rẹ́!",
+    "sakonnidakira": "Ìfọ̀rọ̀wérọ̀ àti Ìpè",
+    "abokaina": "Àwọn Ọ̀rẹ́ Mi",
+    "kasuwa": "Ọjà"
+  },
+  ig: {
+    "nemanbidiyokofilm": "Chọọ Vidiyo ma ọ bụ Ihe Nkiri",
+    "nemobidiyo": "Chọọ Vidiyo",
+    "nemanwakakoaudio": "Chọọ Egwu ma ọ bụ Ụda",
+    "nemowaka": "Chọọ Egwu",
+    "nemanlittattafai": "Chọọ Akwụkwọ",
+    "nemolittafi": "Chọọ Akwụkwọ",
+    "sannuaboki": "Ndewo, Enyi!",
+    "sakonnidakira": "Ozi na Oku",
+    "abokaina": "Ndị Enyi M",
+    "kasuwa": "Ahịa"
+  }
+};
+
+function normText(t) {
+  return t.toLowerCase().replace(/[^a-z]/g, '');
+}
+
+document.querySelectorAll('h1,h2,h3,h4,p,button,span,label').forEach(el => {
+  if (el.children.length === 0 && el.textContent.trim().length > 1) {
+    el.setAttribute('data-orig', el.textContent.trim());
+  }
+});
+
+let curLang = '';
+setInterval(() => {
+  const sel = document.querySelector('select');
+  if (!sel) return;
+  const v = sel.value.toLowerCase();
+  const l = v.includes('en') ? 'en' : v.includes('yo') ? 'yo' : v.includes('ig') ? 'ig' : 'ha';
+  if (l === curLang) return;
+  curLang = l;
+  document.querySelectorAll('[data-orig]').forEach(el => {
+    const orig = el.getAttribute('data-orig');
+    const key = normText(orig);
+    if (l === 'ha') el.textContent = orig;
+    else if (myDict[l] && myDict[l][key]) el.textContent = myDict[l][key];
+  });
+}, 400);
+</script>
+<script>
+const appTranslations = {
+  en: [
+    ["Neman Bidiyo ko Film", "Search Video or Movie"],
+    ["Nemo Bidiyo", "Search Video"],
+    ["Neman Waka ko Audio", "Search Music or Audio"],
+    ["Nemo Waka", "Search Music"],
+    ["Neman Littattafai", "Search Books"],
+    ["Nemo Littafi", "Search Book"],
+    ["Dora kowane irin fayil", "Upload Any File"],
+    ["Dora Fayiloli", "Upload Files"],
+    ["Fayilolina — Sauke ko Share", "My Files — Download or Share"],
+    ["Ba ka dora fayil ba tukuna.", "You haven't uploaded any files yet."],
+    ["Sannu, Aboki!", "Hello, Friend!"],
+    ["Wallafa yanzu", "Post Now"],
+    ["Nemo abokai", "Find Friends"],
+    ["Sakonni da Kira", "Messages & Calls"],
+    ["Abokaina", "My Friends"],
+    ["Kasuwa", "Marketplace"],
+    ["Bayani na", "My Profile"]
+  ],
+  yo: [
+    ["Neman Bidiyo ko Film", "Wá Fídíò tàbí Fíìmù"],
+    ["Nemo Bidiyo", "Wá Fídíò"],
+    ["Neman Waka ko Audio", "Wá Orin tàbí Ohùn"],
+    ["Nemo Waka", "Wá Orin"],
+    ["Neman Littattafai", "Wá Àwọn Ìwé"],
+    ["Sannu, Aboki!", "Pẹ̀lẹ́, Ọ̀rẹ́!"],
+    ["Sakonni da Kira", "Ìfọ̀rọ̀wérọ̀ àti Ìpè"],
+    ["Abokaina", "Àwọn Ọ̀rẹ́ Mi"],
+    ["Kasuwa", "Ọjà"]
+  ],
+  ig: [
+    ["Neman Bidiyo ko Film", "Chọọ Vidiyo ma ọ bụ Ihe Nkiri"],
+    ["Nemo Bidiyo", "Chọọ Vidiyo"],
+    ["Neman Waka ko Audio", "Chọọ Egwu ma ọ bụ Ụda"],
+    ["Nemo Waka", "Chọọ Egwu"],
+    ["Neman Littattafai", "Chọọ Akwụkwọ"],
+    ["Sannu, Aboki!", "Ndewo, Enyi!"],
+    ["Sakonni da Kira", "Ozi na Oku"],
+    ["Abokaina", "Ndị Enyi M"],
+    ["Kasuwa", "Ahịa"]
+  ]
+};
+
+function cleanStr(s) {
+  return s.toLowerCase().replace(/ƙ/g, 'k').replace(/ɗ/g, 'd').replace(/[^a-z0-9 ]/g, '').trim();
+}
+
+setInterval(() => {
+  // Nemi akwatin select na yare musamman
+  let langSelect = null;
+  document.querySelectorAll('select').forEach(s => {
+    if (s.innerHTML.toLowerCase().includes('hausa') || s.innerHTML.toLowerCase().includes('english')) {
+      langSelect = s;
+    }
+  });
+  if (!langSelect) return;
+
+  const val = langSelect.value.toLowerCase();
+  const lang = val.includes('en') ? 'en' : val.includes('yo') ? 'yo' : val.includes('ig') ? 'ig' : 'ha';
+  if (lang === 'ha' || !appTranslations[lang]) return;
+
+  // Canza rubutun da ya dace a dukkan shafin
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  let node;
+  while (node = walker.nextNode()) {
+    const txt = cleanStr(node.nodeValue);
+    if (txt.length < 3) continue;
+    for (let [ha, tr] of appTranslations[lang]) {
+      if (txt.includes(cleanStr(ha))) {
+        node.nodeValue = node.nodeValue.replace(new RegExp(ha.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), tr);
+        if (cleanStr(node.nodeValue).includes(cleanStr(ha))) {
+          node.nodeValue = tr;
+        }
+      }
+    }
+  }
+}, 600);
+</script>
+</body>
+</html>
